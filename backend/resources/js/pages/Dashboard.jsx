@@ -17,7 +17,13 @@ import PostponeModal from '../components/PostponeModal';
 import RecommendationCard from '../components/RecommendationCard';
 
 export default function Dashboard() {
-    const { user } = useAuth();
+    const {
+        user,
+        canAccessLecturerTools,
+        isCanvasTeacher,
+        teachingCourses,
+        teachingCourseIds,
+    } = useAuth();
     const navigate = useNavigate();
 
     const [courses, setCourses] = useState([]);
@@ -28,8 +34,11 @@ export default function Dashboard() {
     const [busyId, setBusyId] = useState(null);
     const [postponeTarget, setPostponeTarget] = useState(null);
 
-    const isLecturerOrAdmin = user?.role === 'lecturer' || user?.role === 'admin';
-    const isLecturerOnly = user?.role === 'lecturer';
+    const isNonLearnerAccount = user?.role === 'lecturer' || user?.role === 'admin';
+    const hasStudentCourses =
+        !isNonLearnerAccount &&
+        (!isCanvasTeacher ||
+            courses.some((course) => !teachingCourseIds.includes(Number(course.id))));
 
     const loadDashboard = useCallback(async () => {
         setLoading(true);
@@ -127,10 +136,10 @@ export default function Dashboard() {
                         Track your per-topic performance, confidence, and personalized study recommendations.
                     </p>
                 </div>
-                {isLecturerOrAdmin && (
+                {canAccessLecturerTools && (
                     <Link
                         to="/lecturer"
-                        className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+                        className="rounded-md bg-indigo-700 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-800"
                     >
                         Open Lecturer Tools
                     </Link>
@@ -155,47 +164,71 @@ export default function Dashboard() {
                     </div>
                 ) : courses.length === 0 ? (
                     <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-sm text-slate-600">
-                        No Canvas-linked courses found for your account yet.
+                        {isCanvasTeacher ? (
+                            <p>
+                                You teach {teachingCourses.length} course
+                                {teachingCourses.length === 1 ? '' : 's'} in Canvas.{' '}
+                                <Link
+                                    to="/lecturer"
+                                    className="font-semibold text-indigo-700 underline hover:text-indigo-900"
+                                >
+                                    Open Lecturer Tools to add your course to LearnLoop →
+                                </Link>
+                            </p>
+                        ) : (
+                            <p>
+                                No Canvas-linked courses found for your account yet.{' '}
+                                <Link
+                                    to="/canvas"
+                                    className="font-semibold text-indigo-700 underline hover:text-indigo-900"
+                                >
+                                    Check your Canvas connection →
+                                </Link>
+                            </p>
+                        )}
                     </div>
                 ) : (
                     <div className="grid gap-4 sm:grid-cols-2">
-                        {courses.map((course) => (
-                            <div
-                                key={course.id}
-                                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300"
-                            >
-                                <div>
-                                    <span className="inline-block rounded-md bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
-                                        {course.code}
-                                    </span>
-                                    <h3 className="mt-2 text-lg font-semibold text-slate-900">
-                                        {course.name}
-                                    </h3>
+                        {courses.map((course) => {
+                            const teachesThisCourse =
+                                isNonLearnerAccount ||
+                                teachingCourseIds.includes(Number(course.id));
+                            const studiesThisCourse = !teachesThisCourse;
+
+                            return (
+                                <div
+                                    key={course.id}
+                                    className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300"
+                                >
+                                    <div>
+                                        <span className="inline-block rounded-md bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
+                                            {course.code}
+                                        </span>
+                                        <h3 className="mt-2 text-lg font-semibold text-slate-900">
+                                            {course.name}
+                                        </h3>
+                                    </div>
+                                    <div className="mt-4 flex flex-wrap items-center gap-2 pt-2">
+                                        {studiesThisCourse && (
+                                            <Link
+                                                to={`/courses/${course.id}`}
+                                                className="rounded-md bg-indigo-700 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-800"
+                                            >
+                                                View topics & practice
+                                            </Link>
+                                        )}
+                                        {teachesThisCourse && (
+                                            <Link
+                                                to={`/lecturer/courses/${course.id}`}
+                                                className="rounded-md bg-indigo-700 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-800"
+                                            >
+                                                Manage course (Lecturer Tools)
+                                            </Link>
+                                        )}
+                                    </div>
                                 </div>
-                                <div className="mt-4 flex flex-wrap items-center gap-2 pt-2">
-                                    {!isLecturerOnly && (
-                                        <Link
-                                            to={`/courses/${course.id}`}
-                                            className="rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
-                                        >
-                                            View topics & practice
-                                        </Link>
-                                    )}
-                                    {isLecturerOrAdmin && (
-                                        <Link
-                                            to={`/lecturer/courses/${course.id}`}
-                                            className={
-                                                isLecturerOnly
-                                                    ? 'rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700'
-                                                    : 'rounded-md border border-slate-300 px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50'
-                                            }
-                                        >
-                                            Manage course (Lecturer Tools)
-                                        </Link>
-                                    )}
-                                </div>
-                            </div>
-                        ))}
+                            );
+                        })}
                     </div>
                 )}
             </section>
@@ -224,6 +257,7 @@ export default function Dashboard() {
                                     type="button"
                                     onClick={() => handleRemoveGoalItem(g)}
                                     title="Remove"
+                                    aria-label={`Remove ${g.goal_type === 'help' ? 'help request' : 'mastery goal'} for ${g.topic?.name ?? 'topic'}`}
                                     className="ml-1 rounded-full px-1 hover:bg-black/10"
                                 >
                                     ×
@@ -235,7 +269,7 @@ export default function Dashboard() {
             )}
 
             {/* Top 5 Active Recommendations Shortlist (learners) */}
-            {!isLecturerOnly && (
+            {hasStudentCourses && (
                 <section>
                     <div className="mb-3 flex items-center justify-between">
                         <div>

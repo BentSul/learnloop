@@ -8,6 +8,7 @@ import {
 } from '../api/adaptive';
 import { CANVAS_ERROR_MESSAGES } from '../api/auth';
 import { parseApiError } from '../api/client';
+import { useAuth } from '../auth/AuthContext';
 
 function formatLocalDateTime(isoString) {
     if (!isoString) return null;
@@ -33,6 +34,7 @@ function formatLocalDateTime(isoString) {
  */
 export default function CanvasConnection() {
     const [searchParams, setSearchParams] = useSearchParams();
+    const { refreshTeachingCourses } = useAuth();
 
     const [status, setStatus] = useState(null);
     const [tokenInput, setTokenInput] = useState('');
@@ -62,6 +64,7 @@ export default function CanvasConnection() {
         if (connectedParam === '1') {
             setFeedback('Canvas connected');
             setSearchParams({}, { replace: true });
+            refreshTeachingCourses();
         } else if (errorParam) {
             setError(
                 CANVAS_ERROR_MESSAGES[errorParam] ??
@@ -105,6 +108,7 @@ export default function CanvasConnection() {
             const nextStatus = await connectCanvasToken(submittedToken);
             setStatus(nextStatus);
             setFeedback('Canvas connected');
+            await refreshTeachingCourses();
         } catch (err) {
             const data = err?.response?.data;
             const fieldErrs = data?.errors
@@ -126,7 +130,7 @@ export default function CanvasConnection() {
         setErrorList([]);
         try {
             await disconnectCanvasToken();
-            await loadStatus();
+            await Promise.all([loadStatus(), refreshTeachingCourses()]);
             setFeedback(
                 'Disconnected from Canvas. Your token has been deleted; previously synced evidence remains in your learning history.',
             );

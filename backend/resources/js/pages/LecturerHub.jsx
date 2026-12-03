@@ -8,6 +8,7 @@ import {
     fetchTeachingCanvasCourses,
 } from '../api/adaptive';
 import { parseApiError } from '../api/client';
+import { useAuth } from '../auth/AuthContext';
 import LecturerCanvasMapping from '../components/LecturerCanvasMapping';
 import LecturerClassOverview from '../components/LecturerClassOverview';
 import LecturerHelpRequests from '../components/LecturerHelpRequests';
@@ -23,6 +24,7 @@ const TABS = [
 export default function LecturerHub() {
     const { courseId } = useParams();
     const navigate = useNavigate();
+    const { user, refreshTeachingCourses } = useAuth();
 
     const [courses, setCourses] = useState([]);
     const [topics, setTopics] = useState([]);
@@ -44,8 +46,24 @@ export default function LecturerHub() {
     const loadMyCourses = useCallback(async () => {
         setLoadingCourses(true);
         try {
-            const res = await fetchMyCourses();
-            const list = Array.isArray(res) ? res : res?.data ?? [];
+            const [res, teachingList] = await Promise.all([
+                fetchMyCourses(),
+                user?.role === 'admin' || user?.role === 'lecturer'
+                    ? Promise.resolve(null)
+                    : fetchTeachingCanvasCourses()
+                          .then((r) => r?.data ?? (Array.isArray(r) ? r : []))
+                          .catch(() => null),
+            ]);
+            let list = Array.isArray(res) ? res : res?.data ?? [];
+            if (Array.isArray(teachingList)) {
+                const taughtIds = new Set(
+                    teachingList
+                        .map((c) => c.learnloop_course_id)
+                        .filter((id) => id !== null && id !== undefined)
+                        .map((id) => Number(id)),
+                );
+                list = list.filter((c) => taughtIds.has(Number(c.id)));
+            }
             setCourses(list);
             return list;
         } catch (err) {
@@ -54,7 +72,7 @@ export default function LecturerHub() {
         } finally {
             setLoadingCourses(false);
         }
-    }, []);
+    }, [user?.role]);
 
     const loadCanvasTeachingCourses = useCallback(async () => {
         setLoadingCanvasCourses(true);
@@ -138,7 +156,11 @@ export default function LecturerHub() {
             const created = await addCanvasCourse({
                 canvas_course_id: String(canvasCourseId),
             });
-            await Promise.all([loadMyCourses(), loadCanvasTeachingCourses()]);
+            await Promise.all([
+                loadMyCourses(),
+                loadCanvasTeachingCourses(),
+                refreshTeachingCourses(),
+            ]);
             if (created?.id) {
                 setShowAddCoursePanel(false);
                 navigate(`/lecturer/courses/${created.id}`);

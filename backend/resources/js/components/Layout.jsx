@@ -8,16 +8,17 @@ const linkClass = ({ isActive }) =>
 
 /** Layout for signed-in pages: top navigation + page content. */
 export default function Layout() {
-    const { user, logout } = useAuth();
+    const { user, logout, canAccessLecturerTools, isCanvasTeacher } = useAuth();
     const navigate = useNavigate();
 
-    const isLecturerOrAdmin = user?.role === 'lecturer' || user?.role === 'admin';
-    const isLecturerOnly = user?.role === 'lecturer';
+    const isNonLearnerAccount = user?.role === 'lecturer' || user?.role === 'admin';
+    const displayRole =
+        user?.role === 'student' && isCanvasTeacher ? 'lecturer' : user?.role;
 
     const navItems = [
         { to: '/dashboard', label: 'Dashboard' },
-        ...(!isLecturerOnly ? [{ to: '/recommendations', label: 'Recommendations' }] : []),
-        ...(isLecturerOrAdmin ? [{ to: '/lecturer', label: 'Lecturer Tools' }] : []),
+        ...(!isNonLearnerAccount ? [{ to: '/recommendations', label: 'Recommendations' }] : []),
+        ...(canAccessLecturerTools ? [{ to: '/lecturer', label: 'Lecturer Tools' }] : []),
         { to: '/canvas', label: 'Canvas' },
         { to: '/privacy', label: 'Privacy' },
     ];
@@ -57,7 +58,7 @@ export default function Layout() {
                                 {user.name}
                             </span>
                             <span className="hidden rounded-full bg-slate-100 px-2 py-0.5 text-xs capitalize text-slate-600 sm:inline">
-                                {user.role}
+                                {displayRole}
                             </span>
                             <button
                                 type="button"
