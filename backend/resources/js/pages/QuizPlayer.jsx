@@ -4,6 +4,23 @@ import { fetchAttempt, saveAttemptAnswer, submitAttempt } from '../api/adaptive'
 import { parseApiError } from '../api/client';
 import SubmitAttemptDialog from '../components/SubmitAttemptDialog';
 
+const DIFFICULTY_STYLES = {
+    easy: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    medium: 'border-amber-200 bg-amber-50 text-amber-800',
+    hard: 'border-rose-200 bg-rose-50 text-rose-800',
+};
+
+function DifficultyBadge({ difficulty }) {
+    if (!difficulty) return null;
+    const key = String(difficulty).toLowerCase();
+    const cls = DIFFICULTY_STYLES[key] ?? 'border-slate-200 bg-slate-100 text-slate-700';
+    return (
+        <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${cls}`}>
+            {key}
+        </span>
+    );
+}
+
 /**
  * Practice & Revision Quiz Player (AGENTS.md §9, spec §6.4–§6.8, v0.8 §5).
  *
@@ -206,6 +223,7 @@ export default function QuizPlayer() {
                                         Question {q.position}
                                     </span>
                                     <div className="flex items-center gap-2">
+                                        <DifficultyBadge difficulty={q.difficulty ?? res?.difficulty} />
                                         <span
                                             className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                                                 res?.correct
@@ -293,13 +311,16 @@ export default function QuizPlayer() {
                             key={q.question_id}
                             className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
                         >
-                            <div className="flex items-center justify-between text-xs text-slate-500">
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                                 <span className="font-semibold uppercase tracking-wide">
                                     Question {q.position}
                                 </span>
-                                <span>
-                                    {q.max_marks} {Number(q.max_marks) === 1 ? 'mark' : 'marks'}
-                                </span>
+                                <div className="flex items-center gap-2">
+                                    <DifficultyBadge difficulty={q.difficulty} />
+                                    <span>
+                                        {q.max_marks} {Number(q.max_marks) === 1 ? 'mark' : 'marks'}
+                                    </span>
+                                </div>
                             </div>
 
                             <p className="mt-2 text-base font-medium text-slate-900">{q.text}</p>

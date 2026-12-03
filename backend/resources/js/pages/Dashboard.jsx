@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
     acceptRecommendation,
     dismissRecommendation,
+    fetchCourseTopics,
     fetchMyCourses,
     fetchMyGoals,
     fetchRecommendationShortlist,
@@ -51,15 +52,33 @@ export default function Dashboard() {
                 fetchRecommendationShortlist(),
                 fetchMyGoals(),
             ]);
-            setCourses(Array.isArray(coursesRes) ? coursesRes : coursesRes?.data ?? []);
+            const courseList = Array.isArray(coursesRes) ? coursesRes : coursesRes?.data ?? [];
+            setCourses(courseList);
             setShortlist(shortlistRes?.data ?? []);
             setGoals(Array.isArray(goalsRes) ? goalsRes : goalsRes?.data ?? []);
+
+            // Trigger the backend's 15-minute smart sync check per course in the background
+            // so newly posted Canvas grades refresh recommendations automatically.
+            if (user?.role !== 'lecturer' && courseList.length > 0) {
+                Promise.allSettled(
+                    courseList.map((course) => fetchCourseTopics(course.id)),
+                ).then(async (settled) => {
+                    if (settled.some((r) => r.status === 'fulfilled')) {
+                        try {
+                            const refreshed = await fetchRecommendationShortlist();
+                            setShortlist(refreshed?.data ?? []);
+                        } catch {
+                            // Keep initial shortlist on transient error.
+                        }
+                    }
+                });
+            }
         } catch (err) {
             setError(parseApiError(err).message);
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [user?.role]);
 
     useEffect(() => {
         loadDashboard();

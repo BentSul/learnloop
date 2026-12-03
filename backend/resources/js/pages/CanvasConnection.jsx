@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
     connectCanvasToken,
     disconnectCanvasToken,
     fetchCanvasStatus,
+    fetchMyCourses,
     startCanvasOAuthConnect,
+    syncCourseNow,
 } from '../api/adaptive';
 import { CANVAS_ERROR_MESSAGES } from '../api/auth';
 import { parseApiError } from '../api/client';
@@ -43,8 +45,25 @@ export default function CanvasConnection() {
     const [startingOAuth, setStartingOAuth] = useState(false);
     const [disconnecting, setDisconnecting] = useState(false);
     const [feedback, setFeedback] = useState(null);
+    const [autoSyncReady, setAutoSyncReady] = useState(false);
     const [error, setError] = useState(null);
     const [errorList, setErrorList] = useState([]);
+
+    const autoSyncEnrolledCourses = useCallback(async () => {
+        try {
+            const coursesRes = await fetchMyCourses();
+            const courses = Array.isArray(coursesRes) ? coursesRes : coursesRes?.data ?? [];
+            if (courses.length === 0) {
+                return 0;
+            }
+            const results = await Promise.allSettled(
+                courses.map((course) => syncCourseNow(course.id)),
+            );
+            return results.filter((r) => r.status === 'fulfilled').length;
+        } catch {
+            return 0;
+        }
+    }, []);
 
     const loadStatus = useCallback(async () => {
         setLoading(true);
@@ -62,9 +81,18 @@ export default function CanvasConnection() {
         const connectedParam = searchParams.get('canvas_connected');
         const errorParam = searchParams.get('canvas_error');
         if (connectedParam === '1') {
-            setFeedback('Canvas connected');
+            setFeedback('Canvas connected — syncing your courses and grades…');
             setSearchParams({}, { replace: true });
-            refreshTeachingCourses();
+            Promise.all([refreshTeachingCourses(), autoSyncEnrolledCourses()]).then(
+                ([, syncedCount]) => {
+                    setAutoSyncReady(true);
+                    setFeedback(
+                        syncedCount > 0
+                            ? `Canvas connected — automatically synced ${syncedCount} ${syncedCount === 1 ? 'course' : 'courses'}.`
+                            : 'Canvas connected.',
+                    );
+                },
+            );
         } else if (errorParam) {
             setError(
                 CANVAS_ERROR_MESSAGES[errorParam] ??
@@ -73,7 +101,7 @@ export default function CanvasConnection() {
             setSearchParams({}, { replace: true });
         }
         loadStatus();
-    }, [loadStatus, searchParams, setSearchParams]);
+        }, [loadStatus, searchParams, setSearchParams, refreshTeachingCourses, autoSyncEnrolledCourses]);
 
     const handleOAuthConnect = async () => {
         setStartingOAuth(true);
@@ -101,14 +129,24 @@ export default function CanvasConnection() {
         setTokenInput('');
         setSubmitting(true);
         setFeedback(null);
+        setAutoSyncReady(false);
         setError(null);
         setErrorList([]);
 
         try {
             const nextStatus = await connectCanvasToken(submittedToken);
             setStatus(nextStatus);
-            setFeedback('Canvas connected');
-            await refreshTeachingCourses();
+            setFeedback('Canvas connected — syncing your courses and grades…');
+            const [, syncedCount] = await Promise.all([
+                refreshTeachingCourses(),
+                autoSyncEnrolledCourses(),
+            ]);
+            setAutoSyncReady(true);
+            setFeedback(
+                syncedCount > 0
+                    ? `Canvas connected — automatically synced ${syncedCount} ${syncedCount === 1 ? 'course' : 'courses'}.`
+                    : 'Canvas connected.',
+            );
         } catch (err) {
             const data = err?.response?.data;
             const fieldErrs = data?.errors
@@ -126,6 +164,7 @@ export default function CanvasConnection() {
     const handleDisconnect = async () => {
         setDisconnecting(true);
         setFeedback(null);
+        setAutoSyncReady(false);
         setError(null);
         setErrorList([]);
         try {
@@ -162,8 +201,16 @@ export default function CanvasConnection() {
             </div>
 
             {feedback && (
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-                    {feedback}
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+                    <span>{feedback}</span>
+                    {autoSyncReady && (
+                        <Link
+                            to="/dashboard"
+                            className="font-semibold text-emerald-900 underline hover:text-emerald-950"
+                        >
+                            Go to Dashboard →
+                        </Link>
+                    )}
                 </div>
             )}
 
