@@ -32,22 +32,9 @@ export default function Privacy() {
         setDownloadFeedback(null);
         setDownloadError(null);
         try {
-            const token = tokenStore.get();
-            const res = await fetch('/api/me/data-export', {
-                method: 'GET',
-                headers: {
-                    Accept: 'application/json',
-                    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-                },
-            });
-
-            if (!res.ok) {
-                const fallbackData = await exportMyData();
-                triggerJsonDownload(fallbackData);
-            } else {
-                const json = await res.json();
-                triggerJsonDownload(json);
-            }
+            // The shared API client already sends the Bearer token and signs the user out on 401.
+            const data = await exportMyData();
+            triggerJsonDownload(data);
             setDownloadFeedback('Your data export has been downloaded.');
         } catch (err) {
             setDownloadError(parseApiError(err).message);

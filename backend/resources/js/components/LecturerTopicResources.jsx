@@ -7,6 +7,7 @@ import {
     updateTopicResource,
 } from '../api/adaptive';
 import { parseApiError } from '../api/client';
+import { safeHttpUrl } from '../utils/safeUrl';
 import { useDialog } from './useDialog';
 
 function DialogBox({ onClose, children, ...props }) {
@@ -285,7 +286,7 @@ export default function LecturerTopicResources({
                             >
                                 <div className="min-w-0 flex-1">
                                     <a
-                                        href={item.url}
+                                        href={safeHttpUrl(item.url) ?? undefined}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="font-semibold text-indigo-700 hover:underline"
@@ -345,7 +346,7 @@ export default function LecturerTopicResources({
                                 <div className="min-w-0 flex-1">
                                     <div className="flex flex-wrap items-center gap-2">
                                         <a
-                                            href={res.url}
+                                            href={safeHttpUrl(res.url) ?? undefined}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="font-semibold text-indigo-700 hover:underline"

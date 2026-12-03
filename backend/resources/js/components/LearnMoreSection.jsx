@@ -1,3 +1,5 @@
+import { safeHttpUrl } from '../utils/safeUrl';
+
 const KIND_META = {
     video: { icon: '▶', label: 'Video' },
     reading: { icon: '📖', label: 'Reading' },
@@ -21,7 +23,7 @@ export default function LearnMoreSection({ resources = [], findVideosUrl = null 
                 <span className="font-semibold text-slate-800">Learn more</span>
                 {findVideosUrl && (
                     <a
-                        href={findVideosUrl}
+                        href={safeHttpUrl(findVideosUrl) ?? undefined}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 font-medium text-indigo-700 hover:underline"
@@ -49,7 +51,7 @@ export default function LearnMoreSection({ resources = [], findVideosUrl = null 
                                 <div className="min-w-0 flex-1">
                                     <div className="flex flex-wrap items-center gap-1.5">
                                         <a
-                                            href={res.url}
+                                            href={safeHttpUrl(res.url) ?? undefined}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="font-medium text-indigo-700 hover:underline"

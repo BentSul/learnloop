@@ -5,6 +5,7 @@ import '../css/app.css';
 import { AuthProvider } from './auth/AuthContext';
 import { GuestOnly, RequireAuth } from './auth/guards';
 import Layout from './components/Layout';
+import ErrorBoundary from './components/ErrorBoundary';
 import CanvasAuthCallback from './pages/CanvasAuthCallback';
 import CanvasConnection from './pages/CanvasConnection';
 import CourseDetail from './pages/CourseDetail';
@@ -57,6 +58,8 @@ function App() {
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
-        <App />
+        <ErrorBoundary>
+            <App />
+        </ErrorBoundary>
     </StrictMode>,
 );
