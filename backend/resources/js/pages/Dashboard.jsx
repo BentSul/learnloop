@@ -34,10 +34,12 @@ export default function Dashboard() {
     const [busyId, setBusyId] = useState(null);
     const [postponeTarget, setPostponeTarget] = useState(null);
 
-    const isNonLearnerAccount = user?.role === 'lecturer' || user?.role === 'admin';
+    const isLecturerOnly = user?.role === 'lecturer';
+    const isAdmin = user?.role === 'admin';
     const hasStudentCourses =
-        !isNonLearnerAccount &&
-        (!isCanvasTeacher ||
+        !isLecturerOnly &&
+        (isAdmin ||
+            !isCanvasTeacher ||
             courses.some((course) => !teachingCourseIds.includes(Number(course.id))));
 
     const loadDashboard = useCallback(async () => {
@@ -190,10 +192,11 @@ export default function Dashboard() {
                 ) : (
                     <div className="grid gap-4 sm:grid-cols-2">
                         {courses.map((course) => {
+                            const teachesInCanvas = teachingCourseIds.includes(Number(course.id));
                             const teachesThisCourse =
-                                isNonLearnerAccount ||
-                                teachingCourseIds.includes(Number(course.id));
-                            const studiesThisCourse = !teachesThisCourse;
+                                isLecturerOnly || isAdmin || teachesInCanvas;
+                            const studiesThisCourse =
+                                !isLecturerOnly && !teachesInCanvas;
 
                             return (
                                 <div
@@ -220,7 +223,11 @@ export default function Dashboard() {
                                         {teachesThisCourse && (
                                             <Link
                                                 to={`/lecturer/courses/${course.id}`}
-                                                className="rounded-md bg-indigo-700 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-800"
+                                                className={
+                                                    studiesThisCourse
+                                                        ? 'rounded-md border border-slate-300 px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50'
+                                                        : 'rounded-md bg-indigo-700 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-800'
+                                                }
                                             >
                                                 Manage course (Lecturer Tools)
                                             </Link>

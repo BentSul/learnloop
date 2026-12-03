@@ -11,13 +11,13 @@ export default function Layout() {
     const { user, logout, canAccessLecturerTools, isCanvasTeacher } = useAuth();
     const navigate = useNavigate();
 
-    const isNonLearnerAccount = user?.role === 'lecturer' || user?.role === 'admin';
+    const isLecturerOnly = user?.role === 'lecturer';
     const displayRole =
         user?.role === 'student' && isCanvasTeacher ? 'lecturer' : user?.role;
 
     const navItems = [
         { to: '/dashboard', label: 'Dashboard' },
-        ...(!isNonLearnerAccount ? [{ to: '/recommendations', label: 'Recommendations' }] : []),
+        ...(!isLecturerOnly ? [{ to: '/recommendations', label: 'Recommendations' }] : []),
         ...(canAccessLecturerTools ? [{ to: '/lecturer', label: 'Lecturer Tools' }] : []),
         { to: '/canvas', label: 'Canvas' },
         { to: '/privacy', label: 'Privacy' },
