@@ -13,12 +13,19 @@ use Illuminate\Console\Command;
  */
 class MakeAdmin extends Command
 {
-    protected $signature = 'learnloop:make-admin {emails* : Email addresses of registered accounts}';
+    protected $signature = 'learnloop:make-admin {emails* : Email addresses of registered accounts} {--role=admin : Role to assign (admin, lecturer, or student)}';
 
-    protected $description = 'Make registered LearnLoop accounts admins';
+    protected $description = 'Set the LearnLoop role (admin, lecturer, or student) on registered accounts';
 
     public function handle(): int
     {
+        $role = strtolower(trim((string) $this->option('role')));
+        if (! in_array($role, ['admin', 'lecturer', 'student'], true)) {
+            $this->error('Role must be admin, lecturer, or student.');
+
+            return self::FAILURE;
+        }
+
         foreach ((array) $this->argument('emails') as $email) {
             $email = trim((string) $email);
             if ($email === '') {
@@ -31,8 +38,9 @@ class MakeAdmin extends Command
                 continue;
             }
 
-            $user->forceFill(['role' => 'admin'])->save();
-            $this->info("{$email} is now an admin.");
+            $user->forceFill(['role' => $role])->save();
+            $article = $role === 'admin' ? 'an' : 'a';
+            $this->info("{$email} is now {$article} {$role}.");
         }
 
         return self::SUCCESS;

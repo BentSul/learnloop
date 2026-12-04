@@ -31,6 +31,7 @@ final class LearnerAttemptView
                     'position' => $item->position,
                     'type' => $item->question_type_snapshot,
                     'text' => $item->question_text_snapshot,
+                    'difficulty' => $item->difficulty_snapshot,
                     'max_marks' => (float) $item->max_marks_snapshot,
                     // Options in the frozen display order, ids + text only.
                     'options' => array_values(array_map(

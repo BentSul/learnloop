@@ -124,4 +124,22 @@ class LecturerApiTest extends TestCase
             ->assertJsonStructure(['learner', 'topics']);
         $this->getJson("/api/courses/{$this->course->id}/learners/999999")->assertNotFound();
     }
+
+    public function test_lecturer_or_admin_without_teacher_token_sees_course_learners(): void
+    {
+        $taggedLecturer = User::factory()->create(['role' => 'lecturer']);
+        Sanctum::actingAs($taggedLecturer);
+
+        $overview = $this->getJson("/api/courses/{$this->course->id}/overview")->assertOk()
+            ->assertJsonStructure(['topics', 'learners'])->json();
+        $this->assertCount(3, $overview['learners']);
+
+        $learnerId = $overview['learners'][0]['learner']['id'];
+        $this->getJson("/api/courses/{$this->course->id}/learners/{$learnerId}")->assertOk()
+            ->assertJsonStructure(['learner', 'topics']);
+
+        Sanctum::actingAs(User::where('email', 'admin@learnloop.test')->firstOrFail());
+        $adminOverview = $this->getJson("/api/courses/{$this->course->id}/overview")->assertOk()->json();
+        $this->assertCount(3, $adminOverview['learners']);
+    }
 }

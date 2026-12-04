@@ -36,7 +36,7 @@ Pending decisions (D1-R, D2–D4, D9, D13–D17) use the defaults written in the
 | Running the app, migrations and tests on the team's machine | Antigravity |
 | Reviews, spec and decision register | Claude |
 
-Do not rewrite code in an area you do not own. If it needs to change, describe the change and let the owner make it.
+Do not rewrite code in an area you do not own. If it needs to change, describe the change and let the owner make it. *(Team update: Claude is offline, so Antigravity now maintains both frontend and backend while preserving all confirmed rules T1–T4, C13, D10 and test coverage.)*
 
 ## 4. Git workflow
 
