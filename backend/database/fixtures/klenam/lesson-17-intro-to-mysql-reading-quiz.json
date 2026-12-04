@@ -1,0 +1,282 @@
+[
+  {
+    "question": "A table contains several books by the same author. Which query feature would show each author’s name only once?",
+    "type": "mcq",
+    "options": [
+      "Use DISTINCT to remove repeated names from the results",
+      "Use AUTO_INCREMENT to number repeated names in the results",
+      "Use ZEROFILL to pad repeated names in the results",
+      "Use UNSIGNED to exclude repeated names from the results"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Use DISTINCT to remove repeated names from the results"
+  },
+  {
+    "question": "A table was just created, but a student is unsure whether its columns and data types are correct. Which command is the best debugging aid?",
+    "type": "mcq",
+    "options": [
+      "Use GRANT to inspect the table’s user access privileges",
+      "Use DESCRIBE to inspect the table’s defined structure",
+      "Use SOURCE to inspect and execute an external SQL file",
+      "Use DELETE to inspect and remove the table’s records"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Use DESCRIBE to inspect the table’s defined structure"
+  },
+  {
+    "question": "Why can adding an index make searches on a large table much faster?",
+    "type": "mcq",
+    "options": [
+      "It stores each row across several separate database tables",
+      "It converts every table value into a shorter character string",
+      "It helps MySQL find matches without scanning every row",
+      "It prevents authorized users from inserting any additional records"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: It helps MySQL find matches without scanning every row"
+  },
+  {
+    "question": "Why might an index on a long title column include only the first 20 characters?",
+    "type": "mcq",
+    "options": [
+      "To convert the title column into the table’s primary key",
+      "To reduce index size while still distinguishing most titles",
+      "To prevent complete titles from appearing in SELECT query results",
+      "To make every stored title exactly 20 characters long"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: To reduce index size while still distinguishing most titles"
+  },
+  {
+    "question": "After creating the publications database, why run the following command?\n\nUSE publications;",
+    "type": "mcq",
+    "options": [
+      "To remove all existing tables currently stored in that database",
+      "To convert that database into a separate MySQL server",
+      "To list every user permitted to access that database",
+      "To select that database for commands that follow"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: To select that database for commands that follow"
+  },
+  {
+    "question": "A developer needs to store a GIF image without associating its bytes with a character set. Which family of data types is suitable?",
+    "type": "mcq",
+    "options": [
+      "Use the BINARY or VARBINARY family of data types",
+      "Use the FLOAT or DOUBLE family of numeric types",
+      "Use the CHAR or VARCHAR family of character types",
+      "Use the DATE or TIME family of temporal types"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Use the BINARY or VARBINARY family of data types"
+  },
+  {
+    "question": "Which design best matches the reading’s guidance for storing book titles of widely different lengths and four-digit publication years?",
+    "type": "mcq",
+    "options": [
+      "Use CHAR for titles and VARCHAR for publication years",
+      "Use YEAR for titles and BLOB for publication years",
+      "Use VARCHAR for titles and CHAR for publication years",
+      "Use BINARY for titles and TEXT for publication years"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Use VARCHAR for titles and CHAR for publication years"
+  },
+  {
+    "question": "Why does MySQL use a semicolon at the end of a command?",
+    "type": "mcq",
+    "options": [
+      "It converts all lowercase keywords into their uppercase equivalents",
+      "It asks MySQL to display detailed information about its connection",
+      "It prevents the command from changing any stored database information",
+      "It ends the command while allowing input across several lines"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: It ends the command while allowing input across several lines"
+  },
+  {
+    "question": "Why should a PHP script normally use a specially created MySQL user instead of the root account?",
+    "type": "mcq",
+    "options": [
+      "The root account works only through an interactive command-line session",
+      "The root account cannot access tables that PHP has created",
+      "A special user makes every database query strictly case-sensitive",
+      "A special user can be limited to its required privileges"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: A special user can be limited to its required privileges"
+  },
+  {
+    "question": "Why was `CHAR(4)` chosen instead of the `YEAR` type for publication years in the `classics` table?",
+    "type": "mcq",
+    "options": [
+      "The YEAR type requires every table to have a FULLTEXT index",
+      "The YEAR type cannot represent several older publication years",
+      "The YEAR type always pads every stored value with blank spaces",
+      "The YEAR type stores only dates occurring after the year 2037"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The YEAR type cannot represent several older publication years"
+  },
+  {
+    "question": "Which method would be most appropriate for a PHP script that needs to interact with MySQL automatically?",
+    "type": "mcq",
+    "options": [
+      "A command-line connection manually entered by an authorized user",
+      "A database connection established through the PHP language",
+      "A web interface manually opened in a standard browser",
+      "An SSH session manually opened by a system administrator"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: A database connection established through the PHP language"
+  },
+  {
+    "question": "Why could the populated `classics` table not immediately add an ISBN column as a primary key before ISBN values were entered?",
+    "type": "mcq",
+    "options": [
+      "A primary key can contain only four-digit publication years",
+      "The existing rows would initially contain duplicate NULL values",
+      "A populated table cannot have any additional columns added later",
+      "An ISBN column must always use a standard INTEGER data type"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The existing rows would initially contain duplicate NULL values"
+  },
+  {
+    "question": "When is a VARCHAR field generally a better choice than a TEXT field?",
+    "type": "mcq",
+    "options": [
+      "When the field needs to store unencoded raw image bytes",
+      "When the field must reject every possible default value",
+      "When no reasonable maximum field length can be estimated",
+      "When the whole field needs to be searched efficiently"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: When the whole field needs to be searched efficiently"
+  },
+  {
+    "question": "Which situation is best suited to a FULLTEXT index?",
+    "type": "mcq",
+    "options": [
+      "Restricting a numeric field to zero and other positive values",
+      "Recording the current time whenever an existing record changes",
+      "Searching for words across the author and title columns",
+      "Assigning a unique numeric value to every newly inserted row"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Searching for words across the author and title columns"
+  },
+  {
+    "question": "What does the MySQL prompt \"->\" usually indicate?",
+    "type": "mcq",
+    "options": [
+      "MySQL is waiting for the command’s next line of input",
+      "MySQL has encountered an error and closed the current session",
+      "MySQL has successfully selected a different active database",
+      "MySQL is ready to accept a completely separate command"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: MySQL is waiting for the command’s next line of input"
+  },
+  {
+    "question": "Why should a database designer choose the smallest numeric type that can safely hold all expected values?",
+    "type": "mcq",
+    "options": [
+      "It keeps the database smaller and quicker to access",
+      "It allows floating-point values to become unsigned whole numbers",
+      "It eliminates the need to create indexes for database tables",
+      "It makes all stored numeric values display as written words"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: It keeps the database smaller and quicker to access"
+  },
+  {
+    "question": "What information does this SQL command request?\n\nSELECT title FROM publications WHERE author = 'Charles Dickens';",
+    "type": "mcq",
+    "options": [
+      "The publication years associated with all recorded titles",
+      "The titles of works written by Charles Dickens",
+      "Every author recorded anywhere in the publications database",
+      "Every field stored anywhere in the publications database"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The titles of works written by Charles Dickens"
+  },
+  {
+    "question": "A field should hold only zero or positive whole numbers. Which qualifier helps express that requirement?",
+    "type": "mcq",
+    "options": [
+      "Use DISTINCT to prevent every repeated numeric field value",
+      "Use UNSIGNED to disallow negative numeric field values",
+      "Use FULLTEXT to restrict the field to positive search terms",
+      "Use ZEROFILL to reject values containing any leading zeros"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Use UNSIGNED to disallow negative numeric field values"
+  },
+  {
+    "question": "Why should the DROP command be used with particular caution?",
+    "type": "mcq",
+    "options": [
+      "It may convert every numeric value into a character string",
+      "It may permanently delete a column, table, or database",
+      "It may silently grant root privileges to another database user",
+      "It may prevent MySQL from recognizing semicolons in later commands"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: It may permanently delete a column, table, or database"
+  },
+  {
+    "question": "What access does this command give Jim?\n\nGRANT ALL ON publications.* TO 'jim'@'localhost' IDENTIFIED BY 'mypasswd';",
+    "type": "mcq",
+    "options": [
+      "Full access to the publications database and its objects",
+      "Read-only access to every database located on the server",
+      "Permission to connect from every available local or remote computer",
+      "Full access to only one table whose name is publications"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Full access to the publications database and its objects"
+  }
+]

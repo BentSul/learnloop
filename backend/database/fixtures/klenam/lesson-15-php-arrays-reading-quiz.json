@@ -1,0 +1,212 @@
+[
+  {
+    "question": "How do `each` and `list` cooperate when walking through an associative array?",
+    "type": "mcq",
+    "options": [
+      "`list` sorts the keys, and `each` retrieves values in order",
+      "`each` counts the remaining pairs, and `list` resets the pointer",
+      "`each` returns a key-value pair, and `list` assigns its parts",
+      "`list` returns a key-value pair, and `each` converts its parts"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: `each` returns a key-value pair, and `list` assigns its parts"
+  },
+  {
+    "question": "What does this statement do?\n\necho $products['misc']['glue'];",
+    "type": "mcq",
+    "options": [
+      "It retrieves the complete `misc` and `glue` arrays recursively",
+      "It appends `glue` at the next position within `misc`",
+      "It retrieves the value under `glue` within `misc`",
+      "It counts all `glue` elements stored within the `misc` section"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: It retrieves the value under `glue` within `misc`"
+  },
+  {
+    "question": "Why does the text generally recommend appending values this way instead of assigning consecutive numeric indexes explicitly?\n\n$paper[] = value",
+    "type": "mcq",
+    "options": [
+      "It saves typing and simplifies later index changes",
+      "It replaces numeric indexes with descriptive string keys",
+      "It prevents duplicate values from being inserted later",
+      "It sorts values automatically during insertion"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: It saves typing and simplifies later index changes"
+  },
+  {
+    "question": "What does the `=>` operator accomplish inside an array declaration?",
+    "type": "mcq",
+    "options": [
+      "It links an array key with its assigned value",
+      "It moves the internal array pointer to a selected key",
+      "It appends a value at the next available numeric position",
+      "It compares an array key with an existing variable"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: It links an array key with its assigned value"
+  },
+  {
+    "question": "Why does the text place output containing a tab escape between preformatted-text tags?\n\n\\t\n<pre>...</pre>",
+    "type": "mcq",
+    "options": [
+      "The tags convert tab characters into associative array keys automatically",
+      "The tags stop PHP from interpreting escape characters in strings",
+      "The tags preserve whitespace so tabs affect the displayed layout",
+      "The tags make browsers sort all tab-separated values before display"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The tags preserve whitespace so tabs affect the displayed layout"
+  },
+  {
+    "question": "What happens to the item variable as this loop runs?\n\nforeach($paper as $item)",
+    "type": "mcq",
+    "options": [
+      "It receives each array value in turn",
+      "It remains assigned to the array's first value throughout",
+      "It stores the total number of values in the array",
+      "It receives each numeric index without receiving its value"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: It receives each array value in turn"
+  },
+  {
+    "question": "A card game needs the elements of a deck placed in random order. Which function is designed for this task?",
+    "type": "mcq",
+    "options": [
+      "Use `rsort($cards)` to randomize the deck",
+      "Use `explode($cards)` to randomize the deck",
+      "Use `shuffle($cards)` to randomize the deck",
+      "Use `reset($cards)` to randomize the deck"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Use `shuffle($cards)` to randomize the deck"
+  },
+  {
+    "question": "A program must sort an array's values numerically rather than compare them as strings. Which call meets that requirement?",
+    "type": "mcq",
+    "options": [
+      "Use `sort($values, SORT_NUMERIC);` for numeric comparison",
+      "Use `sort($values, SORT_STRING);` for numeric comparison",
+      "Use `shuffle($values, SORT_NUMERIC);` for numeric comparison",
+      "Use `count($values, SORT_NUMERIC);` for numeric comparison"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Use `sort($values, SORT_NUMERIC);` for numeric comparison"
+  },
+  {
+    "question": "Why does this call use quoted names without `$` symbols?\n\ncompact('fname', 'sname')",
+    "type": "mcq",
+    "options": [
+      "It needs variable names to locate their current stored values",
+      "Names containing `$` would overwrite the corresponding original variables",
+      "The quoted names make the resulting array use numeric indexes",
+      "It accepts literal values but rejects all direct variable references"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: It needs variable names to locate their current stored values"
+  },
+  {
+    "question": "A programmer needs to store page titles, body content, links, and headings clearly. Which approach best follows the text?",
+    "type": "mcq",
+    "options": [
+      "Use one combined string with spaces separating all stored items",
+      "Use an associative array with descriptive keys for each item",
+      "Use separate variables whose names are identical for every item",
+      "Use a numeric array ordered by the length of each string"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Use an associative array with descriptive keys for each item"
+  },
+  {
+    "question": "What is the main conceptual difference between a key and a value in an associative array?",
+    "type": "mcq",
+    "options": [
+      "A key temporarily stores data, while its value sets the position",
+      "A key sorts an element, while its value controls the display",
+      "A key must be numeric, while its value must be descriptive text",
+      "A key identifies an element, while its value stores the data"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: A key identifies an element, while its value stores the data"
+  },
+  {
+    "question": "What determines how this function divides a string into array elements?\n\nexplode",
+    "type": "mcq",
+    "options": [
+      "The sorting flag supplied as the function's second argument",
+      "The delimiter supplied as the function's first argument",
+      "The current position maintained by the internal array pointer",
+      "The total number of words detected within the supplied string"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The delimiter supplied as the function's first argument"
+  },
+  {
+    "question": "Which loop header provides both associative keys and their corresponding values during each iteration?",
+    "type": "mcq",
+    "options": [
+      "Use `foreach($paper[$key] as $value)` for each pair",
+      "Use `foreach($paper as $key => $value)` for each pair",
+      "Use `foreach($paper as $key = $value)` for each pair",
+      "Use `foreach($paper => $key as $value)` for each pair"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Use `foreach($paper as $key => $value)` for each pair"
+  },
+  {
+    "question": "What is the key difference between these two function calls?\n\nreset($fred)\nend($fred)",
+    "type": "mcq",
+    "options": [
+      "`reset` moves to the first element; `end` moves to the last",
+      "`reset` returns a key; `end` returns the total element count",
+      "`reset` handles numeric arrays; `end` handles associative arrays only",
+      "`reset` sorts in ascending order; `end` sorts in descending order"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: `reset` moves to the first element; `end` moves to the last"
+  },
+  {
+    "question": "Why are two nested `foreach` loops appropriate for displaying a two-dimensional product array?",
+    "type": "mcq",
+    "options": [
+      "The outer loop sorts keys; the inner sorts their associated values",
+      "The outer loop counts entries; the inner resets each selected section",
+      "The outer loop handles strings; the inner handles numeric values only",
+      "The outer loop selects a section; the inner processes its entries"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The outer loop selects a section; the inner processes its entries"
+  }
+]

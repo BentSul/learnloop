@@ -125,4 +125,40 @@ class HostingTest extends TestCase
         }
         $this->postJson('/api/auth/login', ['email' => 'nobody@example.com', 'password' => 'wrong'])->assertStatus(429);
     }
+
+    public function test_ashesi_seeder_and_auto_course_discovery_on_token_connect(): void
+    {
+        config(['adaptive.canvas.adapter' => 'hybrid', 'adaptive.canvas.base_url' => self::BASE]);
+
+        $this->artisan('learnloop:seed-ashesi')->assertSuccessful();
+        $this->artisan('learnloop:seed-ashesi')->assertSuccessful(); // idempotent
+
+        $cs222 = Course::where('code', 'CS222')->firstOrFail();
+        $this->assertGreaterThanOrEqual(3, $cs222->topics()->count());
+
+        // A teammate connects a token and is taking both a sibling section (CS222_B) and a brand-new course (BUSA210_A).
+        Http::fake([
+            self::BASE.'/api/v1/users/self' => Http::response(['id' => 77701]),
+            self::BASE.'/api/v1/courses?*' => Http::response([
+                ['id' => 9901, 'name' => '[26-27_SEM1_CS222_B] - Data Structures and Algorithms', 'course_code' => '26-27_SEM1_CS222_B'],
+                ['id' => 9902, 'name' => '[26-27_SEM1_BUSA210_A] - Financial Accounting', 'course_code' => '26-27_SEM1_BUSA210_A'],
+            ]),
+            self::BASE.'/api/v1/courses/9901/enrollments*' => Http::response([['type' => 'StudentEnrollment']]),
+            self::BASE.'/api/v1/courses/9902/enrollments*' => Http::response([['type' => 'StudentEnrollment']]),
+            self::BASE.'/*' => Http::response([], 404),
+        ]);
+
+        $teammate = User::factory()->create();
+        Sanctum::actingAs($teammate);
+        $this->postJson('/api/me/canvas', ['access_token' => str_repeat('z', 40)])->assertOk();
+
+        $myCourses = $this->getJson('/api/me/courses')->assertOk()->json();
+        $codes = array_column($myCourses, 'code');
+        $this->assertContains('CS222-B', $codes);
+        $this->assertContains('BUSA210-A', $codes);
+
+        // Sibling section CS222-B automatically cloned CS222's topics and questions.
+        $cs222B = Course::where('code', 'CS222-B')->firstOrFail();
+        $this->assertSame($cs222->topics()->count(), $cs222B->topics()->count());
+    }
 }

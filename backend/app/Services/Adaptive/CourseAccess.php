@@ -6,6 +6,7 @@ use App\Models\CanvasConnection;
 use App\Models\Course;
 use App\Models\User;
 use App\Services\Adaptive\Canvas\CanvasGateway;
+use App\Services\Adaptive\Canvas\CourseLinkService;
 use Illuminate\Support\Collection;
 
 /**
@@ -45,6 +46,8 @@ final class CourseAccess
     /** @return Collection<int, Course> courses the user studies or teaches */
     public function coursesFor(User $user): Collection
     {
+        CourseLinkService::discoverCoursesForUser($user);
+
         return Course::with('canvasLink')->orderBy('name')->get()
             ->filter(fn (Course $course) => $this->isLecturer($user, $course) || $this->role($user, $course) !== null)
             ->values();

@@ -13,6 +13,11 @@ if [ "$LEARNLOOP_SEED_DEMO" = "true" ]; then
   php artisan learnloop:seed-demo
 fi
 
+# Ensure Ashesi semester courses, topics, practice questions, resources, and Canvas mappings exist.
+if [ "${LEARNLOOP_SEED_ASHESI:-true}" = "true" ]; then
+  php artisan learnloop:seed-ashesi
+fi
+
 # Link real Canvas courses: LEARNLOOP_CANVAS_COURSES="12345|Web Technologies|CS341,67890|Data Structures|CS213"
 # Courses that are already linked are skipped.
 if [ -n "$LEARNLOOP_CANVAS_COURSES" ]; then

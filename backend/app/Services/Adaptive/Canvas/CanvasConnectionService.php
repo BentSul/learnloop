@@ -70,6 +70,8 @@ class CanvasConnectionService
             'revoked_at' => null,
         ]);
 
+        CourseLinkService::discoverCoursesForUser($user, true);
+
         return $this->status($user);
     }
 
