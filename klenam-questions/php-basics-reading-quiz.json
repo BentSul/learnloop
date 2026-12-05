@@ -1,0 +1,212 @@
+[
+  {
+    "question": "After a user types the page URL directly into the browser, what should $came_from contain according to the text?\n\n$came_from = $_SERVER['HTTP_REFERER'];",
+    "type": "mcq",
+    "options": [
+      "The current page's complete URL and query information",
+      "The browser's active session identifier and request number",
+      "The server's configured document-root directory and file path",
+      "An empty string containing no referring-page address"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: An empty string containing no referring-page address"
+  },
+  {
+    "question": "Why does the author recommend using global variables only when no practical alternative can be found?",
+    "type": "mcq",
+    "options": [
+      "Global variables are automatically erased whenever a function returns",
+      "Global variables cannot reliably contain strings or indexed arrays",
+      "Widely shared state makes bugs harder to locate and maintain",
+      "Widely shared state prevents functions from accepting any parameters"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Widely shared state makes bugs harder to locate and maintain"
+  },
+  {
+    "question": "Which interpretation correctly distinguishes these two expressions?\n\n$variable = 1;\n$variable == 1;",
+    "type": "mcq",
+    "options": [
+      "The first increments a value, while the second checks scope",
+      "The first creates a constant, while the second creates a variable",
+      "The first assigns a value, while the second compares values",
+      "The first compares types, while the second assigns a value"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The first assigns a value, while the second compares values"
+  },
+  {
+    "question": "What effect does this statement have?\n\n$bulletin .= $newsflash;",
+    "type": "mcq",
+    "options": [
+      "It compares the strings and stores whether they are equal",
+      "It prints both strings without changing either stored variable",
+      "It appends the news flash to the existing bulletin string",
+      "It replaces both strings with a newly defined global constant"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: It appends the news flash to the existing bulletin string"
+  },
+  {
+    "question": "If $y initially equals 0, why is -1 displayed?\n\nif ($y-- == 0) echo $y;",
+    "type": "mcq",
+    "options": [
+      "The comparison uses zero, then decrements $y before the output",
+      "The comparison decrements $y before testing it against zero",
+      "The equality operator changes zero into negative one during output",
+      "The echo statement subtracts one from every post-decremented value"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The comparison uses zero, then decrements $y before the output"
+  },
+  {
+    "question": "What PHP behavior makes the substr call possible?\n\n$number = 12345 * 67890;\necho substr($number, 3, 1);",
+    "type": "mcq",
+    "options": [
+      "The substr function reads only the integer's underlying binary form",
+      "PHP converts the number to a string for this context",
+      "The multiplication operator always produces a string rather than a number",
+      "The numeric result is permanently redefined as an indexed array"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: PHP converts the number to a string for this context"
+  },
+  {
+    "question": "Why does the output show Chris rather than Mike?\n\n$team = array('Bill', 'Mary', 'Mike', 'Chris', 'Anne');\necho $team[3];",
+    "type": "mcq",
+    "options": [
+      "PHP reserves the first three indexes for internal array information",
+      "PHP sorts string arrays alphabetically before assigning their indexes",
+      "PHP treats the index as the number of commas to skip",
+      "PHP starts indexing at zero, so Chris is the fourth element"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: PHP starts indexing at zero, so Chris is the fourth element"
+  },
+  {
+    "question": "Which proposed variable name follows all four basic naming rules presented in the chapter?",
+    "type": "mcq",
+    "options": [
+      "The variable name $2player",
+      "The variable name $player-id",
+      "The variable name $player id",
+      "The variable name $_player2"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The variable name $_player2"
+  },
+  {
+    "question": "A cleaning mixture is acceptable if it contains ammonia or bleach, but not both. Which operator directly represents that rule?",
+    "type": "mcq",
+    "options": [
+      "The logical AND operator, written as &&",
+      "The exclusive OR operator, written as xor",
+      "The logical NOT operator, written as !",
+      "The logical OR operator, written as ||"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The exclusive OR operator, written as xor"
+  },
+  {
+    "question": "Why does the function fail to prepend the text stored in $temp?\n\n$temp = \"The date is \";\necho longdate(time());\nfunction longdate($timestamp)\n{\n  return $temp . date(\"l F jS Y\", $timestamp);\n}",
+    "type": "mcq",
+    "options": [
+      "The variable must be declared after the function instead of before it",
+      "A return statement can provide dates or text but cannot combine them",
+      "The date function erases string variables before returning its result",
+      "The function cannot access an outside variable unless passed or declared global"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The function cannot access an outside variable unless passed or declared global"
+  },
+  {
+    "question": "A programmer wants these characters to appear literally inside a string rather than trigger value substitution. Which approach matches the chapter?\n\n$variable",
+    "type": "mcq",
+    "options": [
+      "Place a period directly before the variable name",
+      "Place the characters inside a single-quoted string",
+      "Declare the referenced variable as a static value",
+      "Place the characters inside a double-quoted string"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Place the characters inside a single-quoted string"
+  },
+  {
+    "question": "Why can this calculation succeed even though $pi was assigned a string?\n\n$pi = \"3.1415927\";\n$radius = 5;\necho $pi * ($radius * $radius);",
+    "type": "mcq",
+    "options": [
+      "The radius variable converts every variable in the file to integers",
+      "The echo statement performs string multiplication before displaying the result",
+      "PHP converts the numeric string to a number for multiplication",
+      "The quotation marks define $pi as a numeric constant"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: PHP converts the numeric string to a number for multiplication"
+  },
+  {
+    "question": "What does the second statement accomplish?\n\n$username = \"Fred Smith\";\n$current_user = $username;",
+    "type": "mcq",
+    "options": [
+      "It copies the value of $username into $current_user",
+      "It prints the username value under a different output label",
+      "It converts the username string into a new array element",
+      "It makes both names permanently reference one global variable"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: It copies the value of $username into $current_user"
+  },
+  {
+    "question": "Why is this assignment safer for output than directly using the superglobal value?\n\n$came_from = htmlentities($_SERVER['HTTP_REFERER']);",
+    "type": "mcq",
+    "options": [
+      "It guarantees every server supplies a valid referring-page header",
+      "It converts potentially dangerous characters into harmless HTML entities",
+      "It converts the referring URL into a predefined PHP constant",
+      "It eliminates the need to validate database commands elsewhere"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: It converts potentially dangerous characters into harmless HTML entities"
+  },
+  {
+    "question": "Why can print be used in some complex expressions where echo cannot?",
+    "type": "mcq",
+    "options": [
+      "Print has a return value, whereas echo has no return value",
+      "Print has global scope, whereas echo works only inside functions",
+      "Print converts output into HTML automatically, whereas echo does not",
+      "Print accepts unlimited parameters, whereas echo accepts only one parameter"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Print has a return value, whereas echo has no return value"
+  }
+]

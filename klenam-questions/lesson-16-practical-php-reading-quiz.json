@@ -1,0 +1,212 @@
+[
+  {
+    "question": "A program needs the first complete line of a text file rather than a fixed number of characters. Which choice best fits the task?",
+    "type": "mcq",
+    "options": [
+      "Use fgets because it retrieves one line as a string",
+      "Use fread because it always stops at the first line feed",
+      "Use file_exists because it returns the first readable file line",
+      "Use fwrite because it returns the current line before writing"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Use fgets because it retrieves one line as a string"
+  },
+  {
+    "question": "Why is opening an existing file with the `w` mode potentially destructive even if no new data is written?",
+    "type": "mcq",
+    "options": [
+      "The mode immediately replaces every character with a zero character",
+      "The mode immediately moves the existing file to temporary storage",
+      "The mode immediately truncates the existing file to zero length",
+      "The mode automatically deletes the file when its handle closes"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The mode immediately truncates the existing file to zero length"
+  },
+  {
+    "question": "How does the conversion specification format the calculated value?\n\nprintf(\"The result is $%'#15.2f\\n\", 123.42 / 12);",
+    "type": "mcq",
+    "options": [
+      "It applies width 2, fifteen decimal places, and # padding",
+      "It applies width 15, two decimal places, and zero padding",
+      "It applies width 15, twelve decimal places, and # padding",
+      "It applies width 15, two decimal places, and # padding"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: It applies width 15, two decimal places, and # padding"
+  },
+  {
+    "question": "What underlying design decision is chiefly responsible for the Y2K38 problem described in the reading?",
+    "type": "mcq",
+    "options": [
+      "Timestamps used signed 32-bit values with a limited numeric range",
+      "Years used two digits and were interpreted as occurring after 1970",
+      "Timestamps counted elapsed minutes rather than seconds from the Unix epoch",
+      "Later dates required additional month and day formatting specifiers"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Timestamps used signed 32-bit values with a limited numeric range"
+  },
+  {
+    "question": "What output is produced by the following statement?\n\nprintf(\"My name is %s. I'm %d years old, which is %X in hexadecimal\",\n  'Simon', 33, 33);",
+    "type": "mcq",
+    "options": [
+      "My name is %s. I'm %d years old, which is %X in hexadecimal",
+      "My name is Simon. I'm 33 years old, which is 21 in hexadecimal",
+      "My name is Simon. I'm 33 years old, which is 33 in hexadecimal",
+      "My name is Simon. I'm 21 years old, which is 33 in hexadecimal"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: My name is Simon. I'm 33 years old, which is 21 in hexadecimal"
+  },
+  {
+    "question": "Why must newline characters be considered when using `fread` to retrieve text spanning multiple lines?",
+    "type": "mcq",
+    "options": [
+      "They make fread stop regardless of the requested character count",
+      "They are automatically doubled whenever the file uses read mode",
+      "They count as characters within the requested amount of text",
+      "They make fread restart its count at the file's beginning"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: They count as characters within the requested amount of text"
+  },
+  {
+    "question": "The file pointer is currently at position 18. Which operation moves it to position 23 without calculating an absolute location?",
+    "type": "mcq",
+    "options": [
+      "Call fseek($fh, 5, SEEK_SET)",
+      "Call fseek($fh, 23, SEEK_END)",
+      "Call fseek($fh, 18, SEEK_SET)",
+      "Call fseek($fh, 5, SEEK_CUR)"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Call fseek($fh, 5, SEEK_CUR)"
+  },
+  {
+    "question": "A script needs to move an uploaded file from PHP's temporary server location. Which `$_FILES` value should it pass as the source to `move_uploaded_file`?",
+    "type": "mcq",
+    "options": [
+      "Pass the error field value",
+      "Pass the name field value",
+      "Pass the type field value",
+      "Pass the tmp_name field value"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Pass the tmp_name field value"
+  },
+  {
+    "question": "Why can the upload program serve both the initial form and the upload response from the same script?",
+    "type": "mcq",
+    "options": [
+      "The first request has empty $_FILES; the submitted request has upload data",
+      "The browser runs the PHP script locally before sending the selected file",
+      "The script retains the first request in $_FILES until form submission",
+      "The form creates a second PHP file automatically to process uploaded data"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The first request has empty $_FILES; the submitted request has upload data"
+  },
+  {
+    "question": "A program needs to create a formatted hexadecimal color string for later use without immediately sending it to the browser. Which function is most appropriate?",
+    "type": "mcq",
+    "options": [
+      "Use fwrite because it stores formatted output in memory",
+      "Use printf because it immediately sends formatted output",
+      "Use echo because it delays output until later use",
+      "Use sprintf because it returns the formatted output"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Use sprintf because it returns the formatted output"
+  },
+  {
+    "question": "Why does adding `7 * 24 * 60 * 60` to the value returned by `time()` represent the same time approximately one week later?",
+    "type": "mcq",
+    "options": [
+      "Unix timestamps count elapsed seconds from a fixed base date",
+      "The time function counts elapsed minutes from a fixed date",
+      "Unix timestamps store calendar dates as multiplication expressions",
+      "The date function converts arithmetic expressions directly into weeks"
+    ],
+    "answer": "A",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Unix timestamps count elapsed seconds from a fixed base date"
+  },
+  {
+    "question": "A form submits February 29, 2023. What should a validation call using `checkdate` conclude?",
+    "type": "mcq",
+    "options": [
+      "The date is valid because February sometimes contains 29 days",
+      "The date is invalid because Unix dates exclude every February 29",
+      "The date is invalid because 2023 is not a leap year",
+      "The date is valid because checkdate examines only numeric ranges"
+    ],
+    "answer": "C",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: The date is invalid because 2023 is not a leap year"
+  },
+  {
+    "question": "Which description best summarizes the recommended file-handling sequence and the purpose of the file handle?",
+    "type": "mcq",
+    "options": [
+      "Create a pointer, convert it to a filename, then delete it",
+      "Open the file, use its handle for access, then close it",
+      "Lock the directory, pass its path, then unlock the directory",
+      "Read the filename, use global functions, then truncate the file"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Open the file, use its handle for access, then close it"
+  },
+  {
+    "question": "What happens to PHP's temporary uploaded file if the script finishes without moving or renaming it?",
+    "type": "mcq",
+    "options": [
+      "PHP retains the temporary file until the web server restarts manually",
+      "PHP moves the temporary file into the script's current working directory",
+      "PHP sends the temporary file back to the computer that uploaded it",
+      "PHP automatically removes the temporary file when the script exits"
+    ],
+    "answer": "D",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: PHP automatically removes the temporary file when the script exits"
+  },
+  {
+    "question": "Which situation is an appropriate use of `rename` according to the reading?",
+    "type": "mcq",
+    "options": [
+      "Copying a file while preserving its original pathname and contents",
+      "Moving or renaming a file or an entire directory",
+      "Reading a file after moving its pointer to the end",
+      "Deleting a directory after confirming that it contains no files"
+    ],
+    "answer": "B",
+    "difficulty": "medium",
+    "marks": 1,
+    "explanation": "Correct answer: Moving or renaming a file or an entire directory"
+  }
+]
