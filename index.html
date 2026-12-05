@@ -1,0 +1,3651 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LearnLoop Viva Prep &amp; Klenam Mock Quiz</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0b0f19;
+      --bg-elevated: #111827;
+      --card: #151d2e;
+      --card-hover: #1b253b;
+      --code-bg: #090d16;
+      --border: #263248;
+      --border-strong: #374865;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-text: #a5b4fc;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(16, 185, 129, 0.45);
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --danger-border: rgba(244, 63, 94, 0.45);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.13);
+      --warn-border: rgba(245, 158, 11, 0.4);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f1f5f9;
+      --code-bg: #0f172a;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-soft: #334155;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --accent-text: #4338ca;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #fda4af;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    p code, li code, td code, h3 code, .inline-code {
+      background: rgba(148, 163, 184, 0.15);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      font-size: 0.86em;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.48rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--card-hover);
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: rgba(99, 102, 241, 0.38);
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-soft);
+      padding: 0.42rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--border-strong); }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+    }
+    .quiz-narrow {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Hero / Summary strip */
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .hero-desc {
+      margin: 0.35rem 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+    .progress-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.6rem 0.9rem;
+      min-width: 210px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.4rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #10b981);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Controls & Filters */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .search-input, .select-input {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search-input { flex: 1 1 240px; }
+    .search-input:focus, .select-input:focus { border-color: var(--accent); }
+
+    .chip-bar {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      margin-bottom: 1rem;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      padding: 0.36rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip:hover { color: var(--text); border-color: var(--border-strong); }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Lesson Cards */
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .lesson-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    .lesson-card.mastered {
+      border-color: var(--success-border);
+    }
+    .lesson-header {
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .lesson-header:hover { background: var(--card-hover); }
+    .lesson-left {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      min-width: 0;
+    }
+    .lesson-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .lesson-card.mastered .lesson-num {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .lesson-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .lesson-meta {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 0.12rem;
+    }
+    .lesson-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .lesson-body {
+      padding: 0 1.2rem 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 1rem 0 0.45rem;
+    }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+    }
+    .bullet-list li { margin-bottom: 0.35rem; }
+
+    /* Code Snippet Block (Klenam Style) */
+    .snippet-box {
+      margin-top: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--code-bg);
+    }
+    .snippet-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.85rem;
+      background: rgba(30, 41, 59, 0.55);
+      border-bottom: 1px solid #1e293b;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+    .snippet-bar a { color: #818cf8; font-weight: 600; }
+    .snippet-pre {
+      margin: 0;
+      padding: 0.95rem 1rem;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    /* Callout boxes */
+    .trap-box {
+      margin-top: 0.85rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      font-size: 0.87rem;
+      color: var(--text);
+    }
+    .trap-box strong { color: var(--warn); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.52rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--card-hover); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+    .btn-sm { padding: 0.34rem 0.68rem; font-size: 0.77rem; }
+
+    /* Mock Viva Quiz UI (Exact Klenam Style) */
+    .quiz-shell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .quiz-question-title {
+      font-size: 1.13rem;
+      font-weight: 700;
+      margin: 1rem 0 0.35rem;
+      color: var(--text);
+    }
+    .quiz-file-line {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all 0.14s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .option-btn.correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+    .option-btn.wrong {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+    .option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pill-tags {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .pill-correct {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: var(--success);
+      color: #fff;
+    }
+    .pill-yours {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: var(--border-strong);
+      color: #fff;
+    }
+    .explain-box {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+    .quiz-footer {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Architecture Grid & Tables */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 1.1rem 1.2rem;
+    }
+    .info-card h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+    .flow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+    .flow-step {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.87rem;
+    }
+    .flow-badge {
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .data-table th, .data-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .data-table th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .hidden { display: none !important; }
+    @media (max-width: 640px) {
+      .quiz-shell { padding: 1rem; }
+      .lesson-header { padding: 0.85rem 0.95rem; }
+      .lesson-body { padding: 0 0.95rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">LL</span>
+        <div>
+          <div class="brand-title">LearnLoop Viva Prep &amp; Mock Quiz</div>
+          <div class="brand-sub">Mapped to all 24 Web Tech lessons &amp; real GitHub code</div>
+        </div>
+      </div>
+      <nav class="nav-tabs" role="tablist" aria-label="Viva sections">
+        <button type="button" class="tab-btn active" data-tab="study">📚 24-Lesson Study Guide</button>
+        <button type="button" class="tab-btn" data-tab="arch">🏗️ Architecture &amp; Viva Traps</button>
+        <button type="button" class="tab-btn" data-tab="quiz">🧪 Klenam Mock Viva (<span id="totalQCount">75</span> Qs)</button>
+      </nav>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">☀️ Light</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: 24-LESSON STUDY GUIDE -->
+    <section id="tab-study">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <h1 class="hero-title">Web Technologies 24-Lesson Codebase Map</h1>
+            <p class="hero-desc">
+              Every lesson on your course sheet mapped directly to exact files and line numbers in
+              <a href="https://github.com/BentSul/learnloop" target="_blank" rel="noopener noreferrer">BentSul/learnloop ↗</a>.
+              Click any lesson to inspect verbatim snippets, Klenam Viva traps, and practice questions for that topic.
+            </p>
+          </div>
+          <div class="progress-pill">
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:600;">
+              <span>Lessons Reviewed</span>
+              <span id="masteredCountLabel">0 / 24</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="masteredBar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <input
+          type="search"
+          id="lessonSearch"
+          class="search-input"
+          placeholder="Search lessons, files, functions, SQL columns, hooks (e.g. Sanctum, intdiv, useDialog, Blob, active_key)…"
+          aria-label="Search study guide"
+        />
+        <button type="button" class="btn btn-sm" id="expandAllBtn">Expand all</button>
+        <button type="button" class="btn btn-sm" id="collapseAllBtn">Collapse all</button>
+        <button type="button" class="btn btn-primary btn-sm" id="jumpToSimBtn">Start 20-Q Viva Simulation →</button>
+      </div>
+
+      <div class="chip-bar" id="trackChips">
+        <button type="button" class="chip active" data-track="all">All 24 Lessons</button>
+        <button type="button" class="chip" data-track="html-css">1–7 · HTML &amp; CSS</button>
+        <button type="button" class="chip" data-track="js">8–11 · JavaScript &amp; Async</button>
+        <button type="button" class="chip" data-track="php">12–16 · PHP Core &amp; Practical</button>
+        <button type="button" class="chip" data-track="mysql">17–18 · MySQL &amp; Eloquent</button>
+        <button type="button" class="chip" data-track="security-rest">19–21 · Auth, REST &amp; Security</button>
+        <button type="button" class="chip" data-track="frameworks-ops">22–24 · Laravel, React &amp; Deploy</button>
+      </div>
+
+      <div class="lesson-grid" id="lessonGrid"></div>
+    </section>
+
+    <!-- TAB 2: ARCHITECTURE & VIVA TRAPS -->
+    <section id="tab-arch" class="hidden">
+      <div class="hero-card">
+        <h1 class="hero-title">Architecture, Request Flow &amp; Klenam Synthesis Traps</h1>
+        <p class="hero-desc">
+          In your mock Klenam Synthesis quiz, Questions 1–7 tested exact line-by-line edge cases (rounding, truthy guards, event registration),
+          while Questions 8–14 tested architectural reasoning (how the UI is delivered, separation of concerns, deployment, and module boundaries).
+          Use this cheat-sheet so the whole team answers both types with 100% accuracy.
+        </p>
+      </div>
+
+      <div class="arch-grid">
+        <div class="info-card">
+          <h3>🎯 Why Synthesis Q8, Q12 &amp; Q14 Tripped People Up — LearnLoop Answers</h3>
+          <ul class="bullet-list">
+            <li><strong>How is LearnLoop's UI delivered? (Synthesis Q12 equivalent):</strong> Laravel serves a tiny single HTML shell (<code>backend/resources/views/app.blade.php</code>) containing <code>&lt;div id="root"&gt;&lt;/div&gt;</code> for every non-API route (<code>routes/web.php</code>). The UI itself is <strong>rendered client-side in the browser by React</strong> using JSON fetched asynchronously from <code>/api/*</code> — it is <em>not</em> server-rendered Blade HTML per page, and <em>not</em> a static serverless site.</li>
+            <li><strong>Why separate Controllers, Services, and Calculation Core? (Synthesis Q8 &amp; Q14 equivalent):</strong> <strong>Maintainability &amp; testability through separation of concerns.</strong> Controllers only handle HTTP request/response shapes; Services coordinate database transactions and access rules; <code>app/Services/Adaptive/Calculation/*</code> is <strong>100% framework-free PHP</strong> (no Eloquent, no Facades) so pure adaptive math can be unit-tested in milliseconds without a database.</li>
+            <li><strong>What is LearnLoop's deployment model? (Synthesis Q9 equivalent):</strong> Single full-stack repository whose runtime root is <code>/backend</code>: Vite compiles React + Tailwind into static assets in <code>public/build</code>, while PHP/Laravel + Caddy serve both the SPA shell and <code>/api/*</code> backed by MySQL/MariaDB via <code>start-container.sh</code> on Railway.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>⚡ Top Code-Tracing Traps in LearnLoop (Synthesis Q1 &amp; Q6 Style)</h3>
+          <ul class="bullet-list">
+            <li><strong>Rounding DOWN vs Nearest (Rule C13):</strong> Unlike <code>Math.round()</code> in Synthesis Q1, LearnLoop's <code>PerformanceCalculator::displayPercent($earned, $max)</code> uses <code>intdiv($earned * 1000, $max) / 10</code>. So <code>799</code> out of <code>1000</code> (<code>79.99%</code>) displays as <code>79.9</code>, <strong>never</strong> <code>80.0</code>! And status uses exact cross-multiplied integers, never the rounded display number.</li>
+            <li><strong>Integer Hundredths (<code>Marks::toHundredths</code>):</strong> <code>"7.5"</code> pads the 1-digit fraction with <code>str_pad("5", 2, '0')</code> → <code>750</code> hundredths. Passing 3 decimal places like <code>"7.555"</code> throws <code>InvalidArgumentException</code>.</li>
+            <li><strong>401 Interceptor Guard (<code>client.js</code>):</strong> Clears <code>localStorage</code> and dispatches <code>learnloop:unauthenticated</code> <strong>only when both</strong> <code>error.response?.status === 401</code> <strong>and</strong> <code>tokenStore.get()</code> is truthy (so a failed login attempt with wrong password on <code>/login</code> doesn't fire a global sign-out event!).</li>
+            <li><strong>404 Instead of 403 on Course Access:</strong> Learner &amp; lecturer course checks return <code>404 Not Found</code> (not <code>403</code>) for courses you don't belong to, preventing attackers from enumerating private course or attempt IDs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-card" style="margin-top:1rem;">
+        <h3>🔄 End-to-End Request &amp; Data Flow</h3>
+        <div class="flow-steps">
+          <div class="flow-step"><span class="flow-badge">1 · Browser Boot</span><span><code>GET /dashboard</code> hits Laravel's catch-all route in <code>routes/web.php</code> (negative lookahead excludes <code>api</code>, <code>up</code>, <code>build/</code>, <code>storage/</code>) → returns <code>app.blade.php</code> → Vite bundle mounts React <code>&lt;App /&gt;</code> inside <code>&lt;StrictMode&gt;&lt;ErrorBoundary&gt;</code>.</span></div>
+          <div class="flow-step"><span class="flow-badge">2 · Auth Hydration</span><span><code>AuthProvider</code> checks <code>tokenStore.get()</code> (<code>localStorage['learnloop_token']</code>). If present, calls <code>GET /api/auth/me</code>; Axios request interceptor attaches <code>Authorization: Bearer &lt;token&gt;</code>.</span></div>
+          <div class="flow-step"><span class="flow-badge">3 · API Routing</span><span><code>routes/api.php</code> enforces <code>auth:sanctum</code> and rate limits (e.g. <code>throttle:10,1</code> on auth/Canvas token, <code>throttle:5,1</code> on account export/delete).</span></div>
+          <div class="flow-step"><span class="flow-badge">4 · Course Access</span><span><code>CourseAccess</code> checks the user's real role in that course via <code>CanvasGateway::courseRole()</code> (Canvas enrolment role <code>student</code> vs <code>teacher</code>, v0.8 D12 — not just <code>users.role</code>!).</span></div>
+          <div class="flow-step"><span class="flow-badge">5 · Evidence &amp; Math</span><span><code>EvidenceAssembler</code> gathers latest approved/auto <code>mark_versions</code> + synced Canvas/Klenam <code>external_results</code> → passes pure <code>EvidenceItem</code> DTOs into <code>TopicAssessor</code> (<code>PerformanceCalculator</code>, <code>DifficultyClassifier</code>, <code>ConflictDetector</code>, <code>ConfidenceCalculator</code>, <code>RecencyClassifier</code>).</span></div>
+          <div class="flow-step"><span class="flow-badge">6 · Thin UI Render</span><span>React components (<code>TopicPerformanceCard</code>, <code>RecommendationCard</code>) render <code>performance_display</code>, <code>status</code>, <code>confidence</code>, and <code>conflicts</code> <strong>verbatim</strong> without recalculating percentages in JavaScript.</span></div>
+        </div>
+      </div>
+
+      <div class="arch-grid">
+        <div class="info-card">
+          <h3>📏 The 6 Non-Negotiable Spec Rules (AGENTS.md §2)</h3>
+          <table class="data-table">
+            <thead><tr><th>Rule</th><th>What It Enforces in Code</th></tr></thead>
+            <tbody>
+              <tr><td><code>T1</code></td><td><strong>Conflicts:</strong> ≥ 30 percentage-point gap between two source groups (<code>learnloop</code>, <code>canvas</code>, <code>klenam</code>) is always flagged; confidence drops 1 level <em>only</em> if both groups have ≥ 5 max marks, and drops at most 1 level overall.</td></tr>
+              <tr><td><code>T2</code></td><td><strong>Coverage Denominator:</strong> Coverage is total assessed <code>max_marks</code> (&lt;10 Low, 10–19.99 Medium, ≥20 Broad) — <em>never</em> a fraction of question-bank <code>topic_size</code>.</td></tr>
+              <tr><td><code>T3</code></td><td><strong>Never Again:</strong> Dismissed recommendations (<code>state = 'dismissed'</code>) are never resurrected by ordinary new evidence; only explicit learner <code>restore</code> can reopen them.</td></tr>
+              <tr><td><code>T4</code></td><td><strong>Strong Unconfirmed:</strong> ≥ 80% accuracy with &lt; 10 max marks of evidence is classified as <code>strong_unconfirmed</code> ("Strong so far"), never <code>strong</code>.</td></tr>
+              <tr><td><code>C13</code></td><td><strong>Display Rounding:</strong> <code>performance_display</code> always rounds <strong>down</strong> to 1 decimal place (<code>intdiv(earned * 1000, max) / 10</code>); status thresholds use exact unrounded integer math.</td></tr>
+              <tr><td><code>D10</code></td><td><strong>Default Difficulty:</strong> Missing question/mapping difficulty defaults to <code>medium</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-card">
+          <h3>📡 REST Status Codes Used Across LearnLoop</h3>
+          <table class="data-table">
+            <thead><tr><th>Status</th><th>Where &amp; Why LearnLoop Returns It</th></tr></thead>
+            <tbody>
+              <tr><td><code>200 OK</code></td><td>Standard GET reads, PUT answer autosave (<code>{"saved": true}</code>), quiz submit, Canvas sync summary.</td></tr>
+              <tr><td><code>201 Created</code></td><td><code>POST /api/auth/register</code>, starting a quiz attempt, creating a topic/question/resource/goal.</td></tr>
+              <tr><td><code>204 No Content</code></td><td><code>DELETE /api/me/canvas</code>, removing a goal/help request, deleting an unused topic, <code>DELETE /api/me/account</code>.</td></tr>
+              <tr><td><code>401 Unauthenticated</code></td><td>Wrong login credentials or expired/revoked Sanctum Bearer token; triggers <code>UNAUTHENTICATED_EVENT</code> in React.</td></tr>
+              <tr><td><code>404 Not Found</code></td><td>Resource belongs to another learner or un-enrolled course (hides existence).</td></tr>
+              <tr><td><code>409 Conflict</code></td><td>In-progress attempt already exists, deleting a topic that has student results, or Canvas not connected/expired.</td></tr>
+              <tr><td><code>422 Unprocessable</code></td><td>Validation errors, bad Canvas token, or submitting a quiz with unanswered items when <code>confirm_unanswered</code> is false.</td></tr>
+              <tr><td><code>502 Bad Gateway</code></td><td><code>CanvasUnavailable</code> or YouTube upstream failure when an external API cannot be reached.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KLENAM-STYLE MOCK VIVA QUIZ -->
+    <section id="tab-quiz" class="hidden">
+      <div class="quiz-narrow">
+        <div style="margin-bottom:1rem;">
+          <h1 style="margin:0;font-size:1.5rem;font-weight:800;">LearnLoop mock viva</h1>
+          <p style="margin:0.3rem 0 0;color:var(--text-muted);font-size:0.9rem;">
+            <span id="quizSubtitleCount">75</span> questions in the Klenam Synthesis style, built from real files &amp; line numbers in <code>BentSul/learnloop</code>. Options are shuffled each run.
+          </p>
+        </div>
+
+        <div class="controls-row" style="margin-bottom:1rem;">
+          <select id="quizPreset" class="select-input" aria-label="Quiz question set">
+            <option value="sim20">🎯 Viva Simulation (20 Qs: 14 Code + 6 Architecture)</option>
+            <option value="all">📚 Full Question Bank (All 75 Questions)</option>
+            <option value="sprint10">⚡ Quick Team Sprint (10 Random Qs)</option>
+            <option value="synthesis">🏗️ Architecture &amp; Inference Only (Synthesis Q8–14 Style)</option>
+            <option value="html-css">Lessons 1–7 · HTML &amp; CSS</option>
+            <option value="js">Lessons 8–11 · JavaScript &amp; Async</option>
+            <option value="php">Lessons 12–16 · PHP Core &amp; Practical</option>
+            <option value="mysql">Lessons 17–18 · MySQL &amp; Eloquent</option>
+            <option value="security-rest">Lessons 19–21 · Auth, REST &amp; Security</option>
+            <option value="frameworks-ops">Lessons 22–24 · Laravel, React &amp; Deploy</option>
+            <option value="missed">🔁 Missed Questions Only</option>
+          </select>
+
+          <select id="quizMode" class="select-input" aria-label="Feedback mode">
+            <option value="instant">Instant Feedback + Explanation</option>
+            <option value="exam">Exam Mode (Reveal Score &amp; Answers at End)</option>
+          </select>
+
+          <button type="button" class="btn btn-primary" id="newQuizRunBtn">↻ Shuffle &amp; Restart</button>
+        </div>
+
+        <div id="quizActiveContainer" class="quiz-shell"></div>
+        <div id="quizResultsContainer" class="quiz-shell hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const REPO_BLOB = 'https://github.com/BentSul/learnloop/blob/main/';
+
+    const LESSONS = [
+      {
+        num: 1,
+        track: 'html-css',
+        title: 'Intro Dynamic Web Content',
+        files: 'backend/routes/web.php, backend/resources/views/app.blade.php, backend/routes/api.php',
+        points: [
+          'LearnLoop uses a decoupled Single-Page Application (SPA) + JSON REST API architecture rather than traditional multi-page server-rendered HTML.',
+          'Every browser navigation path (like /dashboard or /courses/1) hits Laravel’s catch-all route in routes/web.php and receives the same minimal HTML shell (app.blade.php).',
+          'Dynamic learner scores, quiz attempts, Canvas syncs, and recommendations are exchanged asynchronously as JSON over /api/* endpoints.'
+        ],
+        snippetFile: 'backend/routes/web.php',
+        snippetLines: '5–8',
+        lineAnchor: 'L5-L8',
+        code: `// Single-page React app: every browser URL that is not an API/health/asset path
+// returns the same view; react-router decides what to render.
+Route::view('/{any?}', 'app')
+    ->where('any', '^(?!api(/|$)|up$|build/|storage/).*$');`,
+        trap: 'If Klenam asks how the UI is delivered (like Synthesis Q12): Laravel delivers one HTML entry shell containing <div id="root"></div>, and React renders all screens dynamically in the browser using JSON from /api/*.'
+      },
+      {
+        num: 2,
+        track: 'html-css',
+        title: 'Development Server + Basic HTML',
+        files: 'backend/resources/views/app.blade.php, backend/vite.config.js',
+        points: [
+          'app.blade.php defines valid HTML5 document structure: <!DOCTYPE html>, dynamic lang attribute, UTF-8 charset, responsive viewport meta tag, and <div id="root"></div>.',
+          '@viteReactRefresh enables React Fast Refresh during local development (npm run dev alongside php artisan serve), while @vite([...]) injects hashed production CSS/JS bundles after npm run build.',
+          'vite.config.js configures laravel-vite-plugin, @vitejs/plugin-react, and @tailwindcss/vite, ignoring storage/framework/views/** to avoid infinite reload loops.'
+        ],
+        snippetFile: 'backend/resources/views/app.blade.php',
+        snippetLines: '1–13',
+        lineAnchor: 'L1-L13',
+        code: `<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ config('app.name', 'LearnLoop') }}</title>
+    @viteReactRefresh
+    @vite(['resources/css/app.css', 'resources/js/app.jsx'])
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <div id="root"></div>
+</body>
+</html>`,
+        trap: 'Notice str_replace(\'_\', \'-\', app()->getLocale()) converts Laravel locales like en_US into valid BCP-47 HTML lang tags like en-US, and config(\'app.name\', \'LearnLoop\') falls back to LearnLoop.'
+      },
+      {
+        num: 3,
+        track: 'html-css',
+        title: 'HTML - Emphasis, Lists, Structure',
+        files: 'backend/resources/js/components/Layout.jsx, TopicPerformanceCard.jsx',
+        points: [
+          'Semantic HTML5 landmarks structure every signed-in screen: <header>, two <nav> elements with distinct aria-label ("Main" and "Main (mobile)"), <main id="main-content" tabIndex={-1}>, <section>, and <article>.',
+          'A visually hidden "Skip to main content" link (sr-only focus:not-sr-only) appears as the very first focusable element for keyboard and screen-reader users (WCAG 2.4.1).',
+          'Headings follow strict h1 → h2 → h3 hierarchy without skipping levels, <ul>/<li> structures resource and recommendation lists, and <strong> emphasizes metadata values.'
+        ],
+        snippetFile: 'backend/resources/js/components/Layout.jsx',
+        snippetLines: '33–41, 82–84',
+        lineAnchor: 'L33-L84',
+        code: `{/* Lets keyboard and screen-reader users jump past the menu. */}
+<a
+    href="#main-content"
+    className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 ..."
+>
+    Skip to main content
+</a>
+...
+<main id="main-content" tabIndex={-1} className="mx-auto max-w-5xl px-4 py-6 focus:outline-none sm:py-8">
+    <Outlet />
+</main>`,
+        trap: 'Why does <main id="main-content"> have tabIndex={-1}? It allows programmatic or skip-link focus to land directly on <main> without adding <main> to the normal Tab cycle!'
+      },
+      {
+        num: 4,
+        track: 'html-css',
+        title: 'HTML - Links, Table, Images',
+        files: 'backend/resources/js/components/LearnMoreSection.jsx, LecturerClassOverview.jsx, TopicProgressModal.jsx',
+        points: [
+          'External study resource links open in a new tab using target="_blank" rel="noopener noreferrer" and include <span className="sr-only"> (opens in a new tab)</span> for screen readers.',
+          'Data tables in LecturerClassOverview.jsx and TopicProgressModal.jsx use semantic <table>, <thead>, <tbody>, <tr>, <th>, and <td> wrapped in overflow-x-auto for small screens.',
+          'TopicProgressModal.jsx renders an accessible vector graphic (<svg role="img" aria-label="...">) with dashed threshold lines at 50% and 80%, paired with a full HTML data table underneath so chart data is always available as text.'
+        ],
+        snippetFile: 'backend/resources/js/components/LearnMoreSection.jsx',
+        snippetLines: '53–61',
+        lineAnchor: 'L53-L61',
+        code: `<a
+    href={safeHttpUrl(res.url) ?? undefined}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="font-medium text-indigo-700 hover:underline"
+>
+    {res.title}
+    <span className="sr-only"> (opens in a new tab)</span>
+</a>`,
+        trap: 'If safeHttpUrl(res.url) returns null (e.g. a bad or javascript: URL), null ?? undefined passes undefined to href so React omits the clickable href attribute safely.'
+      },
+      {
+        num: 5,
+        track: 'html-css',
+        title: 'HTML - Forms',
+        files: 'backend/resources/js/components/FormField.jsx, PostponeModal.jsx, Privacy.jsx, CanvasConnection.jsx',
+        points: [
+          'Every form input is explicitly associated with a visible <label htmlFor={name}> matching id={name} (or aria-label) to pass WCAG 2.1 AA axe-core checks.',
+          'FormField.jsx binds controlled props (value, onChange), HTML5 validation (required, type="email"|"password"), and accessibility state aria-invalid={messages.length > 0}.',
+          'Specialized HTML5 inputs are used across the app: type="datetime-local" in PostponeModal.jsx, type="password" for Canvas tokens (never echoed back), type="file" for Klenam CSV/JSON upload, and radio/checkbox controls in quizzes.'
+        ],
+        snippetFile: 'backend/resources/js/components/FormField.jsx',
+        snippetLines: '1–25',
+        lineAnchor: 'L1-L25',
+        code: `export default function FormField({ label, name, type = 'text', value, onChange, errors, autoComplete }) {
+    const messages = errors?.[name] ?? [];
+
+    return (
+        <div>
+            <label htmlFor={name} className="mb-1 block text-sm font-medium text-slate-700">
+                {label}
+            </label>
+            <input
+                id={name}
+                name={name}
+                type={type}
+                value={value}
+                onChange={onChange}
+                autoComplete={autoComplete}
+                required
+                aria-invalid={messages.length > 0}
+                className="w-full rounded-md border border-slate-300 ..."
+            />`,
+        trap: 'Notice default parameter type = "text" and errors?.[name] ?? []: aria-invalid evaluates to true only when that specific field has at least one validation error message.'
+      },
+      {
+        num: 6,
+        track: 'html-css',
+        title: 'CSS Intro',
+        files: 'backend/resources/css/app.css, backend/resources/js/components/StatusBadge.jsx',
+        points: [
+          'Uses Tailwind CSS v4 (@import "tailwindcss"; and @theme custom font stack in backend/resources/css/app.css) compiled by @tailwindcss/vite.',
+          'Custom @layer base rules add a high-contrast keyboard focus ring (:focus-visible { outline: 2px solid #4338ca; outline-offset: 2px; }) and honor OS motion preferences via @media (prefers-reduced-motion: reduce).',
+          'Color contrast follows WCAG AA: white text is only placed on -700 or darker backgrounds (e.g. bg-indigo-700 text-white), while pastel badges pair -50/-100 backgrounds with -700/-800 text.'
+        ],
+        snippetFile: 'backend/resources/css/app.css',
+        snippetLines: '44–59',
+        lineAnchor: 'L44-L59',
+        code: `@layer base {
+    :focus-visible {
+        outline: 2px solid #4338ca;
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}`,
+        trap: 'Why :focus-visible instead of :focus? :focus-visible shows the 2px indigo ring when navigating via keyboard (Tab), without showing distracting outlines on mouse clicks.'
+      },
+      {
+        num: 7,
+        track: 'html-css',
+        title: 'CSS Box Model',
+        files: 'backend/resources/css/app.css, backend/resources/js/components/Layout.jsx',
+        points: [
+          'In app.css (lines 17–38), @media (pointer: coarse), (max-width: 767px) sets min-height: 40px on buttons, selects, text inputs, and pill links so mobile touch targets are easy to tap without mis-clicks.',
+          'Radio and checkbox inputs are explicitly excluded from min-height: 40px using :not([type="radio"]):not([type="checkbox"]):not([type="file"]) and given 1.15rem × 1.15rem dimensions.',
+          'Cards and modals apply box-model spacing consistently: max-w-5xl mx-auto px-4 py-6 containers, rounded-xl border border-slate-200 p-5/p-6 cards, min-w-0 inside flex rows so long names truncate instead of overflowing, and fixed inset-0 z-50 modal backdrops.'
+        ],
+        snippetFile: 'backend/resources/css/app.css',
+        snippetLines: '17–25',
+        lineAnchor: 'L17-L25',
+        code: `@layer base {
+    @media (pointer: coarse), (max-width: 767px) {
+        button,
+        select,
+        input:not([type='radio']):not([type='checkbox']):not([type='file']),
+        a[class*='rounded'][class*='px-'] {
+            min-height: 40px;
+        }
+    }
+}`,
+        trap: 'Because the touch-target rule is placed inside @layer base, Tailwind utility classes in @layer utilities still have higher cascade priority if a component overrides height.'
+      },
+      {
+        num: 8,
+        track: 'js',
+        title: 'JS Exploring Javascript',
+        files: 'backend/resources/js/api/client.js, pages/CanvasAuthCallback.jsx, utils/safeUrl.js',
+        points: [
+          'All frontend files use native ES Modules (import / export), block-scoped const and let, template literals (`Bearer ${token}`), and strict equality (===).',
+          'Browser Web APIs used directly include localStorage (tokenStore in client.js), URL & URLSearchParams (safeUrl.js, CanvasAuthCallback.jsx), Custom/DOM Events (window.dispatchEvent(new Event(...))), and History API (window.history.replaceState).',
+          'In CanvasAuthCallback.jsx, OAuth sign-in reads #token=... from window.location.hash and immediately strips it from the address bar via window.history.replaceState.'
+        ],
+        snippetFile: 'backend/resources/js/pages/CanvasAuthCallback.jsx',
+        snippetLines: '19–30',
+        lineAnchor: 'L19-L30',
+        code: `const rawHash = window.location.hash.startsWith('#')
+    ? window.location.hash.slice(1)
+    : window.location.hash;
+const params = new URLSearchParams(rawHash);
+const token = params.get('token');
+
+// Always clear the fragment immediately so the token never lingers in the address bar.
+window.history.replaceState(
+    null,
+    '',
+    window.location.pathname + window.location.search,
+);`,
+        trap: 'Why pass the OAuth token in #token=... (URL fragment) instead of ?token=... (query string)? Browser URL fragments are never sent in HTTP requests or Referer headers to servers/logs!'
+      },
+      {
+        num: 9,
+        track: 'js',
+        title: 'JS Expressions and Control Flow',
+        files: 'backend/resources/js/utils/safeUrl.js, auth/guards.jsx, components/PostponeModal.jsx',
+        points: [
+          'Defensive operators appear throughout: optional chaining (error.response?.data), nullish coalescing (data?.message ?? "Something went wrong..."), logical AND rendering ({hasEvidence && ...}), and ternary expressions.',
+          'Note the difference between ?? and ||: ?? only falls back on null or undefined (preserving 0 or false, such as performance_display === 0%), whereas || falls back on any falsy value.',
+          'PostponeModal.jsx validates chosen dates using Number.isNaN(chosen.getTime()), chosen <= now, and a 60-day upper bound before submitting.'
+        ],
+        snippetFile: 'backend/resources/js/utils/safeUrl.js',
+        snippetLines: '6–14',
+        lineAnchor: 'L6-L14',
+        code: `export function safeHttpUrl(value) {
+    if (typeof value !== 'string') return null;
+    try {
+        const url = new URL(value.trim());
+        return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null;
+    } catch {
+        return null;
+    }
+}`,
+        trap: 'What does safeHttpUrl("/courses/1") return? null! Relative paths throw a TypeError in new URL() when no base URL is passed, caught by catch { return null; }.'
+      },
+      {
+        num: 10,
+        track: 'js',
+        title: 'JS Functions, Objects and Arrays',
+        files: 'backend/resources/js/components/LecturerCanvasMapping.jsx, TopicProgressModal.jsx, AuthContext.jsx',
+        points: [
+          'Uses higher-order array methods heavily: .map() to render lists and build SVG coordinates, .filter() to isolate active topics or non-null course IDs, .find() to locate rubric source_group, and Array.isArray() guards.',
+          'Immutable React state updates use computed property names and object spread: setSelectedByQuestion((prev) => ({ ...prev, [questionId]: nextOptionIds })).',
+          'In Layout.jsx, array spread conditionally builds navigation items: ...(!isLecturerOnly ? [{ to: "/recommendations", ... }] : []).'
+        ],
+        snippetFile: 'backend/resources/js/auth/AuthContext.jsx',
+        snippetLines: '90–97',
+        lineAnchor: 'L90-L97',
+        code: `const teachingCourseIds = useMemo(
+    () =>
+        teachingCourses
+            .map((c) => c.learnloop_course_id)
+            .filter((id) => id !== null && id !== undefined)
+            .map((id) => Number(id)),
+    [teachingCourses],
+);`,
+        trap: 'Why filter id !== null && id !== undefined instead of .filter(Boolean)? Although database IDs are >= 1, explicit null/undefined checks avoid accidentally dropping 0 and clearly document that unlinked Canvas courses have learnloop_course_id: null.'
+      },
+      {
+        num: 11,
+        track: 'js',
+        title: 'JS Asynchronous Communication',
+        files: 'backend/resources/js/api/client.js, pages/QuizPlayer.jsx, pages/Privacy.jsx, TopicProgressModal.jsx',
+        points: [
+          'Central Axios instance (client.js) sets baseURL: "/api" and Accept: "application/json", injects Bearer tokens on every request, and handles 401 expiry globally in a response interceptor.',
+          'Async effects in TopicProgressModal.jsx and QuizPlayer.jsx use a local let active = true cleanup flag so out-of-order responses after unmount never call setState on an unmounted component.',
+          'QuizPlayer.jsx autosaves every option click immediately with async/await PUT /api/me/attempts/{id}/answers/{qId}, updating saveStatus ("idle" → "saving" → "saved" | "error").',
+          'Privacy.jsx downloads JSON exports via client, wraps JSON.stringify(data, null, 2) in a Blob, triggers a temporary <a download> click via URL.createObjectURL, and frees memory with URL.revokeObjectURL.'
+        ],
+        snippetFile: 'backend/resources/js/api/client.js',
+        snippetLines: '15–37',
+        lineAnchor: 'L15-L37',
+        code: `const client = axios.create({
+    baseURL: '/api',
+    headers: { Accept: 'application/json' },
+});
+
+client.interceptors.request.use((config) => {
+    const token = tokenStore.get();
+    if (token) {
+        config.headers.Authorization = \`Bearer \${token}\`;
+    }
+    return config;
+});
+
+client.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        if (error.response?.status === 401 && tokenStore.get()) {
+            tokenStore.clear();
+            window.dispatchEvent(new Event(UNAUTHENTICATED_EVENT));
+        }
+        return Promise.reject(error);
+    },
+);`,
+        trap: 'Notice client.js was literally Question 1 in Claude’s screenshot! Know both interceptors cold: request adds Authorization: Bearer <token>; response clears storage & dispatches UNAUTHENTICATED_EVENT on 401 only if a token was stored, then still returns Promise.reject(error) so caller catch blocks run.'
+      },
+      {
+        num: 12,
+        track: 'php',
+        title: 'PHP: Introduction',
+        files: 'backend/app/Services/Adaptive/Calculation/Marks.php, backend/config/adaptive.php',
+        points: [
+          'Uses PHP 8.2+ features: union types (int|float|string $marks), nullable types (?DateTimeImmutable), strict return types (: int, : float, : void), and PSR-4 namespaces (App\\Services\\Adaptive\\...).',
+          'All provisional thresholds (e.g. 50% needs_help, 80% strong, 10 marks minimum strong coverage, 30-point conflict gap, 60-day postpone limit) live in config/adaptive.php instead of magic numbers.',
+          'Marks::toHundredths parses DECIMAL(6,2) strings digit-by-digit with preg_match and str_pad rather than casting strings to IEEE-754 floats, avoiding binary floating-point rounding bugs like 0.1 + 0.2 !== 0.3.'
+        ],
+        snippetFile: 'backend/app/Services/Adaptive/Calculation/Marks.php',
+        snippetLines: '15–35',
+        lineAnchor: 'L15-L35',
+        code: `public static function toHundredths(int|float|string $marks): int
+{
+    if (is_int($marks)) {
+        return $marks * 100;
+    }
+    if (is_float($marks)) {
+        return (int) round($marks * 100);
+    }
+    $value = trim($marks);
+    if (! preg_match('/^(-?)(\\d+)(?:\\.(\\d{1,2}))?$/', $value, $m)) {
+        throw new InvalidArgumentException("Invalid mark value: '{$marks}'. Expected a number with at most two decimal places.");
+    }
+    $whole = (int) $m[2];
+    $fraction = isset($m[3]) ? (int) str_pad($m[3], 2, '0') : 0;
+    $hundredths = $whole * 100 + $fraction;
+
+    return $m[1] === '-' ? -$hundredths : $hundredths;
+}`,
+        trap: 'Trace Marks::toHundredths("8.4"): $m[2] = "8", $m[3] = "4", str_pad("4", 2, "0") = "40", so it returns 840 (NOT 804!). Because STR_PAD_RIGHT is PHP’s default for str_pad.'
+      },
+      {
+        num: 13,
+        track: 'php',
+        title: 'PHP: Expressions and Control Flow',
+        files: 'backend/app/Services/Adaptive/Calculation/PerformanceCalculator.php, ConfidenceCalculator.php',
+        points: [
+          'PHP 8 match expressions provide exhaustive, strict (===) branching in PerformanceCalculator::coverageBand, ConfidenceCalculator::lookup, AppServiceProvider::register, and RecommendationActions.',
+          'Exact cross-multiplication avoids float division in threshold checks: $earned * 100 < $thresholds->needsHelpBelowPercent * $max tests earned/max < 50% using pure integers.',
+          'Rule C13 display percentage uses PHP’s integer division function intdiv($earned * 1000, $max) / 10 so percentages always truncate/round DOWN to 1 decimal place.'
+        ],
+        snippetFile: 'backend/app/Services/Adaptive/Calculation/PerformanceCalculator.php',
+        snippetLines: '43–61, 76–79',
+        lineAnchor: 'L43-L79',
+        code: `public function status(int $earned, int $max): PerformanceStatus
+{
+    if ($max <= 0) {
+        return PerformanceStatus::NotEnoughEvidence;
+    }
+    if ($earned * 100 < $this->thresholds->needsHelpBelowPercent * $max) {
+        return PerformanceStatus::NeedsHelp;
+    }
+    if ($earned * 100 < $this->thresholds->strongFromPercent * $max) {
+        return PerformanceStatus::GettingThere;
+    }
+    // T4: strong performance needs at least 10 marks of current evidence.
+    return $max >= $this->thresholds->strongMinimumCoverage
+        ? PerformanceStatus::Strong
+        : PerformanceStatus::StrongUnconfirmed;
+}
+...
+public static function displayPercent(int $earned, int $max): float
+{
+    return intdiv($earned * 1000, $max) / 10;
+}`,
+        trap: 'Remember hundredths! In status($earned, $max), $earned and $max are in hundredths, and strongMinimumCoverage is 1000 (10.00 marks). If a learner earns 8/9 marks (88.8%), status returns StrongUnconfirmed (Rule T4) because 900 < 1000, and displayPercent(800, 900) returns 88.8!'
+      },
+      {
+        num: 14,
+        track: 'php',
+        title: 'PHP: Functions and Objects',
+        files: 'backend/app/Enums/Adaptive/PerformanceStatus.php, Canvas/CanvasGateway.php, Calculation/DifficultyClassifier.php',
+        points: [
+          'Constructor property promotion with readonly properties (public function __construct(private readonly Thresholds $thresholds = new Thresholds())) keeps service and DTO classes concise and immutable.',
+          '14 PHP 8.1 string-backed enums in app/Enums/Adaptive replace fragile MySQL ENUM columns and carry domain helper methods like PerformanceStatus::isPositive() and Confidence::reducedByOne().',
+          'Polymorphism via the CanvasGateway interface allows FixtureCanvasGateway, TokenCanvasGateway, and RoutingCanvasGateway (hybrid mode) to be swapped seamlessly.'
+        ],
+        snippetFile: 'backend/app/Enums/Adaptive/PerformanceStatus.php',
+        snippetLines: '6–19',
+        lineAnchor: 'L6-L19',
+        code: `enum PerformanceStatus: string
+{
+    case NotEnoughEvidence = 'not_enough_evidence';
+    case NeedsHelp = 'needs_help';
+    case GettingThere = 'getting_there';
+    case StrongUnconfirmed = 'strong_unconfirmed';
+    case Strong = 'strong';
+
+    /** Statuses whose difficulty class is based on earned marks (spec §7.2). */
+    public function isPositive(): bool
+    {
+        return in_array($this, [self::GettingThere, self::StrongUnconfirmed, self::Strong], true);
+    }
+}`,
+        trap: 'Notice the 3rd argument true in in_array(..., true): it enforces strict type/identity comparison in PHP. Also note NeedsHelp is NOT positive, so DifficultyClassifier classifies NeedsHelp by LOST marks rather than earned marks!'
+      },
+      {
+        num: 15,
+        track: 'php',
+        title: 'PHP: Arrays',
+        files: 'backend/app/Services/Adaptive/Calculation/ConflictDetector.php, Quiz/AutoMarker.php',
+        points: [
+          'ConflictDetector::detect aggregates marks into an associative array keyed by sourceGroup using the null-coalescing assignment operator ($groups[$group] ??= ["earned" => 0, "max" => 0]), sorts keys with ksort($groups) for deterministic pair order, and runs nested loops over array_keys($groups).',
+          'AutoMarker::isCorrect normalizes selected vs correct option IDs using array_map("strval", ...), array_unique, array_values, and sort() before comparing $selected === $correct.',
+          'KlenamImportService::parseRows uses array_is_list($data) (PHP 8.1+) to verify decoded JSON is a sequential 0-indexed array rather than an associative object.'
+        ],
+        snippetFile: 'backend/app/Services/Adaptive/Quiz/AutoMarker.php',
+        snippetLines: '17–29',
+        lineAnchor: 'L17-L29',
+        code: `public static function isCorrect(array $selectedOptionIds, array $correctOptionIds): bool
+{
+    if ($selectedOptionIds === [] || $correctOptionIds === []) {
+        return false;
+    }
+
+    $selected = array_values(array_unique(array_map('strval', $selectedOptionIds)));
+    $correct = array_values(array_unique(array_map('strval', $correctOptionIds)));
+    sort($selected);
+    sort($correct);
+
+    return $selected === $correct;
+}`,
+        trap: 'Why call array_values() before sort() or comparison, and why sort()? array_unique preserves original keys (leaving gaps), and in PHP === on arrays requires identical keys in the exact same order — sort() re-indexes 0..n-1 in ascending order so ["b", "a"] matches ["a", "b"]!'
+      },
+      {
+        num: 16,
+        track: 'php',
+        title: 'PHP: Practical',
+        files: 'backend/app/Services/Adaptive/Lecturer/KlenamImportService.php, Canvas/CanvasClient.php, Calculation/RecencyClassifier.php',
+        points: [
+          'CSV & JSON file parsing in KlenamImportService: json_decode($contents, true) for JSON; preg_split on CRLF/LF/CR, str_getcsv(), array_shift(), array_combine(), and array_pad() for CSV uploads.',
+          'External HTTP communication in CanvasClient: Http::withToken($token)->acceptJson()->timeout(...)->get($url), custom Rails array query encoding (key[]=a&key[]=b), and Link header pagination up to MAX_PAGES = 50.',
+          'Timezone-safe date math in RecencyClassifier::wholeDaysBetween converts both DateTimeImmutable objects to UTC and uses max(0, intdiv($seconds, 86400)).',
+          '4 custom Artisan CLI commands in app/Console/Commands automate operations: learnloop:seed-demo, learnloop:seed-ashesi, learnloop:link-course, and learnloop:make-admin.'
+        ],
+        snippetFile: 'backend/app/Services/Adaptive/Canvas/CanvasClient.php',
+        snippetLines: '95–107',
+        lineAnchor: 'L95-L107',
+        code: `private function nextPage(Response $response): ?string
+{
+    foreach (explode(',', (string) $response->header('Link')) as $part) {
+        if (preg_match('/<([^>]+)>\\s*;\\s*rel="next"/', $part, $m)) {
+            $next = $m[1];
+            $base = $this->baseUrl();
+
+            return str_starts_with($next, $base.'/') ? $next : null;
+        }
+    }
+
+    return null;
+}`,
+        trap: 'Security gem in nextPage(): why check str_starts_with($next, $base."/")? Because CanvasClient sends Http::withToken($token) on the next request — verifying the host prevents a malicious/misconfigured Link header from leaking the user’s Bearer token to another domain!'
+      },
+      {
+        num: 17,
+        track: 'mysql',
+        title: 'MYSQL: Intro',
+        files: 'backend/database/migrations/2026_11_22_000003_create_attempts_answers_and_mark_versions_tables.php',
+        points: [
+          '15 relational migrations define normalized tables with explicit foreign keys (cascadeOnDelete, restrictOnDelete, nullOnDelete), composite unique indexes, and lookup indexes.',
+          'Marks use exact fixed-point DECIMAL(6,2) columns (earned_marks, max_marks, max_marks_snapshot), never FLOAT/DOUBLE, and enums use VARCHAR(20) validated by PHP backed enums.',
+          'Because MySQL/MariaDB lacks PostgreSQL-style partial unique indexes, attempts.active_key uses a nullable stored generated column: CASE WHEN status = "in_progress" THEN CONCAT(learner_id, ":", assessment_id) END with a UNIQUE index — NULLs never collide in SQL unique indexes, enforcing at most 1 in-progress attempt per learner + quiz!'
+        ],
+        snippetFile: 'backend/database/migrations/2026_11_22_000003_create_attempts_answers_and_mark_versions_tables.php',
+        snippetLines: '30–38',
+        lineAnchor: 'L30-L38',
+        code: `// At most one in-progress attempt per learner and assessment (§11.6).
+// MariaDB/MySQL have no partial unique index: a stored generated column is NULL
+// for every other status, and NULLs never clash in a unique index.
+$table->string('active_key', 64)->nullable()->storedAs(
+    $this->caseConcat("status = 'in_progress'", ['learner_id', 'assessment_id'])
+)->unique();
+
+$table->unique(['learner_id', 'assessment_id', 'attempt_number']);
+$table->index(['learner_id', 'status']);`,
+        trap: 'Why does caseConcat() check DB::connection()->getDriverName() === "sqlite"? Because SQLite concatenates strings with || whereas MySQL/MariaDB uses concat() — allowing the exact same migration to run on MariaDB in production and in-memory SQLite in phpunit!'
+      },
+      {
+        num: 18,
+        track: 'mysql',
+        title: 'MYSQL: and PHP',
+        files: 'backend/app/Models/Question.php, Models/CanvasConnection.php, Quiz/AttemptService.php',
+        points: [
+          '20 Eloquent Models encapsulate relationships (BelongsTo, HasMany, HasOne), mass-assignment whitelists ($fillable), serialization blacklists ($hidden), and automatic attribute casts ($casts).',
+          'Multi-row writes (freezing Attempt + AttemptItems on quiz start, recording MarkVersions on submit/regrade, updating Recommendation + RecommendationEvent with row locking) run inside DB::transaction(...) for ACID atomicity.',
+          'Eager loading ($assessment->items()->with("question")->get(), Course::with("canvasLink")->get()) eliminates N+1 SQL query problems, while Eloquent parameter binding prevents SQL injection.'
+        ],
+        snippetFile: 'backend/app/Models/Question.php',
+        snippetLines: '17–34',
+        lineAnchor: 'L17-L34',
+        code: `protected $attributes = ['status' => 'active', 'source' => 'learnloop', 'difficulty' => 'medium'];
+
+protected $fillable = [
+    'topic_id', 'question_type', 'question_text', 'difficulty', 'max_marks',
+    'answer_data', 'explanation', 'source', 'status', 'created_by',
+];
+
+protected $hidden = ['answer_data'];
+
+protected function casts(): array
+{
+    return [
+        'question_type' => QuestionType::class,
+        'difficulty' => Difficulty::class,
+        'answer_data' => 'array',
+        'max_marks' => 'decimal:2',
+    ];
+}`,
+        trap: 'Notice $attributes sets difficulty => "medium" (Rule D10), and $hidden = ["answer_data"] strips answer keys from JSON automatically unless a lecturer controller explicitly calls $q->makeVisible("answer_data")!'
+      },
+      {
+        num: 19,
+        track: 'security-rest',
+        title: 'Cookies, Sessions and Auth',
+        files: 'backend/app/Http/Controllers/Api/AuthController.php, Canvas/CanvasOAuthService.php',
+        points: [
+          'API authentication uses stateless Laravel Sanctum personal access tokens ($user->createToken("auth_token")->plainTextToken) sent via the Authorization: Bearer <token> HTTP header rather than browser session cookies.',
+          'Passwords are hashed with Bcrypt (Hash::make / Hash::check); login returns 401 on invalid email or password without revealing which one failed.',
+          'logout() deletes only $request->user()->currentAccessToken()->delete(), revoking that session’s token immediately.',
+          'CanvasOAuthService implements OAuth 2.0 Authorization Code flow with a 48-char random state stored in Cache for 10 minutes and consumed once via Cache::pull() to prevent CSRF replay attacks, plus distributed Cache::lock() when refreshing expiring OAuth tokens.'
+        ],
+        snippetFile: 'backend/app/Services/Adaptive/Canvas/CanvasOAuthService.php',
+        snippetLines: '46–57, 63–68',
+        lineAnchor: 'L46-L68',
+        code: `$state = Str::random(48);
+Cache::put("canvas-oauth:{$state}", ['mode' => $mode, 'user_id' => $user?->id], now()->addMinutes(self::STATE_MINUTES));
+...
+public function complete(?string $code, ?string $state, ?string $error): string
+{
+    $pending = $state ? Cache::pull("canvas-oauth:{$state}") : null; // one-time use
+    if ($pending === null) {
+        return '/login?canvas_error=expired';
+    }`,
+        trap: 'Why Cache::pull() instead of Cache::get()? Cache::pull() retrieves the value AND deletes it from the cache in one step, guaranteeing the OAuth state parameter can never be replayed a second time.'
+      },
+      {
+        num: 20,
+        track: 'security-rest',
+        title: 'Architectures and REST',
+        files: 'backend/routes/api.php, backend/app/Providers/AppServiceProvider.php',
+        points: [
+          'Clean 4-tier architecture: React Presentation Layer → Thin HTTP Controllers → Domain Services → Framework-Free Calculation Core & Eloquent Data Layer.',
+          'RESTful resource design in routes/api.php: nouns in URLs (/api/me/courses/{course}/topics, /api/me/attempts/{attempt}/answers/{question}), HTTP verbs for semantics (GET read, POST create/action, PUT idempotent upsert/replace, PATCH partial update, DELETE remove), and ->whereNumber(...) route constraints.',
+          'Adapter/Gateway pattern in AppServiceProvider binds CanvasGateway::class to FixtureCanvasGateway, TokenCanvasGateway, or RoutingCanvasGateway ("hybrid") based on config("adaptive.canvas.adapter").'
+        ],
+        snippetFile: 'backend/app/Providers/AppServiceProvider.php',
+        snippetLines: '23–36',
+        lineAnchor: 'L23-L36',
+        code: `$this->app->bind(CanvasGateway::class, function () {
+    $adapter = config('adaptive.canvas.adapter', 'fixture');
+
+    return match ($adapter) {
+        'fixture' => new FixtureCanvasGateway(config('adaptive.canvas.fixture_path')),
+        'token' => new TokenCanvasGateway(new CanvasClient()),
+        'hybrid' => new RoutingCanvasGateway(
+            new FixtureCanvasGateway(config('adaptive.canvas.fixture_path')),
+            new TokenCanvasGateway(new CanvasClient()),
+        ),
+        default => throw new InvalidArgumentException("Unknown Canvas adapter '{$adapter}'."),
+    };
+});`,
+        trap: 'Why is PUT used for /api/me/attempts/{attempt}/answers/{question} instead of POST? Saving an answer for a specific question in an attempt is an idempotent upsert — sending {"option_ids": ["a"]} once or five times leaves the resource in the exact same state!'
+      },
+      {
+        num: 21,
+        track: 'security-rest',
+        title: 'Web Security',
+        files: 'backend/app/Models/CanvasConnection.php, Services/Adaptive/CourseAccess.php, Http/Controllers/Api/AuthController.php',
+        points: [
+          'Privilege escalation prevention: AuthController::register ignores any role field in the request body — self-registration always creates a student.',
+          'Encryption at rest & secret hiding: CanvasConnection casts access_token and refresh_token as "encrypted" (AES-256-CBC via Laravel APP_KEY) and lists both in $hidden so they are never serialized.',
+          'Object-level authorization (IDOR defense): CourseAccess verifies real Canvas enrolment per course, and AttemptService::findForLearner scopes queries to $learner->id, returning 404 (not 403) on other users’ IDs.',
+          'XSS, CSRF & brute-force defenses: React escapes JSX text automatically, safeHttpUrl() blocks javascript:/data: URLs, external links set rel="noopener noreferrer", OAuth uses single-use state tokens, and sensitive routes apply throttle middleware.'
+        ],
+        snippetFile: 'backend/app/Models/CanvasConnection.php',
+        snippetLines: '19–30',
+        lineAnchor: 'L19-L30',
+        code: `protected $hidden = ['access_token', 'refresh_token'];
+
+protected function casts(): array
+{
+    return [
+        'access_token' => 'encrypted',
+        'refresh_token' => 'encrypted',
+        'expires_at' => 'datetime',
+        'connected_at' => 'datetime',
+        'revoked_at' => 'datetime',
+    ];
+}`,
+        trap: 'What happens if APP_KEY changes on Railway after users connect Canvas? Every "encrypted" access_token in canvas_connections becomes undecryptable — which is why DEPLOY.md warns to generate APP_KEY once and never change it!'
+      },
+      {
+        num: 22,
+        track: 'frameworks-ops',
+        title: 'Backend Frameworks (Laravel and FAST API)',
+        files: 'backend/bootstrap/app.php, backend/app/Http/Middleware/CheckRole.php, backend/phpunit.xml',
+        points: [
+          'Laravel 12 streamlined bootstrap/app.php configures web/api/console routing, built-in /up healthcheck endpoint, trustProxies(at: "*") for HTTPS reverse proxies, middleware alias "role" => CheckRole::class, and custom exception log filtering.',
+          'Domain exceptions (QuizException, LecturerException, RecommendationException, CanvasNotConnected, CanvasUnavailable) implement render() so controllers stay ultra-thin without repetitive try/catch blocks.',
+          'Automated test suite (8 Unit + 22 Feature test files) runs via php artisan test using phpunit.xml configured with DB_CONNECTION=sqlite and DB_DATABASE=:memory: so tests are fast and never touch MariaDB.'
+        ],
+        snippetFile: 'backend/bootstrap/app.php',
+        snippetLines: '14–28',
+        lineAnchor: 'L14-L28',
+        code: `->withMiddleware(function (Middleware $middleware): void {
+    $middleware->trustProxies(at: '*');
+
+    $middleware->alias([
+        'role' => \\App\\Http\\Middleware\\CheckRole::class,
+    ]);
+})
+->withExceptions(function (Exceptions $exceptions): void {
+    $exceptions->dontReportWhen(fn (Throwable $e) => $e instanceof \\App\\Services\\Adaptive\\Quiz\\Exceptions\\QuizException
+        && ! $e instanceof \\App\\Services\\Adaptive\\Canvas\\CanvasUnavailable);
+})->create();`,
+        trap: 'Look at dontReportWhen() in bootstrap/app.php: expected user-facing 409/422 QuizExceptions are excluded from error logs, EXCEPT CanvasUnavailable (502), which IS logged so operators see real Canvas outages!'
+      },
+      {
+        num: 23,
+        track: 'frameworks-ops',
+        title: 'Frontend Frameworks (React)',
+        files: 'backend/resources/js/app.jsx, auth/AuthContext.jsx, auth/guards.jsx, components/useDialog.js, components/ErrorBoundary.jsx',
+        points: [
+          'React 19 SPA rooted in app.jsx with react-router-dom v7 nested layout routes: <GuestOnly /> protects /login & /register, <RequireAuth /> protects <Layout /> and all learner/lecturer routes, preserving state={{ from: location }} for post-login redirect.',
+          'AuthContext combines useState, useEffect, useCallback, and useMemo to provide user state, login/logout actions, and Canvas teacher detection (canAccessLecturerTools) across the tree.',
+          'Custom hook useDialog(onClose) manages modal focus trapping/restoration and Escape key handling using useRef so listener effects don’t re-bind on every parent render.',
+          'Class component ErrorBoundary implements static getDerivedStateFromError() (the one React lifecycle feature functional hooks still cannot replace) to show a friendly reload screen instead of a white page on render crashes.'
+        ],
+        snippetFile: 'backend/resources/js/components/useDialog.js',
+        snippetLines: '12–37',
+        lineAnchor: 'L12-L37',
+        code: `export function useDialog(onClose) {
+    const dialogRef = useRef(null);
+    const closeRef = useRef(onClose);
+    closeRef.current = onClose;
+
+    useEffect(() => {
+        const opener = document.activeElement;
+        dialogRef.current?.focus();
+
+        const onKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                event.stopPropagation();
+                closeRef.current?.();
+            }
+        };
+        document.addEventListener('keydown', onKeyDown);
+
+        return () => {
+            document.removeEventListener('keydown', onKeyDown);
+            if (opener && typeof opener.focus === 'function' && document.contains(opener)) {
+                opener.focus();
+            }
+        };
+    }, []);
+
+    return dialogRef;
+}`,
+        trap: 'Why store onClose in closeRef.current with an empty dependency array [] in useEffect? If [onClose] were in the dependency array and the parent passed an inline arrow function, the effect would re-run on every render, stealing focus back to dialogRef and overwriting opener!'
+      },
+      {
+        num: 24,
+        track: 'frameworks-ops',
+        title: 'Continuous Integration and Deployment',
+        files: 'backend/start-container.sh, docs/DEPLOY.md, backend/.env.example',
+        points: [
+          'Hosted on Railway (Railpack + Caddy + MySQL) pointed at /backend, automatically redeploying whenever commits are pushed to main on GitHub.',
+          'start-container.sh runs with set -e (fail fast on any command error): clears stale build-time config (config:clear), runs database migrations (migrate --force), idempotently seeds demo & Ashesi courses, links LEARNLOOP_CANVAS_COURSES, promotes LEARNLOOP_ADMIN_EMAILS, caches routes/config (optimize), and hands off via exec to Caddy.',
+          'CANVAS_ADAPTER=hybrid lets graders log into demo accounts using fixture data on the exact same live URL where real Ashesi students & lecturers connect real Canvas accounts.'
+        ],
+        snippetFile: 'backend/start-container.sh',
+        snippetLines: '4–20, 38–42',
+        lineAnchor: 'L4-L42',
+        code: `set -e
+
+php artisan config:clear
+php artisan migrate --force
+
+if [ "$LEARNLOOP_SEED_DEMO" = "true" ]; then
+  php artisan learnloop:seed-demo
+fi
+
+if [ "\${LEARNLOOP_SEED_ASHESI:-true}" = "true" ]; then
+  php artisan learnloop:seed-ashesi
+fi
+...
+php artisan optimize:clear
+php artisan optimize
+
+echo "Starting LearnLoop ..."
+exec docker-php-entrypoint --config /Caddyfile --adapter caddyfile 2>&1`,
+        trap: 'Notice the difference between "$LEARNLOOP_SEED_DEMO" = "true" (defaults to off unless explicitly set to "true") vs "${LEARNLOOP_SEED_ASHESI:-true}" = "true" (Bash parameter default — runs by default unless explicitly set to something other than "true")!'
+      }
+    ];
+
+    const QUESTIONS = [
+      // ================= LESSONS 1–7: HTML & CSS =================
+      {
+        id: 'q1', lesson: 1, track: 'html-css', kind: 'code',
+        q: 'Which request path will be matched by this Laravel catch-all web route and return the `app` Blade view?',
+        file: 'backend/routes/web.php', lines: '5–8', anchor: 'L5-L8',
+        code: `// Single-page React app: every browser URL that is not an API/health/asset path
+// returns the same view; react-router decides what to render.
+Route::view('/{any?}', 'app')
+    ->where('any', '^(?!api(/|$)|up$|build/|storage/).*$');`,
+        options: [
+          '`/api/me/courses`',
+          '`/courses/12`',
+          '`/up`',
+          '`/build/assets/app.js`'
+        ],
+        answer: 1,
+        explain: 'The negative lookahead `^(?!api(/|$)|up$|build/|storage/).*$` excludes `api`, `up`, `build/`, and `storage/`, while `/courses/12` matches so React Router can render `CourseDetail` in the browser.'
+      },
+      {
+        id: 'q2', lesson: 1, track: 'html-css', kind: 'code',
+        q: 'Why does the regex in `routes/web.php` use `api(/|$)` instead of just `api` inside the negative lookahead?',
+        file: 'backend/routes/web.php', lines: '7–8', anchor: 'L7-L8',
+        code: `Route::view('/{any?}', 'app')
+    ->where('any', '^(?!api(/|$)|up$|build/|storage/).*$');`,
+        options: [
+          'So `/api` and `/api/...` are excluded, without accidentally blocking a future SPA path like `/api-docs`',
+          'Because PHP regular expressions do not allow literal slashes without `($)`',
+          'To redirect `/api` requests automatically to `/dashboard`',
+          'So static CSS files inside `/api` are served by Vite'
+        ],
+        answer: 0,
+        explain: '`api(/|$)` matches `"api"` only when followed by `/` or end-of-string, preventing false matches on prefixes like `api-docs`.'
+      },
+      {
+        id: 'q3', lesson: 2, track: 'html-css', kind: 'code',
+        q: 'In `app.blade.php`, what does `str_replace(\'_\', \'-\', app()->getLocale())` produce when Laravel\'s locale is `"en_US"`?',
+        file: 'backend/resources/views/app.blade.php', lines: '1–12', anchor: 'L1-L12',
+        code: `<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ config('app.name', 'LearnLoop') }}</title>
+    @viteReactRefresh
+    @vite(['resources/css/app.css', 'resources/js/app.jsx'])
+</head>`,
+        options: [
+          '`"en-US"`',
+          '`"en_US"`',
+          '`"en"`',
+          '`"LearnLoop"`'
+        ],
+        answer: 0,
+        explain: 'HTML BCP-47 language tags use hyphens (`en-US`), whereas PHP/Laravel locale strings often use underscores (`en_US`).'
+      },
+      {
+        id: 'q4', lesson: 2, track: 'html-css', kind: 'code',
+        q: 'Why does `vite.config.js` ignore `**/storage/framework/views/**` in `server.watch`?',
+        file: 'backend/vite.config.js', lines: '6–20', anchor: 'L6-L20',
+        code: `export default defineConfig({
+    plugins: [
+        laravel({
+            input: ['resources/css/app.css', 'resources/js/app.jsx'],
+            refresh: true,
+        }),
+        react(),
+        tailwindcss(),
+    ],
+    server: {
+        watch: {
+            ignored: ['**/storage/framework/views/**'],
+        },
+    },
+});`,
+        options: [
+          'To stop compiled Blade cache files written by Laravel on page load from triggering unnecessary Vite browser reloads',
+          'To prevent Vite from compiling React `.jsx` files in `resources/js`',
+          'To exclude Blade views from database migrations',
+          'Because Tailwind CSS stores its output CSS inside `storage/framework/views`'
+        ],
+        answer: 0,
+        explain: 'Laravel compiles Blade templates into PHP files under `storage/framework/views/` whenever a request renders a view; ignoring that folder prevents reload loops in dev mode.'
+      },
+      {
+        id: 'q5', lesson: 3, track: 'html-css', kind: 'code',
+        q: 'What is the purpose of combining `sr-only` and `focus:not-sr-only` on the first link in `Layout.jsx`?',
+        file: 'backend/resources/js/components/Layout.jsx', lines: '33–40', anchor: 'L33-L40',
+        code: `{/* Lets keyboard and screen-reader users jump past the menu. */}
+<a
+    href="#main-content"
+    className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-indigo-700 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+>
+    Skip to main content
+</a>`,
+        options: [
+          'It hides the skip link visually until a keyboard user tabs to it, then displays it as a high-contrast floating button',
+          'It disables the link on mobile screens and enables it only on desktop monitors',
+          'It logs the user out automatically when they press Tab',
+          'It hides `<main>` from screen readers until navigation finishes loading'
+        ],
+        answer: 0,
+        explain: '`sr-only` visually hides the skip link while keeping it accessible to screen readers, and `focus:not-sr-only` makes it visible as soon as it receives keyboard focus.'
+      },
+      {
+        id: 'q6', lesson: 3, track: 'html-css', kind: 'code',
+        q: 'Why does `<main id="main-content" tabIndex={-1}>` set `tabIndex` to `-1` in `Layout.jsx`?',
+        file: 'backend/resources/js/components/Layout.jsx', lines: '82–84', anchor: 'L82-L84',
+        code: `<main id="main-content" tabIndex={-1} className="mx-auto max-w-5xl px-4 py-6 focus:outline-none sm:py-8">
+    <Outlet />
+</main>`,
+        options: [
+          'So `#main-content` can receive focus from the skip link without placing `<main>` into the normal sequential Tab order',
+          'So keyboard users cannot focus any buttons or links inside `<main>`',
+          'So `<main>` becomes the very first element focused before `<header>`',
+          'Because React Router `<Outlet />` requires its parent element to have a negative `tabIndex`'
+        ],
+        answer: 0,
+        explain: 'In HTML, `tabindex="-1"` makes a non-interactive landmark programmatically/anchor focusable without adding an extra stop when pressing Tab.'
+      },
+      {
+        id: 'q7', lesson: 4, track: 'html-css', kind: 'code',
+        q: 'In `LearnMoreSection.jsx`, why is `<span className="sr-only"> (opens in a new tab)</span>` included inside resource links?',
+        file: 'backend/resources/js/components/LearnMoreSection.jsx', lines: '53–61', anchor: 'L53-L61',
+        code: `<a
+    href={safeHttpUrl(res.url) ?? undefined}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="font-medium text-indigo-700 hover:underline"
+>
+    {res.title}
+    <span className="sr-only"> (opens in a new tab)</span>
+</a>`,
+        options: [
+          'To announce to screen-reader users that activating the `target="_blank"` link will open a new browser tab',
+          'To force the browser to open the link in a popup window instead of a tab',
+          'To display "(opens in a new tab)" as a visible tooltip when hovering with a mouse',
+          'To prevent search engines from indexing study resource URLs'
+        ],
+        answer: 0,
+        explain: 'WCAG accessibility guidelines (and `AGENTS.md` §15) require warning assistive-technology users before `target="_blank"` switches browser context.'
+      },
+      {
+        id: 'q8', lesson: 4, track: 'html-css', kind: 'code',
+        q: 'In `TopicProgressModal.jsx`, under what condition is the SVG line chart rendered instead of `"Not enough history yet"`?',
+        file: 'backend/resources/js/components/TopicProgressModal.jsx', lines: '45–47, 109–118', anchor: 'L45-L118',
+        code: `const points = history?.points ?? [];
+const hasChart = points.length >= 2;
+...
+{!hasChart ? (
+    <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-5 text-center text-sm text-slate-600">
+        Not enough history yet
+    </div>
+) : (
+    <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+        <svg viewBox={\`0 0 \${width} \${height}\`} role="img" ...>`,
+        options: [
+          'When `history.points` contains at least 2 data points (`points.length >= 2`)',
+          'Whenever `history.points` contains at least 1 data point',
+          'Only when the learner’s `cumulative_display` reaches at least `50%`',
+          'Only when `history.points.length >= 5`'
+        ],
+        answer: 0,
+        explain: 'A line chart over dates needs at least two points to draw a progression segment (`points.length >= 2`), matching `AGENTS.md` §15.'
+      },
+      {
+        id: 'q9', lesson: 5, track: 'html-css', kind: 'code',
+        q: 'In `FormField.jsx`, what value is passed to `aria-invalid` when `errors` is `{}` (an empty object)?',
+        file: 'backend/resources/js/components/FormField.jsx', lines: '1–20', anchor: 'L1-L20',
+        code: `export default function FormField({ label, name, type = 'text', value, onChange, errors, autoComplete }) {
+    const messages = errors?.[name] ?? [];
+
+    return (
+        <div>
+            <label htmlFor={name} className="mb-1 block text-sm font-medium text-slate-700">
+                {label}
+            </label>
+            <input
+                id={name}
+                name={name}
+                type={type}
+                ...
+                aria-invalid={messages.length > 0}
+            />`,
+        options: [
+          '`false`',
+          '`true`',
+          '`undefined`',
+          '`"invalid"`'
+        ],
+        answer: 0,
+        explain: '`errors?.[name]` evaluates to `undefined`, so `messages` falls back via `??` to `[]`, and `[].length > 0` evaluates to `false`.'
+      },
+      {
+        id: 'q10', lesson: 6, track: 'html-css', kind: 'code',
+        q: 'What does the `@media (prefers-reduced-motion: reduce)` rule in `backend/resources/css/app.css` do?',
+        file: 'backend/resources/css/app.css', lines: '50–59', anchor: 'L50-L59',
+        code: `@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}`,
+        options: [
+          'Collapses CSS animations, transitions, and smooth scrolling to near-instant for users who enabled reduced motion in OS accessibility settings',
+          'Disables JavaScript `fetch` polling on slow mobile networks',
+          'Hides SVG charts on screens narrower than `767px`',
+          'Removes keyboard focus outlines when clicking buttons with a mouse'
+        ],
+        answer: 0,
+        explain: 'When the user’s device requests reduced motion, all animations and transitions are shortened to `0.01ms` and smooth scrolling reverts to `auto`.'
+      },
+      {
+        id: 'q11', lesson: 7, track: 'html-css', kind: 'code',
+        q: 'Which control is excluded from the `min-height: 40px` mobile touch-target rule in `app.css`?',
+        file: 'backend/resources/css/app.css', lines: '18–25', anchor: 'L18-L25',
+        code: `@media (pointer: coarse), (max-width: 767px) {
+    button,
+    select,
+    input:not([type='radio']):not([type='checkbox']):not([type='file']),
+    a[class*='rounded'][class*='px-'] {
+        min-height: 40px;
+    }
+}`,
+        options: [
+          '`<input type="checkbox">` (as well as `radio` and `file` inputs)',
+          '`<select>` dropdown elements',
+          '`<input type="email">` fields',
+          '`<button type="submit">` elements'
+        ],
+        answer: 0,
+        explain: '`:not([type=\'radio\']):not([type=\'checkbox\']):not([type=\'file\'])` skips radio, checkbox, and file inputs so checkboxes/radios can instead be sized cleanly at `1.15rem × 1.15rem`.'
+      },
+
+      // ================= LESSONS 8–11: JAVASCRIPT & ASYNC =================
+      {
+        id: 'q12', lesson: 8, track: 'js', kind: 'code',
+        q: 'In `CanvasAuthCallback.jsx`, why does the effect call `window.history.replaceState(...)` immediately after reading `window.location.hash`?',
+        file: 'backend/resources/js/pages/CanvasAuthCallback.jsx', lines: '19–31', anchor: 'L19-L31',
+        code: `const rawHash = window.location.hash.startsWith('#')
+    ? window.location.hash.slice(1)
+    : window.location.hash;
+const params = new URLSearchParams(rawHash);
+const token = params.get('token');
+
+// Always clear the fragment immediately so the token never lingers in the address bar.
+window.history.replaceState(
+    null,
+    '',
+    window.location.pathname + window.location.search,
+);`,
+        options: [
+          'To strip `#token=...` from the browser URL bar and history without triggering a page reload',
+          'To send the API token to the Laravel backend in an HTTP POST request',
+          'To force the browser to reload `/auth/canvas` from the server',
+          'To save the token permanently inside `sessionStorage`'
+        ],
+        answer: 0,
+        explain: '`history.replaceState` rewrites the current URL entry in-place (keeping pathname + search without `#token=...`) so the bearer token cannot be copied from the address bar or browser history.'
+      },
+      {
+        id: 'q13', lesson: 8, track: 'js', kind: 'code',
+        q: 'In `PostponeModal.jsx`, what does `toIsoWithOffset` compute with `const tzOffsetMin = -date.getTimezoneOffset()`?',
+        file: 'backend/resources/js/components/PostponeModal.jsx', lines: '7–20', anchor: 'L7-L20',
+        code: `function toIsoWithOffset(localValue) {
+    const date = new Date(localValue);
+    if (Number.isNaN(date.getTime())) return null;
+    const tzOffsetMin = -date.getTimezoneOffset();
+    const sign = tzOffsetMin >= 0 ? '+' : '-';
+    const pad = (n) => String(Math.floor(Math.abs(n))).padStart(2, '0');
+    const hours = pad(tzOffsetMin / 60);
+    const minutes = pad(tzOffsetMin % 60);
+
+    return (
+        \`\${date.getFullYear()}-\${pad(date.getMonth() + 1)}-\${pad(date.getDate())}\` +
+        \`T\${pad(date.getHours())}:\${pad(date.getMinutes())}:00\${sign}\${hours}:\${minutes}\`
+    );
+}`,
+        options: [
+          'It negates `getTimezoneOffset()` because JavaScript returns `UTC - local` (opposite sign of ISO 8601 `+HH:MM` / `-HH:MM` offsets)',
+          'It converts minutes into milliseconds for `Date.now()`',
+          'It subtracts 1 day from the selected reminder date',
+          'It forces every timestamp to be formatted as `+00:00` UTC regardless of local timezone'
+        ],
+        answer: 0,
+        explain: 'In JS, `Date.prototype.getTimezoneOffset()` returns `-60` for UTC+1 and `+300` for UTC-5; negating it flips the sign to match ISO 8601 (`+01:00`, `-05:00`), while in Ghana (UTC+0) `-0 >= 0` produces `+00:00`.'
+      },
+      {
+        id: 'q14', lesson: 9, track: 'js', kind: 'code',
+        q: 'What does `safeHttpUrl("javascript:alert(1)")` return?',
+        file: 'backend/resources/js/utils/safeUrl.js', lines: '6–14', anchor: 'L6-L14',
+        code: `export function safeHttpUrl(value) {
+    if (typeof value !== 'string') return null;
+    try {
+        const url = new URL(value.trim());
+        return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null;
+    } catch {
+        return null;
+    }
+}`,
+        options: [
+          '`null`',
+          '`"javascript:alert(1)"`',
+          '`""` (an empty string)',
+          'It throws an uncaught `TypeError`'
+        ],
+        answer: 0,
+        explain: '`new URL("javascript:alert(1)")` parses with `url.protocol === "javascript:"`, which fails the `http:` / `https:` check and returns `null` — blocking XSS via `javascript:` links.'
+      },
+      {
+        id: 'q15', lesson: 9, track: 'js', kind: 'code',
+        q: 'In `TopicPerformanceCard.jsx`, why is `hasEvidence` checked with `!== null && !== undefined` instead of `Boolean(topic.performance_display)`?',
+        file: 'backend/resources/js/components/TopicPerformanceCard.jsx', lines: '35–39', anchor: 'L35-L39',
+        code: `const hasEvidence = topic.performance_display !== null && topic.performance_display !== undefined;
+// Spec §7.3: On learner-facing Needs help cards, the difficulty class label is not shown;
+// the confidence reason text is shown instead.
+const showDifficultyClass = Boolean(topic.difficulty_class) && topic.status !== 'needs_help';`,
+        options: [
+          'Because a learner who scored `0` marks has `performance_display === 0`, which is falsy in `Boolean(0)` even though valid evidence exists',
+          'Because `Boolean()` throws an exception on numbers in strict mode',
+          'Because `performance_display` is always an array of strings',
+          'So `"Not assessed"` topics still display `0%` on the card'
+        ],
+        answer: 0,
+        explain: 'In JavaScript, `Boolean(0)` is `false`! If a student attempted a quiz and scored `0 / 5` (`0%`), `0 !== null && 0 !== undefined` is `true`, so `0%` is properly displayed.'
+      },
+      {
+        id: 'q16', lesson: 9, track: 'js', kind: 'code',
+        q: 'According to line 38 of `TopicPerformanceCard.jsx`, when is `showDifficultyClass` `false` even if `topic.difficulty_class` is `"mixed"`?',
+        file: 'backend/resources/js/components/TopicPerformanceCard.jsx', lines: '36–39', anchor: 'L36-L39',
+        code: `// Spec §7.3: On learner-facing Needs help cards, the difficulty class label is not shown;
+// the confidence reason text is shown instead.
+const showDifficultyClass = Boolean(topic.difficulty_class) && topic.status !== 'needs_help';`,
+        options: [
+          'When `topic.status` is `"needs_help"`',
+          'When `topic.status` is `"strong_unconfirmed"`',
+          'When `topic.coverage_band` is `"low"`',
+          'When `topic.evidence_age` is `"outdated"`'
+        ],
+        answer: 0,
+        explain: 'Per Spec §7.3, learner-facing `needs_help` cards hide the raw difficulty class pill and explain it through `confidence_reasons` instead.'
+      },
+      {
+        id: 'q17', lesson: 10, track: 'js', kind: 'code',
+        q: 'In `LecturerCanvasMapping.jsx`, how does `hydrateDrafts` construct the dictionary key for a whole-assignment mapping (as opposed to a rubric criterion)?',
+        file: 'backend/resources/js/components/LecturerCanvasMapping.jsx', lines: '43–58', anchor: 'L43-L58',
+        code: `const wholeKey = \`\${item.canvas_assignment_id}|\`;
+map[wholeKey] = {
+    canvas_assignment_id: item.canvas_assignment_id,
+    canvas_criterion_id: '',
+    topic_id: item.mapping?.topic_id ?? null,
+    difficulty: item.mapping?.difficulty ?? 'medium',
+};
+for (const c of item.criteria ?? []) {
+    const critKey = \`\${item.canvas_assignment_id}|\${c.canvas_criterion_id}\`;
+    map[critKey] = { ... };
+}`,
+        options: [
+          '`"${canvas_assignment_id}|"` with `canvas_criterion_id` set to `""` (empty string)',
+          '`"${canvas_assignment_id}:whole"` with `canvas_criterion_id` set to `null`',
+          '`"0|${canvas_assignment_id}"`',
+          '`"${canvas_assignment_id}"` without a pipe character'
+        ],
+        answer: 0,
+        explain: 'Whole-item mappings use an empty string `""` for `canvas_criterion_id` (matching `AGENTS.md` §12), producing the composite state key `"${canvas_assignment_id}|"`.'
+      },
+      {
+        id: 'q18', lesson: 10, track: 'js', kind: 'code',
+        q: 'In `QuizPlayer.jsx`, what does `setSelectedByQuestion((prev) => ({ ...prev, [questionId]: nextOptionIds }))` do?',
+        file: 'backend/resources/js/pages/QuizPlayer.jsx', lines: '78–85', anchor: 'L78-L85',
+        code: `const handleOptionSelect = async (questionId, optionId) => {
+    if (!attempt || attempt.status !== 'in_progress' || submitResult) return;
+
+    const nextOptionIds = [String(optionId)];
+    setSelectedByQuestion((prev) => ({ ...prev, [questionId]: nextOptionIds }));
+    setSaveStatus('saving');`,
+        options: [
+          'Creates a shallow copy of previous selections and overwrites only the entry for `questionId` with `[String(optionId)]`',
+          'Mutates the existing `selectedByQuestion` object in place without triggering a React re-render',
+          'Clears all previously answered questions in the quiz attempt',
+          'Appends `optionId` onto the previous array so multiple radio options stay selected simultaneously'
+        ],
+        answer: 0,
+        explain: 'Using object spread `{ ...prev, [questionId]: nextOptionIds }` immutably updates just that question’s selected option ID while preserving answers to every other question.'
+      },
+      {
+        id: 'q19', lesson: 11, track: 'js', kind: 'code',
+        q: 'What does the Axios request interceptor in `backend/resources/js/api/client.js` do?',
+        file: 'backend/resources/js/api/client.js', lines: '15–26', anchor: 'L15-L26',
+        code: `const client = axios.create({
+    baseURL: '/api',
+    headers: { Accept: 'application/json' },
+});
+
+client.interceptors.request.use((config) => {
+    const token = tokenStore.get();
+    if (token) {
+        config.headers.Authorization = \`Bearer \${token}\`;
+    }
+    return config;
+});`,
+        options: [
+          'Adds the stored token from `localStorage` as a `Bearer` `Authorization` header on outgoing API requests',
+          'Automatically retries failed `502` requests three times',
+          'Clears `localStorage` before every request',
+          'Converts form inputs into multipart CSV files'
+        ],
+        answer: 0,
+        explain: 'Before each Axios request is sent, `tokenStore.get()` reads `learnloop_token` from `localStorage` and attaches `Authorization: Bearer <token>` if present.'
+      },
+      {
+        id: 'q20', lesson: 11, track: 'js', kind: 'code',
+        q: 'In `client.js`, under what exact condition does the response error interceptor clear the token and dispatch `UNAUTHENTICATED_EVENT`?',
+        file: 'backend/resources/js/api/client.js', lines: '28–37', anchor: 'L28-L37',
+        code: `client.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        if (error.response?.status === 401 && tokenStore.get()) {
+            tokenStore.clear();
+            window.dispatchEvent(new Event(UNAUTHENTICATED_EVENT));
+        }
+        return Promise.reject(error);
+    },
+);`,
+        options: [
+          'Only when the HTTP status is `401` AND `tokenStore.get()` currently holds a truthy token',
+          'Whenever any `4xx` or `5xx` error occurs, including `404` and `422`',
+          'On every `401` response, even when an unauthenticated user types a wrong password on `/login`',
+          'Only when `error.response` is `undefined` (network offline)'
+        ],
+        answer: 0,
+        explain: 'Checking `&& tokenStore.get()` ensures a `401 Invalid credentials` on `/login` (when no token is stored yet) does not fire a redundant sign-out event, while an expired session token DOES clear storage and notify `AuthContext`.'
+      },
+      {
+        id: 'q21', lesson: 11, track: 'js', kind: 'code',
+        q: 'In `Privacy.jsx`, why does `triggerJsonDownload` call `URL.revokeObjectURL(url)` after `a.click()` and `a.remove()`?',
+        file: 'backend/resources/js/pages/Privacy.jsx', lines: '46–59', anchor: 'L46-L59',
+        code: `const triggerJsonDownload = (data) => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], {
+        type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const today = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = \`learnloop-my-data-\${today}.json\`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+};`,
+        options: [
+          'To release the in-memory `blob:` object reference held by the browser once the file download has started',
+          'To delete the learner’s account on the server after downloading',
+          'To clear the Sanctum Bearer token from `localStorage`',
+          'To cancel the download before the file is saved to disk'
+        ],
+        answer: 0,
+        explain: '`URL.createObjectURL(blob)` allocates memory tied to the document lifetime; calling `URL.revokeObjectURL(url)` prevents memory leaks.'
+      },
+
+      // ================= LESSONS 12–16: PHP CORE & PRACTICAL =================
+      {
+        id: 'q22', lesson: 12, track: 'php', kind: 'code',
+        q: 'What does `Marks::toHundredths("7.5")` return?',
+        file: 'backend/app/Services/Adaptive/Calculation/Marks.php', lines: '25–35', anchor: 'L25-L35',
+        code: `$value = trim($marks);
+if (! preg_match('/^(-?)(\\d+)(?:\\.(\\d{1,2}))?$/', $value, $m)) {
+    throw new InvalidArgumentException("Invalid mark value: '{$marks}'. Expected a number with at most two decimal places.");
+}
+
+$whole = (int) $m[2];
+$fraction = isset($m[3]) ? (int) str_pad($m[3], 2, '0') : 0;
+$hundredths = $whole * 100 + $fraction;
+
+return $m[1] === '-' ? -$hundredths : $hundredths;`,
+        options: [
+          '`750`',
+          '`705`',
+          '`7.5`',
+          '`75`'
+        ],
+        answer: 0,
+        explain: '`$m[2]` is `"7"` (`$whole = 7`) and `$m[3]` is `"5"`. `str_pad("5", 2, "0")` pads on the right by default to `"50"`, giving `7 * 100 + 50 = 750` hundredths.'
+      },
+      {
+        id: 'q23', lesson: 12, track: 'php', kind: 'code',
+        q: 'What happens when `Marks::toHundredths("8.125")` is called?',
+        file: 'backend/app/Services/Adaptive/Calculation/Marks.php', lines: '25–28', anchor: 'L25-L28',
+        code: `$value = trim($marks);
+if (! preg_match('/^(-?)(\\d+)(?:\\.(\\d{1,2}))?$/', $value, $m)) {
+    throw new InvalidArgumentException("Invalid mark value: '{$marks}'. Expected a number with at most two decimal places.");
+}`,
+        options: [
+          'It throws an `InvalidArgumentException` because `\\d{1,2}` allows at most two decimal digits',
+          'It rounds the value to `813`',
+          'It truncates the value to `812`',
+          'It returns `8125`'
+        ],
+        answer: 0,
+        explain: 'Marks are stored as `DECIMAL(6,2)`, so strings with 3+ decimal places fail `^...(\\d{1,2})?$` and throw `InvalidArgumentException`.'
+      },
+      {
+        id: 'q24', lesson: 13, track: 'php', kind: 'code',
+        q: 'What does `PerformanceCalculator::displayPercent(799, 1000)` return? (Compare carefully with Synthesis Q1!)',
+        file: 'backend/app/Services/Adaptive/Calculation/PerformanceCalculator.php', lines: '72–79', anchor: 'L72-L79',
+        code: `/**
+ * C13: always round DOWN to one decimal place.
+ * display = floor(earned × 1000 / max) / 10, using integer division (both values are non-negative).
+ */
+public static function displayPercent(int $earned, int $max): float
+{
+    return intdiv($earned * 1000, $max) / 10;
+}`,
+        options: [
+          '`79.9`',
+          '`80.0`',
+          '`79.0`',
+          '`0.799`'
+        ],
+        answer: 0,
+        explain: '`intdiv(799 * 1000, 1000)` is `799`, and `799 / 10` is `79.9`. Even for `displayPercent(7999, 10000)` (`79.99%`), `intdiv(7999000, 10000)` is `799` → `79.9`, enforcing Rule C13 (always round DOWN to one decimal place).'
+      },
+      {
+        id: 'q25', lesson: 13, track: 'php', kind: 'code',
+        q: 'In `PerformanceCalculator::status($earned, $max)`, what status is returned when `$earned = 850` (8.50 marks) and `$max = 900` (9.00 marks), given `strongFromPercent = 80` and `strongMinimumCoverage = 1000` (10.00 marks)?',
+        file: 'backend/app/Services/Adaptive/Calculation/PerformanceCalculator.php', lines: '43–61', anchor: 'L43-L61',
+        code: `public function status(int $earned, int $max): PerformanceStatus
+{
+    if ($max <= 0) {
+        return PerformanceStatus::NotEnoughEvidence;
+    }
+    if ($earned * 100 < $this->thresholds->needsHelpBelowPercent * $max) {
+        return PerformanceStatus::NeedsHelp;
+    }
+    if ($earned * 100 < $this->thresholds->strongFromPercent * $max) {
+        return PerformanceStatus::GettingThere;
+    }
+    // T4: strong performance needs at least 10 marks of current evidence.
+    return $max >= $this->thresholds->strongMinimumCoverage
+        ? PerformanceStatus::Strong
+        : PerformanceStatus::StrongUnconfirmed;
+}`,
+        options: [
+          '`PerformanceStatus::StrongUnconfirmed`',
+          '`PerformanceStatus::Strong`',
+          '`PerformanceStatus::GettingThere`',
+          '`PerformanceStatus::NotEnoughEvidence`'
+        ],
+        answer: 0,
+        explain: '`850 / 900` is `94.4%` (`>= 80%`), so it passes `GettingThere`, but `$max` (`900` hundredths = 9 marks) is below `strongMinimumCoverage` (`1000` hundredths = 10 marks), returning `StrongUnconfirmed` (Rule T4).'
+      },
+      {
+        id: 'q26', lesson: 13, track: 'php', kind: 'code',
+        q: 'In `ConfidenceCalculator::lookup`, what confidence is returned when coverage is `CoverageBand::Medium` and difficulty is `DifficultyClass::Mixed`?',
+        file: 'backend/app/Services/Adaptive/Calculation/ConfidenceCalculator.php', lines: '50–58', anchor: 'L50-L58',
+        code: `public static function lookup(CoverageBand $coverage, DifficultyClass $difficulty): Confidence
+{
+    return match ($coverage) {
+        CoverageBand::Low => Confidence::Limited,
+        CoverageBand::Medium => $difficulty === DifficultyClass::Challenging ? Confidence::High : Confidence::Moderate,
+        CoverageBand::Broad => $difficulty === DifficultyClass::Basic ? Confidence::Moderate : Confidence::High,
+    };
+}`,
+        options: [
+          '`Confidence::Moderate`',
+          '`Confidence::High`',
+          '`Confidence::Limited`',
+          '`null`'
+        ],
+        answer: 0,
+        explain: 'For `CoverageBand::Medium`, only `DifficultyClass::Challenging` yields `High`; both `Mixed` and `Basic` evaluate to `Confidence::Moderate`.'
+      },
+      {
+        id: 'q27', lesson: 14, track: 'php', kind: 'code',
+        q: 'How does `DifficultyClassifier::classify` decide whether to inspect earned marks or lost marks?',
+        file: 'backend/app/Services/Adaptive/Calculation/DifficultyClassifier.php', lines: '24–33', anchor: 'L24-L33',
+        code: `public function classify(PerformanceStatus $status, array $items): ?DifficultyClass
+{
+    if ($status === PerformanceStatus::NotEnoughEvidence || $items === []) {
+        return null;
+    }
+
+    return $status === PerformanceStatus::NeedsHelp
+        ? $this->classifyByLostMarks($items)
+        : $this->classifyByEarnedMarks($items);
+}`,
+        options: [
+          '`NeedsHelp` uses lost marks (`classifyByLostMarks`), while all positive statuses use earned marks (`classifyByEarnedMarks`)',
+          'All statuses use earned marks unless total earned marks equal zero',
+          '`Strong` uses lost marks and `NeedsHelp` uses earned marks',
+          'It always classifies using total `max_marks` regardless of learner score'
+        ],
+        answer: 0,
+        explain: 'When a learner is struggling (`NeedsHelp`), what matters for confidence is whether they lost marks on Easy/Medium questions vs only on Hard ones (`classifyByLostMarks`, Spec §7.3).'
+      },
+      {
+        id: 'q28', lesson: 14, track: 'php', kind: 'code',
+        q: 'For which `PerformanceStatus` cases does `$status->isPositive()` return `true`?',
+        file: 'backend/app/Enums/Adaptive/PerformanceStatus.php', lines: '6–18', anchor: 'L6-L18',
+        code: `enum PerformanceStatus: string
+{
+    case NotEnoughEvidence = 'not_enough_evidence';
+    case NeedsHelp = 'needs_help';
+    case GettingThere = 'getting_there';
+    case StrongUnconfirmed = 'strong_unconfirmed';
+    case Strong = 'strong';
+
+    public function isPositive(): bool
+    {
+        return in_array($this, [self::GettingThere, self::StrongUnconfirmed, self::Strong], true);
+    }
+}`,
+        options: [
+          '`GettingThere`, `StrongUnconfirmed`, and `Strong`',
+          'Only `Strong` and `StrongUnconfirmed`',
+          'Only `Strong`',
+          'Every case except `NotEnoughEvidence`'
+        ],
+        answer: 0,
+        explain: '`in_array` checks `[self::GettingThere, self::StrongUnconfirmed, self::Strong]` with strict comparison (`true`).'
+      },
+      {
+        id: 'q29', lesson: 15, track: 'php', kind: 'code',
+        q: 'In `ConflictDetector::comparePair`, when is `reducesConfidence` set to `true`?',
+        file: 'backend/app/Services/Adaptive/Calculation/ConflictDetector.php', lines: '54–71', anchor: 'L54-L71',
+        code: `// Exact test of |pA − pB| ≥ 30 points: |eA·mB − eB·mA| × 100 ≥ 30 × mA × mB (spec §8.1).
+$crossDifference = abs($a['earned'] * $b['max'] - $b['earned'] * $a['max']);
+$isConflict = $crossDifference * 100 >= $t->conflictPoints * $a['max'] * $b['max'];
+
+// T1: confidence is reduced only if both groups in this pair have at least 5 maximum marks.
+$bothMeetMinimum = $a['max'] >= $t->conflictMinimumMarks && $b['max'] >= $t->conflictMinimumMarks;
+
+return new ConflictPair(
+    ...
+    isConflict: $isConflict,
+    bothMeetMinimum: $bothMeetMinimum,
+    reducesConfidence: $isConflict && $bothMeetMinimum,
+);`,
+        options: [
+          'Only when the pair differs by at least 30 percentage points (`$isConflict`) AND both source groups have at least 5 maximum marks (`$bothMeetMinimum`)',
+          'Whenever any two source groups differ by 30+ points, even if one group is a 1-mark question',
+          'Whenever both source groups have at least 5 maximum marks, regardless of score difference',
+          'Only when all three source groups (`learnloop`, `canvas`, `klenam`) are present'
+        ],
+        answer: 0,
+        explain: 'Rule T1 states: a 30+ point gap always flags `isConflict: true`, so the UI shows the discrepancy, but `reducesConfidence` is `true` only when both groups also have `>= 5` max marks.'
+      },
+      {
+        id: 'q30', lesson: 15, track: 'php', kind: 'code',
+        q: 'In `ConflictDetector::detect`, if two pairs both have `reducesConfidence === true`, how many levels does `ConfidenceCalculator::calculate` drop the topic’s confidence?',
+        file: 'backend/app/Services/Adaptive/Calculation/ConfidenceCalculator.php', lines: '41–45', anchor: 'L41-L45',
+        code: `// T1 / spec §8.4: at most one level overall, however many pairs qualify.
+if ($conflicts->reducesConfidence()) {
+    $confidence = $confidence->reducedByOne();
+    $reasons[] = 'conflict_reduced';
+}`,
+        options: [
+          'At most one level overall (`High` → `Moderate`, or `Moderate` → `Limited`)',
+          'Two levels (`High` → `Limited`) — one per conflicting pair',
+          'Down to `null` (unavailable)',
+          'Zero levels; conflicts never change confidence'
+        ],
+        answer: 0,
+        explain: '`if ($conflicts->reducesConfidence())` is a single `if` (not a loop over pairs), enforcing Rule T1: confidence drops by at most one level overall.'
+      },
+      {
+        id: 'q31', lesson: 15, track: 'php', kind: 'code',
+        q: 'What does `AutoMarker::isCorrect(["b", "a", "a"], ["a", "b"])` return?',
+        file: 'backend/app/Services/Adaptive/Quiz/AutoMarker.php', lines: '17–29', anchor: 'L17-L29',
+        code: `public static function isCorrect(array $selectedOptionIds, array $correctOptionIds): bool
+{
+    if ($selectedOptionIds === [] || $correctOptionIds === []) {
+        return false;
+    }
+
+    $selected = array_values(array_unique(array_map('strval', $selectedOptionIds)));
+    $correct = array_values(array_unique(array_map('strval', $correctOptionIds)));
+    sort($selected);
+    sort($correct);
+
+    return $selected === $correct;
+}`,
+        options: [
+          '`true`',
+          '`false`, because `"b"` comes before `"a"` in `$selectedOptionIds`',
+          '`false`, because `"a"` is duplicated in `$selectedOptionIds`',
+          'It throws an exception on duplicate option IDs'
+        ],
+        answer: 0,
+        explain: '`array_unique` removes the duplicate `"a"`, and `sort()` orders both arrays to `["a", "b"]` before comparing with `===`, returning `true`.'
+      },
+      {
+        id: 'q32', lesson: 15, track: 'php', kind: 'code',
+        q: 'What does `AutoMarker::isCorrect([], [])` return when both arrays are empty?',
+        file: 'backend/app/Services/Adaptive/Quiz/AutoMarker.php', lines: '17–22', anchor: 'L17-L22',
+        code: `public static function isCorrect(array $selectedOptionIds, array $correctOptionIds): bool
+{
+    if ($selectedOptionIds === [] || $correctOptionIds === []) {
+        return false;
+    }`,
+        options: [
+          '`false`',
+          '`true`, because `[] === []`',
+          '`null`',
+          '`0`'
+        ],
+        answer: 0,
+        explain: 'Lines 19–21 guard explicitly against empty selections or empty answer keys, returning `false` before `===` runs.'
+      },
+      {
+        id: 'q33', lesson: 16, track: 'php', kind: 'code',
+        q: 'In `KlenamImportService::parseRows`, how does the CSV importer decide whether a CSV row is `true_false` or `mcq`?',
+        file: 'backend/app/Services/Adaptive/Lecturer/KlenamImportService.php', lines: '106–115', anchor: 'L106-L115',
+        code: `$options = array_values(array_filter(
+    [$assoc['option_a'] ?? '', $assoc['option_b'] ?? '', $assoc['option_c'] ?? '', $assoc['option_d'] ?? ''],
+    fn ($o) => trim((string) $o) !== '',
+));
+$rows[] = [
+    'question' => $assoc['question'] ?? '',
+    'type' => $options === [] ? 'true_false' : 'mcq',
+    'options' => $options,
+    'answer' => $assoc['answer'] ?? '',`,
+        options: [
+          'If all four option columns (`option_a`..`option_d`) are blank after trimming (`$options === []`), `type` becomes `"true_false"`; otherwise `"mcq"`',
+          'It reads a required `"type"` column from the CSV header',
+          'It checks whether `marks` equals `1`',
+          'CSV imports only support `mcq` and reject all `true_false` rows'
+        ],
+        answer: 0,
+        explain: 'In CSV format, leaving `option_a`–`option_d` empty yields `$options === []`, which maps `type` to `"true_false"`.'
+      },
+      {
+        id: 'q34', lesson: 16, track: 'php', kind: 'code',
+        q: 'In `CanvasClient::nextPage`, why does line 102 check `str_starts_with($next, $base."/")` before following a `rel="next"` pagination URL?',
+        file: 'backend/app/Services/Adaptive/Canvas/CanvasClient.php', lines: '95–106', anchor: 'L95-L106',
+        code: `private function nextPage(Response $response): ?string
+{
+    foreach (explode(',', (string) $response->header('Link')) as $part) {
+        if (preg_match('/<([^>]+)>\\s*;\\s*rel="next"/', $part, $m)) {
+            $next = $m[1];
+            $base = $this->baseUrl();
+
+            return str_starts_with($next, $base.'/') ? $next : null;
+        }
+    }
+    return null;
+}`,
+        options: [
+          'To ensure `CanvasClient` never sends the user’s `Bearer` access token to a different domain than the configured Canvas host',
+          'To convert relative paths into HTTPS URLs',
+          'To cap pagination at 10 items per page',
+          'Because Canvas returns `rel="next"` links without `https://`'
+        ],
+        answer: 0,
+        explain: '`send()` attaches `Http::withToken($token)`. Validating `str_starts_with($next, $base."/")` prevents SSRF / token exfiltration if a `Link` header ever pointed off-host.'
+      },
+      {
+        id: 'q35', lesson: 16, track: 'php', kind: 'code',
+        q: 'What does `RecencyClassifier::wholeDaysBetween($from, $to)` return if `$from` has a timestamp 30 minutes AFTER `$to` (due to clock skew)?',
+        file: 'backend/app/Services/Adaptive/Calculation/RecencyClassifier.php', lines: '50–56', anchor: 'L50-L56',
+        code: `/** Whole elapsed days in UTC; evidence dated in the future counts as 0 days. */
+public static function wholeDaysBetween(DateTimeImmutable $from, DateTimeImmutable $to): int
+{
+    $utc = new DateTimeZone('UTC');
+    $seconds = $to->setTimezone($utc)->getTimestamp() - $from->setTimezone($utc)->getTimestamp();
+
+    return max(0, intdiv($seconds, 86400));
+}`,
+        options: [
+          '`0`',
+          '`-1`',
+          'It throws a `RangeException`',
+          '`1`'
+        ],
+        answer: 0,
+        explain: '`$seconds` is `-1800`, `intdiv(-1800, 86400)` is `0` (and even for `-90000`, `max(0, -1)` clamps to `0`), so future-dated evidence safely counts as `0` elapsed days.'
+      },
+
+      // ================= LESSONS 17–18: MYSQL & ELOQUENT =================
+      {
+        id: 'q36', lesson: 17, track: 'mysql', kind: 'code',
+        q: 'How does the `attempts` table enforce at most ONE `in_progress` attempt per learner and assessment in MySQL/MariaDB while still allowing multiple `submitted` attempts?',
+        file: 'backend/database/migrations/2026_11_22_000003_create_attempts_answers_and_mark_versions_tables.php', lines: '30–36', anchor: 'L30-L36',
+        code: `// At most one in-progress attempt per learner and assessment (§11.6).
+// MariaDB/MySQL have no partial unique index: a stored generated column is NULL
+// for every other status, and NULLs never clash in a unique index.
+$table->string('active_key', 64)->nullable()->storedAs(
+    $this->caseConcat("status = 'in_progress'", ['learner_id', 'assessment_id'])
+)->unique();`,
+        options: [
+          'A `UNIQUE` stored generated column `active_key` evaluates to `"learner_id:assessment_id"` when `status = "in_progress"` and `NULL` otherwise, and SQL `UNIQUE` indexes allow multiple `NULL` rows',
+          'A `UNIQUE(learner_id, assessment_id)` constraint deletes old submitted attempts whenever a new attempt starts',
+          'A MySQL `BEFORE INSERT` trigger drops duplicate rows silently',
+          'MySQL `ENUM` columns automatically enforce uniqueness on their default value'
+        ],
+        answer: 0,
+        explain: 'Standard SQL treats `NULL` as distinct in `UNIQUE` indexes, so any number of `submitted` attempts (`active_key = NULL`) coexist while two `in_progress` attempts collide on `"learner_id:assessment_id"`!'
+      },
+      {
+        id: 'q37', lesson: 17, track: 'mysql', kind: 'code',
+        q: 'Why does `caseConcat()` in the attempts migration inspect `DB::connection()->getDriverName() === "sqlite"`?',
+        file: 'backend/database/migrations/2026_11_22_000003_create_attempts_answers_and_mark_versions_tables.php', lines: '110–117', anchor: 'L110-L117',
+        code: `private function caseConcat(string $condition, array $columns): string
+{
+    $joined = DB::connection()->getDriverName() === 'sqlite'
+        ? implode(" || ':' || ", $columns)
+        : 'concat('.implode(", ':', ", $columns).')';
+
+    return "case when {$condition} then {$joined} end";
+}`,
+        options: [
+          'Because automated tests run on in-memory SQLite (which uses `||` to concatenate) while production uses MariaDB/MySQL (`concat()`)',
+          'Because SQLite does not support `CASE WHEN` expressions',
+          'To store attempts in SQLite on Railway and MariaDB on laptops',
+          'Because MySQL treats `:` as a comment character'
+        ],
+        answer: 0,
+        explain: '`phpunit.xml` runs tests against `:memory:` SQLite (`||` string concatenation), whereas MariaDB/MySQL uses `concat(...)`.'
+      },
+      {
+        id: 'q38', lesson: 17, track: 'mysql', kind: 'code',
+        q: 'Why does `AttemptService::start` copy `question_text`, `topic_id`, `difficulty`, `max_marks`, `options`, and `marking_snapshot` into `attempt_items` when an attempt starts?',
+        file: 'backend/app/Services/Adaptive/Quiz/AttemptService.php', lines: '96–112', anchor: 'L96-L112',
+        code: `// Frozen snapshot (spec §6.5, C19): what the learner sees and what evidence uses.
+AttemptItem::create([
+    'attempt_id' => $attempt->id,
+    'question_id' => $question->id,
+    'position' => $position + 1,
+    'question_type_snapshot' => $question->question_type->value,
+    'question_text_snapshot' => $question->question_text,
+    'topic_id_snapshot' => $question->topic_id,
+    'difficulty_snapshot' => $question->difficulty->value,
+    'max_marks_snapshot' => $question->max_marks,
+    'options_snapshot' => $options,
+    'option_order' => $this->randomizer->shuffleArray(array_column($options, 'id')),
+    'marking_snapshot' => [ ... ],
+]);`,
+        options: [
+          'To freeze what the learner saw at attempt start so mid-attempt lecturer edits to the question bank cannot corrupt an active or historical attempt',
+          'Because Eloquent cannot join `attempts` to the `questions` table',
+          'So the `questions` table can be truncated after every quiz starts',
+          'Because SQLite does not support foreign keys to `questions`'
+        ],
+        answer: 0,
+        explain: 'Freezing snapshots in `attempt_items` (Spec §6.5 / C19) guarantees grading fairness and historical reproducibility even if a question is later edited or archived.'
+      },
+      {
+        id: 'q39', lesson: 18, track: 'mysql', kind: 'code',
+        q: 'In `App\\Models\\Question`, what is the effect of `protected $hidden = [\'answer_data\'];`?',
+        file: 'backend/app/Models/Question.php', lines: '19–34', anchor: 'L19-L34',
+        code: `protected $fillable = [
+    'topic_id', 'question_type', 'question_text', 'difficulty', 'max_marks',
+    'answer_data', 'explanation', 'source', 'status', 'created_by',
+];
+
+protected $hidden = ['answer_data'];`,
+        options: [
+          'Eloquent automatically omits `answer_data` whenever a `Question` model is converted to an array or JSON, unless `makeVisible("answer_data")` is explicitly called',
+          'MySQL encrypts `answer_data` using `APP_KEY` before writing to disk',
+          'PHP prevents `AttemptService` from reading `$question->answer_data` on the backend',
+          'Eloquent drops the `answer_data` column during `migrate:fresh`'
+        ],
+        answer: 0,
+        explain: '`$hidden` controls model serialization (`toArray()` / `toJson()`), preventing accidental leakage of answer keys on learner endpoints while still allowing backend PHP code (and lecturer controllers using `makeVisible`) to access `$question->answer_data`.'
+      },
+      {
+        id: 'q40', lesson: 18, track: 'mysql', kind: 'code',
+        q: 'Why does `AttemptService::start` wrap creating the `Attempt` and all `AttemptItem` rows inside `DB::transaction(...)`?',
+        file: 'backend/app/Services/Adaptive/Quiz/AttemptService.php', lines: '79–98', anchor: 'L79-L98',
+        code: `return DB::transaction(function () use ($learner, $assessment, $ordered, $now) {
+    $attempt = Attempt::create([
+        'learner_id' => $learner->id,
+        'assessment_id' => $assessment->id,
+        ...
+    ]);
+
+    foreach ($ordered as $position => $item) {
+        ...
+        AttemptItem::create([ ... ]);
+    }
+    return $attempt;
+});`,
+        options: [
+          'So either the `Attempt` AND every frozen `AttemptItem` commit together atomically, or everything rolls back if any insert fails',
+          'To bypass foreign-key checks in MariaDB',
+          'To send each SQL `INSERT` over a separate HTTP connection',
+          'Because `Attempt::create` only works inside a closure'
+        ],
+        answer: 0,
+        explain: 'Without a database transaction, a failure mid-loop would leave a half-created `in_progress` attempt blocking the learner via `active_key`!'
+      },
+      {
+        id: 'q41', lesson: 18, track: 'mysql', kind: 'code',
+        q: 'In `RecommendationActions::accept`, what happens if a learner sends a duplicate `POST /api/me/recommendations/{id}/accept` for a recommendation that is ALREADY in `State::Accepted`?',
+        file: 'backend/app/Services/Adaptive/Recommendations/RecommendationActions.php', lines: '25–36', anchor: 'L25-L36',
+        code: `public function accept(User $learner, int $id, ?CarbonInterface $now = null): Recommendation
+{
+    $now ??= now();
+
+    return $this->locked($learner, $id, function (Recommendation $rec) use ($now) {
+        return match ($rec->state) {
+            State::Accepted => $rec,
+            State::Active => $this->apply($rec, State::Accepted, $now, ['accepted_at' => $now]),
+            default => throw RecommendationException::invalidTransition($rec->state->value, 'accepted'),
+        };
+    });
+}`,
+        options: [
+          'It returns the existing `$rec` unchanged without writing a duplicate event or throwing an error (idempotent repeat)',
+          'It throws `RecommendationException::invalidTransition` (`409 Conflict`)',
+          'It resets `state` back to `State::Active`',
+          'It deletes the recommendation row'
+        ],
+        answer: 0,
+        explain: 'Line 31 (`State::Accepted => $rec`) makes repeating an already-applied action idempotent, whereas invalid state transitions (e.g. from `Dismissed`) hit `default` and throw a `409`.'
+      },
+
+      // ================= LESSONS 19–21: AUTH, REST & SECURITY =================
+      {
+        id: 'q42', lesson: 19, track: 'security-rest', kind: 'code',
+        q: 'In `AuthController::register`, what happens if an attacker includes `"role": "admin"` in the JSON body of `POST /api/auth/register`?',
+        file: 'backend/app/Http/Controllers/Api/AuthController.php', lines: '18–34', anchor: 'L18-L34',
+        code: `$validated = $request->validate([
+    'name'     => ['required', 'string', 'max:255'],
+    'email'    => ['required', 'string', 'email', 'max:255', 'unique:users'],
+    'password' => ['required', 'confirmed', Password::min(8)],
+]);
+
+$user = User::create([
+    'name'     => $validated['name'],
+    'email'    => $validated['email'],
+    'password' => Hash::make($validated['password']),
+]);
+
+$user->refresh();`,
+        options: [
+          '`role` is ignored and the new account gets the database default `"student"` role',
+          'Laravel returns `422 Unprocessable Entity` because extra JSON keys are forbidden',
+          'The user is created with `role = "admin"`',
+          'The user is created with `role = null`'
+        ],
+        answer: 0,
+        explain: '`register()` only passes `name`, `email`, and `password` to `User::create`, and `$user->refresh()` loads the DB default `role = "student"` — preventing mass-assignment privilege escalation.'
+      },
+      {
+        id: 'q43', lesson: 19, track: 'security-rest', kind: 'code',
+        q: 'What does `AuthController::logout` delete when a signed-in user logs out?',
+        file: 'backend/app/Http/Controllers/Api/AuthController.php', lines: '77–82', anchor: 'L77-L82',
+        code: `public function logout(Request $request)
+{
+    $request->user()->currentAccessToken()->delete();
+
+    return response()->json(['message' => 'Logged out successfully.']);
+}`,
+        options: [
+          'Only the Sanctum personal access token used on the current request (`currentAccessToken()`)',
+          'Every access token across all of the user’s devices (`tokens()->delete()`)',
+          'The user’s `canvas_connections` row',
+          'The `users` row itself'
+        ],
+        answer: 0,
+        explain: '`currentAccessToken()->delete()` revokes solely the Bearer token presented in that request, leaving any other signed-in devices unaffected.'
+      },
+      {
+        id: 'q44', lesson: 19, track: 'security-rest', kind: 'code',
+        q: 'In `CanvasOAuthService::complete`, why is `Cache::pull("canvas-oauth:{$state}")` used instead of `Cache::get(...)`?',
+        file: 'backend/app/Services/Adaptive/Canvas/CanvasOAuthService.php', lines: '63–68', anchor: 'L63-L68',
+        code: `public function complete(?string $code, ?string $state, ?string $error): string
+{
+    $pending = $state ? Cache::pull("canvas-oauth:{$state}") : null; // one-time use
+    if ($pending === null) {
+        return '/login?canvas_error=expired';
+    }`,
+        options: [
+          '`Cache::pull` atomically reads AND removes the state entry from cache so each OAuth `state` token can only ever be used once',
+          '`Cache::pull` extends the cache TTL by another 10 minutes',
+          '`Cache::get` does not work with string keys containing colons',
+          '`Cache::pull` fetches the OAuth token directly from Canvas’s servers'
+        ],
+        answer: 0,
+        explain: 'One-time consumption via `Cache::pull` prevents OAuth callback replay and CSRF attacks; any second request with the same `state` gets `null` and redirects with `canvas_error=expired`.'
+      },
+      {
+        id: 'q45', lesson: 19, track: 'security-rest', kind: 'code',
+        q: 'Why does `CanvasOAuthService::freshToken` acquire `Cache::lock("canvas-refresh:{$connection->id}", 10)` and re-check `$connection->refresh()` inside the lock?',
+        file: 'backend/app/Services/Adaptive/Canvas/CanvasOAuthService.php', lines: '90–102', anchor: 'L90-L102',
+        code: `public function freshToken(CanvasConnection $connection): ?string
+{
+    if ($connection->refresh_token === null || $connection->expires_at === null
+        || $connection->expires_at->isAfter(now()->addSeconds(60))) {
+        return $connection->access_token ?: null;
+    }
+
+    return Cache::lock("canvas-refresh:{$connection->id}", 10)->block(10, function () use ($connection) {
+        $connection->refresh();
+        if ($connection->expires_at?->isAfter(now()->addSeconds(60))) {
+            return $connection->access_token; // another request renewed it meanwhile
+        }`,
+        options: [
+          'To prevent a race condition when concurrent API requests try to refresh the same expiring OAuth token simultaneously',
+          'To block the user from logging out for 10 seconds',
+          'Because `refresh_token` is stored in Redis rather than MySQL',
+          'To rate-limit learners to one Canvas sync every 10 minutes'
+        ],
+        answer: 0,
+        explain: 'When Dashboard fires parallel requests with an expired token, the first request refreshes it while the second waits on the lock, reloads `$connection->refresh()`, sees the new `expires_at`, and reuses the fresh token!'
+      },
+      {
+        id: 'q46', lesson: 20, track: 'security-rest', kind: 'code',
+        q: 'In `AppServiceProvider::register`, what does setting `CANVAS_ADAPTER=hybrid` bind `CanvasGateway::class` to?',
+        file: 'backend/app/Providers/AppServiceProvider.php', lines: '23–35', anchor: 'L23-L35',
+        code: `$this->app->bind(CanvasGateway::class, function () {
+    $adapter = config('adaptive.canvas.adapter', 'fixture');
+
+    return match ($adapter) {
+        'fixture' => new FixtureCanvasGateway(config('adaptive.canvas.fixture_path')),
+        'token' => new TokenCanvasGateway(new CanvasClient()),
+        'hybrid' => new RoutingCanvasGateway(
+            new FixtureCanvasGateway(config('adaptive.canvas.fixture_path')),
+            new TokenCanvasGateway(new CanvasClient()),
+        ),
+        default => throw new InvalidArgumentException("Unknown Canvas adapter '{$adapter}'."),
+    };
+});`,
+        options: [
+          'A `RoutingCanvasGateway` wrapping both `FixtureCanvasGateway` (for seeded demo accounts) and `TokenCanvasGateway` (for real Canvas tokens) on the same server',
+          'Only `FixtureCanvasGateway`, ignoring real Canvas tokens',
+          'A mock gateway that discards all Canvas sync calls',
+          'It throws `InvalidArgumentException` unless `APP_ENV=local`'
+        ],
+        answer: 0,
+        explain: '`RoutingCanvasGateway` inspects each user’s `CanvasConnection->adapter` (`fixture` vs `token`), letting demo logins and real Ashesi Canvas accounts work side by side on Railway.'
+      },
+      {
+        id: 'q47', lesson: 20, track: 'security-rest', kind: 'code',
+        q: 'In `CanvasClient::send`, how are HTTP `401`, `403`/`404`, and `500` responses from Canvas translated?',
+        file: 'backend/app/Services/Adaptive/Canvas/CanvasClient.php', lines: '86–91', anchor: 'L86-L91',
+        code: `return match (true) {
+    $response->successful() => $response,
+    $response->status() === 401 => throw new CanvasNotConnected('Your Canvas access has expired or was revoked. Reconnect Canvas.'),
+    in_array($response->status(), [403, 404], true) => null,
+    default => throw new CanvasUnavailable("Canvas returned an error ({$response->status()}). Try again later."),
+};`,
+        options: [
+          '`401` throws `CanvasNotConnected` (409 to client), `403`/`404` returns `null` (no access), and other errors like `500` throw `CanvasUnavailable` (502 to client)',
+          'All non-200 responses throw `CanvasUnavailable` (`502`)',
+          '`401` deletes the user’s LearnLoop account, and `404` throws a `500` server error',
+          '`403` and `404` retry the request up to 50 times'
+        ],
+        answer: 0,
+        explain: '`401` means the user’s Canvas token expired/was revoked (`CanvasNotConnected`), `403`/`404` means the user cannot access that Canvas resource (`null`), and `5xx`/other statuses become `CanvasUnavailable` (`502`).'
+      },
+      {
+        id: 'q48', lesson: 20, track: 'security-rest', kind: 'code',
+        q: 'Why does `CanvasClient::queryString` build query parameters manually instead of calling PHP’s built-in `http_build_query()`?',
+        file: 'backend/app/Services/Adaptive/Canvas/CanvasClient.php', lines: '110–124', anchor: 'L110-L124',
+        code: `/**
+ * Canvas (Rails) expects arrays as key[]=a&key[]=b, which http_build_query does not produce.
+ */
+private function queryString(array $query): string
+{
+    $parts = [];
+    foreach ($query as $key => $value) {
+        foreach ((array) $value as $v) {
+            $parts[] = rawurlencode($key).(is_array($value) ? '[]' : '').'='.rawurlencode((string) $v);
+        }
+    }
+    return $parts === [] ? '' : '?'.implode('&', $parts);
+}`,
+        options: [
+          'Canvas (built on Ruby on Rails) expects array parameters as `include[]=a&include[]=b`, whereas PHP’s `http_build_query` produces indexed `include[0]=a&include[1]=b`',
+          'Because `http_build_query` is deprecated in PHP 8.2',
+          'So Bearer tokens can be appended into the URL query string',
+          'Because `rawurlencode` skips spaces and ampersands'
+        ],
+        answer: 0,
+        explain: 'PHP’s `http_build_query` inserts numeric keys (`key[0]=...`), which Rails/Canvas misparses when expecting repeated `key[]=...` parameters (such as `include[]=submission&include[]=rubric_assessment`).'
+      },
+      {
+        id: 'q49', lesson: 21, track: 'security-rest', kind: 'code',
+        q: 'How does `CanvasConnection` protect stored `access_token` and `refresh_token` values in the database and API responses?',
+        file: 'backend/app/Models/CanvasConnection.php', lines: '19–30', anchor: 'L19-L30',
+        code: `protected $hidden = ['access_token', 'refresh_token'];
+
+protected function casts(): array
+{
+    return [
+        'access_token' => 'encrypted',
+        'refresh_token' => 'encrypted',
+        'expires_at' => 'datetime',
+        'connected_at' => 'datetime',
+        'revoked_at' => 'datetime',
+    ];
+}`,
+        options: [
+          'Eloquent’s `encrypted` cast encrypts them at rest using `APP_KEY`, and `$hidden` strips them from any JSON/array serialization',
+          'They are hashed one-way with Bcrypt so even `CanvasClient` can never read them back',
+          'They are stored in plaintext in MySQL and masked with asterisks in React',
+          'They are stored only in browser cookies and never written to MySQL'
+        ],
+        answer: 0,
+        explain: 'Because LearnLoop must send the token to Canvas on sync, one-way hashing cannot be used; symmetric encryption via Laravel’s `encrypted` cast protects tokens at rest while `$hidden` blocks API serialization.'
+      },
+      {
+        id: 'q50', lesson: 21, track: 'security-rest', kind: 'code',
+        q: 'How does `CourseAccess` determine whether a regular user is a student or lecturer of a given course?',
+        file: 'backend/app/Services/Adaptive/CourseAccess.php', lines: '23–33, 56–66', anchor: 'L23-L66',
+        code: `public function isStudent(User $user, Course $course): bool
+{
+    return $this->role($user, $course) === 'student';
+}
+
+public function isLecturer(User $user, Course $course): bool
+{
+    if ($user->role === 'admin' || $this->role($user, $course) === 'teacher') {
+        return true;
+    }
+    ...
+}
+private function role(User $user, Course $course): ?string
+{
+    $connection = CanvasConnection::where('user_id', $user->id)->whereNull('revoked_at')->first();
+    $canvasCourseId = $course->canvasLink?->canvas_course_id;
+    if ($connection === null || $canvasCourseId === null) {
+        return null;
+    }
+    return $this->gateway->courseRole($canvasCourseId, $connection->canvas_user_id);
+}`,
+        options: [
+          'It queries `CanvasGateway::courseRole` for that specific `canvas_course_id` and active `canvas_user_id` (plus `admin` / non-fixture `lecturer` overrides)',
+          'It trusts a `course_role` header sent from the React frontend',
+          'Every user whose email ends in `@ashesi.edu.gh` is treated as a lecturer of all courses',
+          'It checks only `users.role`, so a user cannot be a teacher in one Canvas course and a student in another'
+        ],
+        answer: 0,
+        explain: 'Per v0.8 D12, course access is per-course via Canvas enrolments (`student` vs `teacher`), checked only on unrevoked `CanvasConnection` records (`whereNull("revoked_at")`).'
+      },
+      {
+        id: 'q51', lesson: 21, track: 'security-rest', kind: 'code',
+        q: 'In `routes/api.php`, why do `GET /api/me/data-export` and `DELETE /api/me/account` carry `->middleware("throttle:5,1")`?',
+        file: 'backend/routes/api.php', lines: '84–87', anchor: 'L84-L87',
+        code: `// The learner's own data (§15)
+Route::get('data-export', [ProgressAndPrivacyController::class, 'export'])->middleware('throttle:5,1');
+Route::delete('account', [ProgressAndPrivacyController::class, 'destroy'])->middleware('throttle:5,1');`,
+        options: [
+          'To rate-limit heavy exports and password-verified account deletion attempts to at most 5 requests per minute per user/IP (`429 Too Many Requests` beyond that)',
+          'To delay every response by 5.1 seconds',
+          'To restrict those routes to users with ID 1 through 5',
+          'To retry database transactions up to 5 times'
+        ],
+        answer: 0,
+        explain: 'Laravel’s `throttle:5,1` middleware caps calls at 5 per 1 minute, defending against brute-force password guessing on account deletion and abusive export scraping.'
+      },
+
+      // ================= LESSONS 22–24: FRAMEWORKS & DEPLOYMENT =================
+      {
+        id: 'q52', lesson: 22, track: 'frameworks-ops', kind: 'code',
+        q: 'Why does `bootstrap/app.php` configure `$middleware->trustProxies(at: "*")` AND `AppServiceProvider::boot` call `URL::forceScheme("https")` in production?',
+        file: 'backend/bootstrap/app.php', lines: '14–18', anchor: 'L14-L18',
+        code: `->withMiddleware(function (Middleware $middleware): void {
+    // Hosting platforms terminate HTTPS at a proxy in front of the app; trust it so Laravel
+    // sees the original https scheme and host (otherwise asset URLs come out as http://).
+    $middleware->trustProxies(at: '*');`,
+        options: [
+          'Cloud hosts like Railway terminate TLS at a reverse proxy and forward plain HTTP to the container; trusting proxy headers + forcing `https` prevents mixed-content `http://` asset/OAuth redirect URLs',
+          'To disable HTTPS encryption in production so requests run faster',
+          'To allow cross-origin SQL connections directly from the browser',
+          'So SQLite tests can connect to external HTTP proxies'
+        ],
+        answer: 0,
+        explain: 'Behind Railway’s load balancer, internal container traffic is HTTP with `X-Forwarded-Proto: https`; `trustProxies` and `URL::forceScheme("https")` ensure generated Vite & OAuth callback URLs use `https://`.'
+      },
+      {
+        id: 'q53', lesson: 22, track: 'frameworks-ops', kind: 'code',
+        q: 'In `bootstrap/app.php`, which exception is STILL reported to server logs even though other `QuizException` subclasses are suppressed by `dontReportWhen`?',
+        file: 'backend/bootstrap/app.php', lines: '23–28', anchor: 'L23-L28',
+        code: `->withExceptions(function (Exceptions $exceptions): void {
+    $exceptions->dontReportWhen(fn (Throwable $e) => $e instanceof \\App\\Services\\Adaptive\\Quiz\\Exceptions\\QuizException
+        && ! $e instanceof \\App\\Services\\Adaptive\\Canvas\\CanvasUnavailable);
+})->create();`,
+        options: [
+          '`CanvasUnavailable` (`502`), because upstream Canvas outages are operational problems worth logging',
+          '`AttemptAlreadyInProgress` (`409`)',
+          '`UnansweredQuestionsNeedConfirmation` (`422`)',
+          '`AttemptNotFound` (`404`)'
+        ],
+        answer: 0,
+        explain: 'Expected domain outcomes (`404`/`409`/`422`) are normal user-flow responses, whereas `! $e instanceof CanvasUnavailable` ensures real 502 Canvas outages still appear in server logs.'
+      },
+      {
+        id: 'q54', lesson: 22, track: 'frameworks-ops', kind: 'code',
+        q: 'In `CheckRole::handle`, what status codes are returned when (a) `$request->user()` is null vs (b) `$user->role` is not in `$roles`?',
+        file: 'backend/app/Http/Middleware/CheckRole.php', lines: '15–30', anchor: 'L15-L30',
+        code: `public function handle(Request $request, Closure $next, string ...$roles): Response
+{
+    $user = $request->user();
+
+    if (!$user) {
+        return response()->json(['message' => 'Unauthenticated.'], 401);
+    }
+
+    if (!in_array($user->role, $roles, true)) {
+        return response()->json([
+            'message' => 'Forbidden. You do not have the required role to perform this action.',
+        ], 403);
+    }
+
+    return $next($request);
+}`,
+        options: [
+          '`401` when unauthenticated (`!$user`), and `403` when authenticated without a matching role',
+          '`403` for both cases',
+          '`404` when unauthenticated, and `422` when lacking the role',
+          '`302` redirect to `/login` for both cases'
+        ],
+        answer: 0,
+        explain: 'HTTP `401` means "who are you?" (unauthenticated), whereas HTTP `403` means "we know who you are, but your role is forbidden."'
+      },
+      {
+        id: 'q55', lesson: 22, track: 'frameworks-ops', kind: 'code',
+        q: 'Why does `backend/phpunit.xml` explicitly set `<env name="YOUTUBE_API_KEY" value=""/>` and `<env name="QUIZAPI_KEY" value=""/>` alongside `DB_DATABASE=":memory:"`?',
+        file: 'backend/phpunit.xml', lines: '26–39', anchor: 'L26-L39',
+        code: `<env name="DB_CONNECTION" value="sqlite"/>
+<env name="DB_DATABASE" value=":memory:"/>
+<env name="DB_URL" value=""/>
+...
+<env name="YOUTUBE_API_KEY" value=""/>
+<env name="QUIZAPI_KEY" value=""/>
+<env name="QUIZAPI_URL" value="https://quizapi.io/api/v1/questions"/>
+<env name="CANVAS_ADAPTER" value="fixture"/>`,
+        options: [
+          'So running `php artisan test` on a developer laptop with keys in `.env` stays deterministic and never hits real external APIs or the real MariaDB database',
+          'Because PHPUnit XML files cannot leave environment variables unset',
+          'To delete API keys from `.env` after tests finish',
+          'To enable live YouTube searches during unit tests'
+        ],
+        answer: 0,
+        explain: 'Overriding `DB_CONNECTION=sqlite` (`:memory:`), `DB_URL=""`, `CANVAS_ADAPTER=fixture`, and blanking external API keys isolates tests completely from local `.env` settings.'
+      },
+      {
+        id: 'q56', lesson: 23, track: 'frameworks-ops', kind: 'code',
+        q: 'In `RequireAuth` (`guards.jsx`), why does `<Navigate to="/login" replace state={{ from: location }} />` pass `state={{ from: location }}`?',
+        file: 'backend/resources/js/auth/guards.jsx', lines: '9–16', anchor: 'L9-L16',
+        code: `export function RequireAuth() {
+    const { user, loading } = useAuth();
+    const location = useLocation();
+
+    if (loading) return <FullPageMessage>Loading…</FullPageMessage>;
+    if (!user) return <Navigate to="/login" replace state={{ from: location }} />;
+    return <Outlet />;
+}`,
+        options: [
+          'So after signing in on `Login.jsx`, `navigate(location.state?.from?.pathname ?? "/dashboard")` sends the user right back to the protected page they originally requested',
+          'To pass the user’s password from `RequireAuth` to `Login.jsx`',
+          'To append `?from=...` visibly to the browser query string',
+          'Because `<Navigate>` throws an error if `state` is omitted'
+        ],
+        answer: 0,
+        explain: 'Check `Login.jsx` line 55: `navigate(location.state?.from?.pathname ?? "/dashboard", { replace: true })` reads `state.from` to restore deep links after login!'
+      },
+      {
+        id: 'q57', lesson: 23, track: 'frameworks-ops', kind: 'code',
+        q: 'In `AuthContext.jsx`, why is initial `loading` initialized with `useState(() => Boolean(tokenStore.get()))` instead of `useState(true)`?',
+        file: 'backend/resources/js/auth/AuthContext.jsx', lines: '9–13, 31–38', anchor: 'L9-L38',
+        code: `const [user, setUser] = useState(null);
+const [teachingCourses, setTeachingCourses] = useState([]);
+// Only "loading" if there is a stored token we still have to validate.
+const [loading, setLoading] = useState(() => Boolean(tokenStore.get()));
+
+useEffect(() => {
+    if (!tokenStore.get()) return;
+    authApi
+        .fetchMe()
+        .then(setUser)
+        .catch(() => tokenStore.clear())
+        .finally(() => setLoading(false));
+}, []);`,
+        options: [
+          'If there is no stored token in `localStorage`, `fetchMe()` is skipped, so starting at `loading = false` renders `/login` immediately instead of getting stuck on `"Loading…"`',
+          'Because `useState` requires a function whenever storing booleans',
+          'So `fetchMe()` runs twice when a user visits `/login`',
+          'To clear `localStorage` on every browser refresh'
+        ],
+        answer: 0,
+        explain: 'Notice line 32: `if (!tokenStore.get()) return;` exits early without calling `.finally(() => setLoading(false))`. Initializing `loading` to `Boolean(tokenStore.get())` avoids both an unnecessary `/api/auth/me` call AND an infinite `"Loading…"` screen for guests!'
+      },
+      {
+        id: 'q58', lesson: 23, track: 'frameworks-ops', kind: 'code',
+        q: 'In `useDialog.js`, what happens in the `useEffect` cleanup function when a modal closes?',
+        file: 'backend/resources/js/components/useDialog.js', lines: '29–35', anchor: 'L29-L35',
+        code: `return () => {
+    document.removeEventListener('keydown', onKeyDown);
+    if (opener && typeof opener.focus === 'function' && document.contains(opener)) {
+        opener.focus();
+    }
+};`,
+        options: [
+          'It removes the `Escape` key listener and restores keyboard focus to the button/element (`opener`) that opened the modal, if it is still in the DOM',
+          'It reloads the entire browser window',
+          'It deletes the modal trigger button from `document`',
+          'It focuses `<body tabIndex={0}>`'
+        ],
+        answer: 0,
+        explain: 'Checking `document.contains(opener)` prevents focusing a detached DOM node if the triggering element disappeared while the modal was open, satisfying WCAG dialog focus management.'
+      },
+      {
+        id: 'q59', lesson: 23, track: 'frameworks-ops', kind: 'code',
+        q: 'Why is `ErrorBoundary.jsx` written as a class component extending `React.Component` when every other component in LearnLoop is a function component?',
+        file: 'backend/resources/js/components/ErrorBoundary.jsx', lines: '4–15', anchor: 'L4-L15',
+        code: `export default class ErrorBoundary extends Component {
+    constructor(props) {
+        super(props);
+        this.state = { hasError: false };
+    }
+
+    static getDerivedStateFromError() {
+        return { hasError: true };
+    }
+
+    render() {
+        if (!this.state.hasError) return this.props.children;`,
+        options: [
+          'React error boundaries require `static getDerivedStateFromError` (or `componentDidCatch`), which has no built-in React Hook equivalent for function components',
+          'Because `window.location.reload()` only works inside class methods',
+          'Because React Router `<BrowserRouter>` cannot wrap function components',
+          'To disable React `StrictMode` in production'
+        ],
+        answer: 0,
+        explain: 'Even in React 19, catching synchronous rendering errors in child trees requires a class component implementing `getDerivedStateFromError` / `componentDidCatch`.'
+      },
+      {
+        id: 'q60', lesson: 24, track: 'frameworks-ops', kind: 'code',
+        q: 'In `backend/start-container.sh`, what is the difference between `if [ "$LEARNLOOP_SEED_DEMO" = "true" ]` and `if [ "${LEARNLOOP_SEED_ASHESI:-true}" = "true" ]`?',
+        file: 'backend/start-container.sh', lines: '12–19', anchor: 'L12-L19',
+        code: `# Load the demo courses and accounts on first start only (never touches existing users).
+if [ "$LEARNLOOP_SEED_DEMO" = "true" ]; then
+  php artisan learnloop:seed-demo
+fi
+
+# Ensure Ashesi semester courses, topics, practice questions, resources, and Canvas mappings exist.
+if [ "\${LEARNLOOP_SEED_ASHESI:-true}" = "true" ]; then
+  php artisan learnloop:seed-ashesi
+fi`,
+        options: [
+          '`learnloop:seed-demo` runs ONLY if `LEARNLOOP_SEED_DEMO` is explicitly `"true"`, whereas `learnloop:seed-ashesi` defaults to `"true"` when `LEARNLOOP_SEED_ASHESI` is unset or empty',
+          'Both seeders are skipped unless both environment variables are manually set on Railway',
+          '`learnloop:seed-demo` wipes all existing users on every container restart',
+          '`${LEARNLOOP_SEED_ASHESI:-true}` sets `LEARNLOOP_SEED_DEMO` to `"false"`'
+        ],
+        answer: 0,
+        explain: 'In Bash, `${VAR:-default}` substitutes `default` (`true`) when `VAR` is unset or empty, so Ashesi course seeding runs automatically on container boot unless explicitly disabled.'
+      },
+      {
+        id: 'q61', lesson: 24, track: 'frameworks-ops', kind: 'code',
+        q: 'Why does `start-container.sh` run `php artisan config:clear` at the start and `exec docker-php-entrypoint ...` on the final line?',
+        file: 'backend/start-container.sh', lines: '4–10, 38–42', anchor: 'L4-L42',
+        code: `set -e
+
+# Use the current Variables, not the ones cached when the image was built.
+php artisan config:clear
+
+php artisan migrate --force
+...
+php artisan optimize:clear
+php artisan optimize
+
+echo "Starting LearnLoop ..."
+exec docker-php-entrypoint --config /Caddyfile --adapter caddyfile 2>&1`,
+        options: [
+          '`config:clear` discards stale build-time config before migrating with live Railway variables, and `exec` replaces the shell process with Caddy as PID 1 so container stop signals are handled cleanly',
+          '`config:clear` drops all MySQL tables, and `exec` runs Caddy in the background while exiting the container immediately',
+          '`migrate --force` is skipped in production when `set -e` is enabled',
+          '`optimize` compiles React `.jsx` files instead of Vite'
+        ],
+        answer: 0,
+        explain: 'Clearing build-cached config ensures `migrate --force` reads live `DB_URL` variables, `optimize` caches them fresh, and `exec` hands PID 1 directly to the web server.'
+      },
+
+      // ================= KLENAM SYNTHESIS-STYLE ARCHITECTURE & INFERENCE (Q62–Q75) =================
+      {
+        id: 'q62', lesson: 20, track: 'synthesis', kind: 'arch',
+        q: 'Which quality attribute is most directly promoted by keeping `app/Services/Adaptive/Calculation/*` completely free of Laravel Facades and Eloquent models?',
+        options: [
+          'Maintainability and fast unit testability through strict separation of pure adaptive rules from database and HTTP concerns',
+          'Automatic GPU acceleration of floating-point matrix operations',
+          'Peer-to-peer browser state synchronization without a backend server',
+          'Eliminating the need for JSON serialization in API responses'
+        ],
+        answer: 0,
+        explain: 'Synthesis Q8/Q14 parallel: isolating pure domain math in `Calculation/*` lets PHPUnit verify every edge case in milliseconds without touching Eloquent, HTTP, or SQL.'
+      },
+      {
+        id: 'q63', lesson: 1, track: 'synthesis', kind: 'arch',
+        q: 'What can be inferred about how LearnLoop’s user interface is delivered and updated in the browser?',
+        options: [
+          'Laravel serves a single Blade HTML shell (`app.blade.php`), and React renders and updates screens client-side in the browser using JSON from `/api/*`',
+          'Every click triggers a full-page server-rendered Blade HTML reload with no client-side JavaScript router',
+          'The entire application is a static website hosted without a backend server or database',
+          'The UI runs exclusively as an embedded native desktop executable'
+        ],
+        answer: 0,
+        explain: 'Synthesis Q12 parallel: `routes/web.php` serves one `<div id="root"></div>` HTML entry point, and React Router + Axios render all views dynamically in the browser.'
+      },
+      {
+        id: 'q64', lesson: 20, track: 'synthesis', kind: 'arch',
+        q: 'What is the best-supported conclusion about LearnLoop’s end-to-end data flow for topic performance?',
+        options: [
+          'Synced Canvas/Klenam scores and LearnLoop mark versions are assembled on the backend, evaluated by `TopicAssessor`, and sent as ready-to-display JSON (`performance_display`, `status`, `confidence`) to React',
+          'React fetches raw SQL rows directly from MariaDB and computes `status` and `confidence` inside `TopicPerformanceCard.jsx`',
+          'Canvas pushes grades directly into the learner’s `localStorage` without passing through Laravel',
+          'CSS stylesheets compute percentage rounding before rendering badges'
+        ],
+        answer: 0,
+        explain: 'Synthesis Q10 parallel: `EvidenceAssembler` → `TopicAssessor` → `TopicPerformanceService` computes every metric server-side; React displays `performance_display` and `status` verbatim without recalculating.'
+      },
+      {
+        id: 'q65', lesson: 24, track: 'synthesis', kind: 'arch',
+        q: 'What is the most accurate inference about deploying LearnLoop from the repository structure and `docs/DEPLOY.md`?',
+        options: [
+          'It deploys from the `/backend` root as a PHP/Laravel + Vite-built React application backed by a MySQL/MariaDB database and configured via environment variables',
+          'It can be deployed to a static file host (like plain S3) with no PHP runtime or database',
+          'It requires deploying separate microservices in Python, Go, and Rust',
+          'It requires committing `.env` and `vendor/` to GitHub before Railway can build it'
+        ],
+        answer: 0,
+        explain: 'Synthesis Q9 parallel: `/backend` contains both `composer.json` (Laravel API) and `package.json` (Vite React build), started by `start-container.sh` with MySQL.'
+      },
+      {
+        id: 'q66', lesson: 6, track: 'synthesis', kind: 'arch',
+        q: 'Which statement best describes the role of `backend/resources/css/app.css` and Tailwind classes in this project?',
+        options: [
+          'They handle visual presentation, responsive layout, mobile tap-target sizing, focus rings, and reduced-motion accessibility — never business rules or score calculations',
+          'They store encrypted Canvas OAuth refresh tokens',
+          'They classify whether a learner’s topic status is `strong` or `needs_help`',
+          'They manage SQLite transaction rollbacks during tests'
+        ],
+        answer: 0,
+        explain: 'Synthesis Q11 parallel: CSS is strictly responsible for presentation, layout, responsiveness, and visual accessibility cues.'
+      },
+      {
+        id: 'q67', lesson: 20, track: 'synthesis', kind: 'arch',
+        q: 'Why does LearnLoop keep its API controllers thin (e.g. `AttemptController`, `RecommendationController`) and place workflow logic inside `app/Services/Adaptive/*`?',
+        options: [
+          'To separate HTTP transport concerns (routing, auth user extraction, status codes) from reusable, testable domain rules and transactional workflows',
+          'Because Laravel controllers cannot import Eloquent models in PHP 8.2',
+          'To store CSS variables and React hooks inside PHP controllers',
+          'Because Sanctum middleware only runs when controllers have fewer than 50 lines'
+        ],
+        answer: 0,
+        explain: 'Synthesis Q14 parallel: thin controllers delegate immediately to domain services (`AttemptService`, `RecommendationActions`, `CanvasSyncService`), keeping business logic reusable across HTTP endpoints, CLI commands, and tests.'
+      },
+      {
+        id: 'q68', lesson: 20, track: 'synthesis', kind: 'arch',
+        q: 'According to LearnLoop’s confirmed specification rule T2 (`AGENTS.md` §2), how is topic coverage measured for a learner?',
+        options: [
+          'By the total maximum marks of current assessed evidence on that topic (`<10` Low, `10–19.99` Medium, `>=20` Broad) — never as a fraction of question-bank `topic_size`',
+          'By dividing the number of questions answered by total `topic_size` in the lecturer’s question bank',
+          'By counting how many times the learner clicked "Learn more" links',
+          'By averaging the learner’s login frequency over the last 14 days'
+        ],
+        answer: 0,
+        explain: 'Rule T2 forbids using question-bank `topic_size` as a learner coverage denominator (since a bank might grow from 5 to 500 questions); `topic_size` is lecturer-only metadata.'
+      },
+      {
+        id: 'q69', lesson: 14, track: 'synthesis', kind: 'arch',
+        q: 'According to Rule T3 (`AGENTS.md` §2 & `RecommendationActions`), what happens when a learner clicks "Never again" (`dismiss`) on a topic recommendation and later gets another low quiz score on that same topic?',
+        options: [
+          'Ordinary new evidence does NOT resurrect the dismissed recommendation; it stays dismissed unless the learner explicitly clicks **Restore**',
+          'Any new quiz submission automatically deletes the dismissed record and creates a new Active recommendation',
+          'Dismissing a recommendation resets the learner’s topic status to `strong`',
+          'Dismissed recommendations are permanently deleted after 24 hours'
+        ],
+        answer: 0,
+        explain: 'Rule T3 protects learner agency: "Never again" suppresses future automatic recommendations for that signature without altering actual topic performance, and only learner `restore` can re-activate it.'
+      },
+      {
+        id: 'q70', lesson: 20, track: 'synthesis', kind: 'arch',
+        q: 'How do Klenam AI reading quizzes enter a learner’s evidence in LearnLoop when published through Canvas?',
+        options: [
+          'Canvas sync reads the assignment score from Canvas, and if the lecturer mapped that Canvas item with `source_group = "klenam"`, LearnLoop records it under the `"klenam"` source group so Canvas vs Klenam vs LearnLoop conflicts can be detected',
+          'LearnLoop scrapes the Klenam AI website directly using the student’s password',
+          'Every external-tool Canvas assignment is automatically forced to `source_group = "klenam"` without lecturer confirmation',
+          'Klenam scores are ignored during conflict detection'
+        ],
+        answer: 0,
+        explain: 'Per `AGENTS.md` §12, lecturers choose `Source: Canvas / Klenam AI` (`source_group`) per Canvas item (the UI may hint when `submission_types` includes `external_tool`, but never sets it automatically).'
+      },
+      {
+        id: 'q71', lesson: 9, track: 'js', kind: 'code',
+        q: 'In `QuizPlayer.jsx`, what happens when a learner clicks Submit with unanswered questions (`confirm_unanswered: false`) and the API responds with HTTP `422` `{ "unanswered": 2, "requires_confirmation": true }`?',
+        file: 'backend/resources/js/pages/QuizPlayer.jsx', lines: '28–31, 41', anchor: 'L28-L41',
+        code: `// - Autosaves each option selection immediately via PUT /api/me/attempts/{id}/answers/{qId}.
+// - Shows SubmitAttemptDialog on 422 {unanswered, requires_confirmation: true}.
+// - After submission, shows score per question, correct/incorrect and explanation (never answer keys).`,
+        options: [
+          '`QuizPlayer` opens `SubmitAttemptDialog` warning that 2 questions are unanswered, and if confirmed, resends `POST .../submit` with `{"confirm_unanswered": true}`',
+          'The attempt is voided and the learner must start over from Question 1',
+          'React automatically picks option `"a"` for the 2 blank questions and resubmits',
+          'The user is logged out by the Axios interceptor'
+        ],
+        answer: 0,
+        explain: 'Per `AGENTS.md` §9, `UnansweredQuestionsNeedConfirmation` returns `422` with `requires_confirmation: true`, prompting `SubmitAttemptDialog` before submitting with `confirm_unanswered: true`.'
+      },
+      {
+        id: 'q72', lesson: 21, track: 'security-rest', kind: 'arch',
+        q: 'Why do learner endpoints (such as `AttemptService::findForLearner` and `ChecksLearnerAccess`) return `404 Not Found` instead of `403 Forbidden` when a user requests another student’s `attemptId` or an un-enrolled `courseId`?',
+        options: [
+          'To avoid leaking whether a private attempt ID or course ID exists at all (preventing ID enumeration / IDOR reconnaissance)',
+          'Because Laravel routes cannot return HTTP `403` in JSON APIs',
+          'So Axios automatically retries the request with an admin token',
+          'Because `404` clears the browser cache'
+        ],
+        answer: 0,
+        explain: 'Returning `404` makes "does not exist" indistinguishable from "belongs to someone else," a standard REST security practice enforced throughout `AGENTS.md` §9–§12.'
+      },
+      {
+        id: 'q73', lesson: 18, track: 'mysql', kind: 'arch',
+        q: 'Once a question in the Question Bank has already been used in a learner attempt, why does LearnLoop disable editing `max_marks`, `question_type`, and `options`, while offering a **Regrade** action for answer-key fixes?',
+        options: [
+          'Changing structure/marks would invalidate past `attempt_items` snapshots, whereas **Regrade** appends a new `mark_version` (`reason = "regrade"`) using the corrected answer key while preserving mark history',
+          'Because MySQL `JSON` columns are read-only after `INSERT`',
+          'Because Regrade deletes all past student attempts and forces students to retake the quiz',
+          'Because `QuestionBankService` stores questions in static JSON fixture files'
+        ],
+        answer: 0,
+        explain: '`mark_versions` is an append-only versioned ledger (`initial`, `remark`, `regrade`), so fixing a wrong answer key via `regrade` recalculates scores cleanly without mutating historical snapshots.'
+      },
+      {
+        id: 'q74', lesson: 23, track: 'frameworks-ops', kind: 'code',
+        q: 'In `AuthContext.jsx`, why does `canAccessLecturerTools` check `user?.role === "lecturer" || user?.role === "admin" || isCanvasTeacher`?',
+        file: 'backend/resources/js/auth/AuthContext.jsx', lines: '99–103', anchor: 'L99-L103',
+        code: `// Real lecturers self-register with role='student' and connect their Canvas token (v0.8 D12).
+const isCanvasTeacher = teachingCourses.length > 0;
+const canAccessLecturerTools =
+    user?.role === 'lecturer' || user?.role === 'admin' || isCanvasTeacher;`,
+        options: [
+          'Because real Ashesi lecturers who self-register get `users.role = "student"` in the DB, and their teacher status is discovered dynamically from their connected Canvas courses (`teachingCourses.length > 0`)',
+          'So every student can edit the question bank of courses they are studying',
+          'Because `user.role` is never returned by `/api/auth/me`',
+          'To hide the Dashboard link from administrators'
+        ],
+        answer: 0,
+        explain: 'Self-registration always assigns `role = "student"` for safety; once a real lecturer connects Canvas, `GET /api/canvas/courses` returns the courses they teach (`teachingCourses.length > 0`), unlocking Lecturer Tools in the UI!'
+      },
+      {
+        id: 'q75', lesson: 16, track: 'php', kind: 'arch',
+        q: 'How does LearnLoop handle external YouTube video suggestions (`POST /api/topics/{topicId}/resources/suggest-videos`) so students never see unvetted third-party links?',
+        options: [
+          'New YouTube links are saved with `status = "suggested"` (visible only to lecturers, rate-limited to once per 24h per topic) and only appear to students after a lecturer approves them (`PATCH` `status: "published"`)',
+          'Suggested YouTube videos are immediately shown on every student’s Topic card with a warning badge',
+          'React calls the YouTube Data API directly from the student’s browser using `YOUTUBE_API_KEY`',
+          'Students vote on suggested videos to publish them automatically'
+        ],
+        answer: 0,
+        explain: 'Per `AGENTS.md` §15, `YOUTUBE_API_KEY` stays server-side, searches are throttled to once per topic per 24 hours to protect quota, and suggestions stay hidden (`status = "suggested"`) until a lecturer approves them.'
+      }
+    ];
+
+    // ================= STATE & STORAGE =================
+    const STORAGE_MASTERED = 'learnloop_viva_mastered_v1';
+    const STORAGE_MISSED = 'learnloop_viva_missed_v1';
+    const STORAGE_THEME = 'learnloop_viva_theme_v1';
+
+    let masteredLessons = new Set();
+    let missedIds = new Set();
+    try {
+      masteredLessons = new Set(JSON.parse(localStorage.getItem(STORAGE_MASTERED) || '[]'));
+      missedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_MISSED) || '[]'));
+    } catch {}
+
+    let expandedLessons = new Set([1, 11, 13]);
+    let activeTrack = 'all';
+    let searchTerm = '';
+
+    function saveMastered() {
+      try { localStorage.setItem(STORAGE_MASTERED, JSON.stringify([...masteredLessons])); } catch {}
+      updateMasteredUI();
+    }
+    function saveMissed() {
+      try { localStorage.setItem(STORAGE_MISSED, JSON.stringify([...missedIds])); } catch {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatInlineBackticks(str) {
+      return escapeHtml(str).replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+
+    // ================= THEME =================
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      themeToggle.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+      try { localStorage.setItem(STORAGE_THEME, theme); } catch {}
+    }
+    applyTheme(localStorage.getItem(STORAGE_THEME) || 'dark');
+    themeToggle.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    // ================= TABS =================
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    function switchTab(tabName) {
+      tabButtons.forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.getElementById('tab-study').classList.toggle('hidden', tabName !== 'study');
+      document.getElementById('tab-arch').classList.toggle('hidden', tabName !== 'arch');
+      document.getElementById('tab-quiz').classList.toggle('hidden', tabName !== 'quiz');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabButtons.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    // ================= STUDY GUIDE RENDERER =================
+    function updateMasteredUI() {
+      const count = masteredLessons.size;
+      document.getElementById('masteredCountLabel').textContent = `${count} / 24`;
+      document.getElementById('masteredBar').style.width = `${Math.round((count / 24) * 100)}%`;
+    }
+
+    function renderLessons() {
+      const grid = document.getElementById('lessonGrid');
+      const q = searchTerm.trim().toLowerCase();
+
+      const filtered = LESSONS.filter((l) => {
+        if (activeTrack !== 'all' && l.track !== activeTrack) return false;
+        if (!q) return true;
+        const haystack = [
+          `lesson ${l.num}`, l.title, l.files, l.snippetFile, l.code, l.trap, ...l.points
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="info-card" style="text-align:center;color:var(--text-muted);">No lessons matched "${escapeHtml(searchTerm)}". Try clearing the search or choosing "All 24 Lessons".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((l) => {
+        const isOpen = expandedLessons.has(l.num) || q.length > 0;
+        const isDone = masteredLessons.has(l.num);
+        const lessonQs = QUESTIONS.filter((item) => item.lesson === l.num).length;
+        const ghUrl = `${REPO_BLOB}${l.snippetFile}#${l.lineAnchor}`;
+
+        return `
+          <article class="lesson-card ${isDone ? 'mastered' : ''}">
+            <div class="lesson-header" data-toggle-lesson="${l.num}">
+              <div class="lesson-left">
+                <span class="lesson-num">${isDone ? '✓' : l.num}</span>
+                <div style="min-width:0;">
+                  <h2 class="lesson-title">Lesson ${l.num}: ${escapeHtml(l.title)}</h2>
+                  <div class="lesson-meta">${escapeHtml(l.files)} · ${lessonQs} viva question${lessonQs === 1 ? '' : 's'}</div>
+                </div>
+              </div>
+              <div class="lesson-actions">
+                <button type="button" class="btn btn-sm ${isDone ? 'btn-success' : ''}" data-master-lesson="${l.num}">
+                  ${isDone ? 'Reviewed ✓' : 'Mark reviewed'}
+                </button>
+                <span style="color:var(--text-muted);font-size:0.85rem;padding:0 0.25rem;">${isOpen ? '▴' : '▾'}</span>
+              </div>
+            </div>
+            <div class="lesson-body ${isOpen ? '' : 'hidden'}">
+              <div class="section-label">How LearnLoop Uses This Topic</div>
+              <ul class="bullet-list">
+                ${l.points.map((pt) => `<li>${formatInlineBackticks(pt)}</li>`).join('')}
+              </ul>
+
+              <div class="section-label">Real Code in Repo</div>
+              <div class="snippet-box">
+                <div class="snippet-bar">
+                  <span><code>${escapeHtml(l.snippetFile)}</code> · Lines ${escapeHtml(l.snippetLines)}</span>
+                  <a href="${ghUrl}" target="_blank" rel="noopener noreferrer">View full file on GitHub ↗</a>
+                </div>
+                <pre class="snippet-pre"><code>${escapeHtml(l.code)}</code></pre>
+              </div>
+
+              <div class="trap-box">
+                <strong>🎯 Klenam Viva Watch-Out:</strong> ${escapeHtml(l.trap)}
+              </div>
+
+              <div style="margin-top:0.9rem;display:flex;justify-content:flex-end;">
+                <button type="button" class="btn btn-primary btn-sm" data-quiz-lesson="${l.num}">
+                  Practice Lesson ${l.num} Questions (${lessonQs}) →
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('lessonGrid').addEventListener('click', (e) => {
+      const masterBtn = e.target.closest('[data-master-lesson]');
+      if (masterBtn) {
+        e.stopPropagation();
+        const num = Number(masterBtn.dataset.masterLesson);
+        if (masteredLessons.has(num)) masteredLessons.delete(num);
+        else masteredLessons.add(num);
+        saveMastered();
+        renderLessons();
+        return;
+      }
+
+      const quizBtn = e.target.closest('[data-quiz-lesson]');
+      if (quizBtn) {
+        e.stopPropagation();
+        const num = Number(quizBtn.dataset.quizLesson);
+        startCustomLessonQuiz(num);
+        return;
+      }
+
+      const header = e.target.closest('[data-toggle-lesson]');
+      if (header) {
+        const num = Number(header.dataset.toggleLesson);
+        if (expandedLessons.has(num)) expandedLessons.delete(num);
+        else expandedLessons.add(num);
+        renderLessons();
+      }
+    });
+
+    document.getElementById('lessonSearch').addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      renderLessons();
+    });
+
+    document.getElementById('trackChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-track]');
+      if (!chip) return;
+      activeTrack = chip.dataset.track;
+      document.querySelectorAll('#trackChips .chip').forEach((c) => c.classList.toggle('active', c === chip));
+      renderLessons();
+    });
+
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      LESSONS.forEach((l) => expandedLessons.add(l.num));
+      renderLessons();
+    });
+
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      expandedLessons.clear();
+      renderLessons();
+    });
+
+    document.getElementById('jumpToSimBtn').addEventListener('click', () => {
+      document.getElementById('quizPreset').value = 'sim20';
+      startQuizFromControls();
+      switchTab('quiz');
+    });
+
+    // ================= KLENAM MOCK VIVA QUIZ ENGINE =================
+    document.getElementById('totalQCount').textContent = String(QUESTIONS.length);
+    document.getElementById('quizSubtitleCount').textContent = String(QUESTIONS.length);
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    let quizRun = {
+      items: [],
+      index: 0,
+      mode: 'instant',
+      choices: {}, // index -> chosenshuffledIdx
+      finished: false,
+      label: ''
+    };
+
+    function prepareRunItems(rawQuestions) {
+      return rawQuestions.map((q) => {
+        const indexedOptions = q.options.map((text, origIdx) => ({
+          text,
+          isCorrect: origIdx === q.answer
+        }));
+        const shuffled = shuffle(indexedOptions);
+        return {
+          ...q,
+          shuffledOptions: shuffled,
+          correctIndex: shuffled.findIndex((o) => o.isCorrect)
+        };
+      });
+    }
+
+    function buildPresetPool(preset) {
+      if (preset === 'sim20') {
+        const codeQs = shuffle(QUESTIONS.filter((q) => q.kind === 'code')).slice(0, 14);
+        const archQs = shuffle(QUESTIONS.filter((q) => q.kind === 'arch')).slice(0, 6);
+        return [...codeQs, ...archQs];
+      }
+      if (preset === 'sprint10') {
+        return shuffle(QUESTIONS).slice(0, 10);
+      }
+      if (preset === 'all') {
+        return shuffle(QUESTIONS);
+      }
+      if (preset === 'synthesis') {
+        return shuffle(QUESTIONS.filter((q) => q.kind === 'arch' || q.track === 'synthesis'));
+      }
+      if (preset === 'missed') {
+        const list = QUESTIONS.filter((q) => missedIds.has(q.id));
+        return list.length ? shuffle(list) : [];
+      }
+      return shuffle(QUESTIONS.filter((q) => q.track === preset));
+    }
+
+    function startCustomLessonQuiz(lessonNum) {
+      const subset = QUESTIONS.filter((q) => q.lesson === lessonNum);
+      quizRun = {
+        items: prepareRunItems(subset),
+        index: 0,
+        mode: document.getElementById('quizMode').value,
+        choices: {},
+        finished: false,
+        label: `Lesson ${lessonNum} Practice`
+      };
+      switchTab('quiz');
+      renderQuiz();
+    }
+
+    function startQuizFromControls() {
+      const preset = document.getElementById('quizPreset').value;
+      const mode = document.getElementById('quizMode').value;
+      const pool = buildPresetPool(preset);
+      quizRun = {
+        items: prepareRunItems(pool),
+        index: 0,
+        mode,
+        choices: {},
+        finished: false,
+        label: ''
+      };
+      renderQuiz();
+    }
+
+    document.getElementById('quizPreset').addEventListener('change', startQuizFromControls);
+    document.getElementById('quizMode').addEventListener('change', startQuizFromControls);
+    document.getElementById('newQuizRunBtn').addEventListener('click', startQuizFromControls);
+
+    function currentScore() {
+      let score = 0;
+      quizRun.items.forEach((item, idx) => {
+        if (quizRun.choices[idx] === item.correctIndex) score++;
+      });
+      return score;
+    }
+
+    function renderQuiz() {
+      const activeBox = document.getElementById('quizActiveContainer');
+      const resultsBox = document.getElementById('quizResultsContainer');
+
+      if (quizRun.items.length === 0) {
+        activeBox.classList.remove('hidden');
+        resultsBox.classList.add('hidden');
+        activeBox.innerHTML = `
+          <div style="text-align:center;padding:1.5rem 0.5rem;">
+            <h2 style="margin:0 0 0.5rem;font-size:1.15rem;">No missed questions recorded yet!</h2>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin:0 0 1rem;">
+              Any question you miss in a Viva Simulation or Sprint is saved automatically so you can drill it here.
+            </p>
+            <button type="button" class="btn btn-primary" id="fallbackSimBtn">Start 20-Question Viva Simulation</button>
+          </div>
+        `;
+        document.getElementById('fallbackSimBtn')?.addEventListener('click', () => {
+          document.getElementById('quizPreset').value = 'sim20';
+          startQuizFromControls();
+        });
+        return;
+      }
+
+      if (quizRun.finished) {
+        activeBox.classList.add('hidden');
+        resultsBox.classList.remove('hidden');
+        renderQuizResults();
+        return;
+      }
+
+      activeBox.classList.remove('hidden');
+      resultsBox.classList.add('hidden');
+
+      const total = quizRun.items.length;
+      const idx = quizRun.index;
+      const item = quizRun.items[idx];
+      const chosen = quizRun.choices[idx];
+      const hasAnswered = chosen !== undefined;
+      const revealNow = quizRun.mode === 'instant' && hasAnswered;
+      const pctProgress = Math.round(((idx + 1) / total) * 100);
+      const lessonMeta = LESSONS.find((l) => l.num === item.lesson);
+      const answeredCount = Object.keys(quizRun.choices).length;
+
+      const scoreText = quizRun.mode === 'instant'
+        ? `Score ${currentScore()}`
+        : `Answered ${answeredCount} of ${total}`;
+
+      const snippetBlock = item.file ? `
+        <div class="quiz-file-line">
+          View full file:
+          <a href="${REPO_BLOB}${item.file}#${item.anchor}" target="_blank" rel="noopener noreferrer">
+            <code>${escapeHtml(item.file)}</code> · Lines ${escapeHtml(item.lines)} ↗
+          </a>
+        </div>
+        <div class="snippet-box" style="margin-top:0.35rem;">
+          <pre class="snippet-pre"><code>${escapeHtml(item.code)}</code></pre>
+        </div>
+      ` : `
+        <div class="quiz-file-line">
+          Architecture &amp; System Reasoning · Klenam Synthesis Style (Lesson ${item.lesson}: ${escapeHtml(lessonMeta?.title || '')})
+        </div>
+      `;
+
+      const optionsHtml = item.shuffledOptions.map((opt, oIdx) => {
+        let stateCls = '';
+        let badges = '';
+        if (revealNow) {
+          if (oIdx === item.correctIndex) {
+            stateCls = 'correct';
+            badges += `<span class="pill-correct">Correct answer</span>`;
+          } else if (oIdx === chosen) {
+            stateCls = 'wrong';
+          }
+          if (oIdx === chosen) {
+            badges += `<span class="pill-yours">Your answer</span>`;
+          }
+        } else if (hasAnswered && oIdx === chosen) {
+          stateCls = 'selected';
+          badges += `<span class="pill-yours">Selected</span>`;
+        }
+
+        return `
+          <button
+            type="button"
+            class="option-btn ${stateCls}"
+            data-pick-option="${oIdx}"
+            ${revealNow ? 'disabled' : ''}
+          >
+            <span style="display:flex;align-items:flex-start;gap:0.7rem;">
+              <span class="option-key">${oIdx + 1}</span>
+              <span>${formatInlineBackticks(opt.text)}</span>
+            </span>
+            <span class="pill-tags">${badges}</span>
+          </button>
+        `;
+      }).join('');
+
+      activeBox.innerHTML = `
+        <div class="progress-track" style="margin-top:0;">
+          <div class="progress-fill" style="width:${pctProgress}%"></div>
+        </div>
+
+        <div class="quiz-meta-row">
+          <span>Question ${idx + 1} of ${total} · ${scoreText}</span>
+          <span style="font-size:0.78rem;background:var(--accent-soft);color:var(--accent-text);padding:0.18rem 0.6rem;border-radius:999px;font-weight:600;">
+            Lesson ${item.lesson}: ${escapeHtml(lessonMeta?.title || 'Architecture')}
+          </span>
+        </div>
+
+        <h2 class="quiz-question-title">${formatInlineBackticks(item.q)}</h2>
+        ${snippetBlock}
+
+        <div class="options-stack">
+          ${optionsHtml}
+        </div>
+
+        ${revealNow ? `
+          <div class="explain-box">
+            <strong style="color:${chosen === item.correctIndex ? 'var(--success)' : 'var(--danger)'};">
+              ${chosen === item.correctIndex ? '✓ Correct!' : '✗ Watch out:'}
+            </strong>
+            ${formatInlineBackticks(item.explain)}
+          </div>
+        ` : ''}
+
+        <div class="quiz-footer">
+          <div style="display:flex;gap:0.5rem;">
+            <button type="button" class="btn" id="prevQBtn" ${idx === 0 ? 'disabled' : ''}>← Previous</button>
+            ${idx < total - 1
+              ? `<button type="button" class="btn btn-primary" id="nextQBtn">Next question →</button>`
+              : `<button type="button" class="btn btn-primary" id="finishQBtn">Finish &amp; Review Viva →</button>`
+            }
+          </div>
+          <div style="display:flex;align-items:center;gap:0.65rem;font-size:0.78rem;color:var(--text-muted);">
+            <span>Keys: <code>1–4</code> select · <code>Enter</code> next</span>
+            ${answeredCount > 0 && idx < total - 1 ? `<button type="button" class="btn btn-sm" id="endEarlyBtn">Grade now</button>` : ''}
+          </div>
+        </div>
+      `;
+
+      activeBox.querySelectorAll('[data-pick-option]').forEach((btn) => {
+        btn.addEventListener('click', () => handlePickOption(Number(btn.dataset.pickOption)));
+      });
+      document.getElementById('prevQBtn')?.addEventListener('click', () => {
+        if (quizRun.index > 0) {
+          quizRun.index--;
+          renderQuiz();
+        }
+      });
+      document.getElementById('nextQBtn')?.addEventListener('click', () => {
+        if (quizRun.index < quizRun.items.length - 1) {
+          quizRun.index++;
+          renderQuiz();
+        }
+      });
+      document.getElementById('finishQBtn')?.addEventListener('click', finishQuiz);
+      document.getElementById('endEarlyBtn')?.addEventListener('click', finishQuiz);
+    }
+
+    function handlePickOption(optIdx) {
+      const idx = quizRun.index;
+      const item = quizRun.items[idx];
+      if (quizRun.mode === 'instant' && quizRun.choices[idx] !== undefined) return;
+
+      quizRun.choices[idx] = optIdx;
+      if (optIdx === item.correctIndex) {
+        missedIds.delete(item.id);
+      } else {
+        missedIds.add(item.id);
+      }
+      saveMissed();
+      renderQuiz();
+    }
+
+    function finishQuiz() {
+      quizRun.items.forEach((item, idx) => {
+        const picked = quizRun.choices[idx];
+        if (picked !== undefined && picked !== item.correctIndex) {
+          missedIds.add(item.id);
+        } else if (picked === item.correctIndex) {
+          missedIds.delete(item.id);
+        }
+      });
+      saveMissed();
+      quizRun.finished = true;
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuizResults() {
+      const resultsBox = document.getElementById('quizResultsContainer');
+      const total = quizRun.items.length;
+      const score = currentScore();
+      const pct = Math.floor((score * 1000) / total) / 10; // LearnLoop C13 floor rounding!
+
+      const reviewCards = quizRun.items.map((item, idx) => {
+        const picked = quizRun.choices[idx];
+        const isRight = picked === item.correctIndex;
+        const ghLink = item.file ? `${REPO_BLOB}${item.file}#${item.anchor}` : null;
+
+        return `
+          <div class="info-card" style="margin-top:0.85rem;border-color:${isRight ? 'var(--success-border)' : 'var(--danger-border)'};">
+            <div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.35rem;">
+              <span>Question ${idx + 1} · Lesson ${item.lesson}</span>
+              <strong style="color:${isRight ? 'var(--success)' : 'var(--danger)'};">${isRight ? '✓ Correct' : (picked === undefined ? '— Unanswered' : '✗ Incorrect')}</strong>
+            </div>
+            <div style="font-weight:700;font-size:0.98rem;margin-bottom:0.45rem;">${formatInlineBackticks(item.q)}</div>
+            ${ghLink ? `<div style="font-size:0.78rem;margin-bottom:0.5rem;"><a href="${ghLink}" target="_blank" rel="noopener noreferrer"><code>${escapeHtml(item.file)}</code> · Lines ${escapeHtml(item.lines)} ↗</a></div>` : ''}
+            <div class="options-stack" style="margin-top:0.5rem;">
+              ${item.shuffledOptions.map((opt, oIdx) => {
+                const cls = oIdx === item.correctIndex ? 'correct' : (oIdx === picked ? 'wrong' : '');
+                let tags = '';
+                if (oIdx === item.correctIndex) tags += `<span class="pill-correct">Correct answer</span>`;
+                if (oIdx === picked) tags += `<span class="pill-yours">Your answer</span>`;
+                return `
+                  <div class="option-btn ${cls}" style="cursor:default;padding:0.65rem 0.85rem;font-size:0.86rem;">
+                    <span>${formatInlineBackticks(opt.text)}</span>
+                    <span class="pill-tags">${tags}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="explain-box" style="margin-top:0.65rem;font-size:0.84rem;">
+              <strong>Why:</strong> ${formatInlineBackticks(item.explain)}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      resultsBox.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border);">
+          <div>
+            <h2 style="margin:0;font-size:1.35rem;">Viva Results: ${score} / ${total} (${pct}%)</h2>
+            <p style="margin:0.25rem 0 0;font-size:0.88rem;color:var(--text-muted);">
+              ${pct >= 80 ? 'Strong! Your team is ready for Klenam Viva.' : pct >= 50 ? 'Getting there — review the red cards below and retry your missed questions.' : 'Needs review — read the explanations below and jump to the 24-Lesson Study Guide.'}
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            ${missedIds.size > 0 ? `<button type="button" class="btn btn-primary" id="retryMissedBtn">Retry Missed (${missedIds.size})</button>` : ''}
+            <button type="button" class="btn" id="retakeSameBtn">↻ New Shuffled Run</button>
+          </div>
+        </div>
+        ${reviewCards}
+      `;
+
+      document.getElementById('retryMissedBtn')?.addEventListener('click', () => {
+        document.getElementById('quizPreset').value = 'missed';
+        startQuizFromControls();
+      });
+      document.getElementById('retakeSameBtn')?.addEventListener('click', startQuizFromControls);
+    }
+
+    // Keyboard shortcuts inside Quiz tab
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('tab-quiz').classList.contains('hidden')) return;
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (quizRun.finished || quizRun.items.length === 0) return;
+
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (idx < quizRun.items[quizRun.index].shuffledOptions.length) {
+          handlePickOption(idx);
+        }
+      } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+        if (quizRun.index < quizRun.items.length - 1) {
+          quizRun.index++;
+          renderQuiz();
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (quizRun.index > 0) {
+          quizRun.index--;
+          renderQuiz();
+        }
+      }
+    });
+
+    // Boot
+    updateMasteredUI();
+    renderLessons();
+    startQuizFromControls();
+  </script>
+</body>
+</html>
